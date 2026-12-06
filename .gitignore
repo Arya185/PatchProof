@@ -1,0 +1,22 @@
+.venv/
+.env
+.env.*
+!.env.example
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.coverage
+.DS_Store
+# private benchmark material and trusted-only state
+evaluator_private/
+workspaces/
+trusted/
+swe-bench-tasks/
+sie_models.json
+logs/
+audit/
+artifacts/
+results/
+gold.*.json
