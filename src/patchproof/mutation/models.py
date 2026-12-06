@@ -31,6 +31,8 @@ class MutantRecord(BaseModel):
     runtime_s: float = 0.0
     description: str = ""
     invalid_reason: str | None = None
+    original_span: str | None = None  # "l1:c1-l2:c2" of the mutated AST node in the candidate
+    operator_version: str | None = None
 
 
 class MutationSummary(BaseModel):
@@ -53,6 +55,13 @@ class MutationSummary(BaseModel):
     public_only_score: float | None = None
     ecv_only_score: float | None = None  # kills by the frozen ECV suite alone / eligible
     unavailable_reason: str | None = None
+    # paired comparison over the SAME eligible mutant population (None = N/A when eligible == 0)
+    public_mutation_score: float | None = None
+    combined_mutation_score: float | None = None
+    additional_ecv_kills: int | None = None
+    mutation_score_delta: float | None = None
+    paired_population_note: str = "public and combined scores use the identical eligible mutant set; invalid/timeout/error/equivalent mutants are excluded from BOTH"
+    operator_set: str = "v1.0"
     mutants: list[MutantRecord] = Field(default_factory=list)
 
     def as_view(self) -> Any:

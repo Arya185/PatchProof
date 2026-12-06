@@ -60,3 +60,8 @@
 31. **Spec prompt v2 + one correction round** added after live run `ecv-20590-002` showed schema errors in the model's own output (public diagnostics). Budget stays at 2 verifier requests.
 32. **Advisory-failure policy left conservative (ABSTAIN)** even though it produced an ABSTAIN on B0's candidate through a flawed generated test; changing it after seeing that result would be post-hoc tuning.
 33. **Not done**: containerised patch application (P1); official grading; ECV-guided revision.
+34. **Phase 3.1 is versioned, not a rewrite**: policy `ecv-v1.1` is opt-in and recorded in each manifest; v1.0 code paths, manifests and digests are unchanged; a frozen suite is always judged under its own policy version.
+35. **Adequacy ratio is exact (2/3)** in v1.1 (`killed*3 >= 2*eligible`); the v1.0 decimal 0.67 is kept for legacy reproducibility. Changed for representation consistency, not from any historical outcome.
+36. **Materiality is frozen before candidate exposure** (rule: cites public issue evidence or >=2 provenance groups) and stored in the hashed manifest.
+37. **Oracle validation is textual** (verbatim snippet in cited public evidence + literal in snippet); no semantic entailment is claimed and no additional LLM judge was added.
+38. **Containerised patch application and operator F (changed-node reversal) were not implemented** within the Phase 3.1 timebox.

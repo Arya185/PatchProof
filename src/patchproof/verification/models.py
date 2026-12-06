@@ -52,6 +52,10 @@ class Reason(StrEnum):
     INFRASTRUCTURE_FAILURE = "INFRASTRUCTURE_FAILURE"
     BUDGET_EXHAUSTED = "BUDGET_EXHAUSTED"
     FROZEN_SUITE_NOT_EXECUTED = "FROZEN_SUITE_NOT_EXECUTED"
+    # v1.1
+    REQUIRED_CONSTRAINT_UNVERIFIED = "REQUIRED_CONSTRAINT_UNVERIFIED"
+    MATERIAL_CORROBORATIVE_FAILURE = "MATERIAL_CORROBORATIVE_FAILURE"
+    MATERIAL_ADVISORY_FAILURE = "MATERIAL_ADVISORY_FAILURE"
     # ACCEPT
     ALL_CHECKS_PASSED = "ALL_CHECKS_PASSED"
 
@@ -71,6 +75,22 @@ TestCategory = Literal[
     "equality", "exception", "membership", "structural", "consistency", "idempotence", "metamorphic",
     "bounded_exhaustive", "oracle",
 ]  # fmt: skip
+
+
+OracleKind = Literal[
+    "DOCUMENTED_LITERAL", "PUBLIC_TEST_EXPECTATION", "STRUCTURAL_PROPERTY", "TRUSTED_MATHEMATICAL_ORACLE",
+    "METAMORPHIC_RELATION", "EXPECTED_EXCEPTION",
+]  # fmt: skip
+
+
+class PreconditionCheck(_M):
+    """Trusted, bounded, host-side check of the literal inputs (never an expression supplied by the model)."""
+
+    kind: Literal["arg_int_range", "arg_nonempty", "arg_type", "arg_sorted", "arg_len_max"]
+    arg: int = Field(ge=0, le=8)
+    lo: int | None = None
+    hi: int | None = None
+    type: Literal["int", "float", "str", "list", "tuple", "dict", "bool"] | None = None
 
 
 class Relation(_M):
@@ -106,6 +126,17 @@ class CounterexampleSpec(_M):
     deterministic_seed: int = Field(default=0, ge=0, le=2**31)
     execution_timeout: int = Field(default=10, ge=1, le=10)
     rationale: str = Field(default="", max_length=400)
+    # --- Phase 3.1 (all optional; Phase 3 specs and manifests remain valid) ---
+    oracle_kind: OracleKind | None = None
+    oracle_evidence_ids: tuple[str, ...] = Field(default=(), max_length=6)
+    oracle_derivation: str = Field(
+        default="", max_length=400
+    )  # verbatim public snippet that supports the expectation
+    oracle_template_id: str | None = Field(default=None, max_length=60)
+    precondition_checks: list[PreconditionCheck] = Field(default_factory=list, max_length=6)
+    derived_from_implementation: bool = (
+        False  # expectation copied from observed base behaviour: NOT an oracle
+    )
 
 
 class TestOutcome(_M):
@@ -113,6 +144,9 @@ class TestOutcome(_M):
     test_id: str
     status: Literal["pass", "fail", "error", "timeout", "missing"]
     message: str = ""
+    observed_category: str | None = (
+        None  # category of the (post-transformed) observed value; no values are exposed
+    )
 
 
 class SuiteTest(_M):
@@ -123,6 +157,10 @@ class SuiteTest(_M):
     kind: Literal["bug_reproducing", "regression_preservation"]
     strength: Literal["definitive", "advisory"]
     baseline_status: str
+    # Phase 3.1 (None for v1.0 suites). Classified and frozen BEFORE any candidate exists.
+    evidence_class: Literal["definitive", "corroborative", "advisory"] | None = None
+    material: bool | None = None
+    oracle_status: str | None = None
 
 
 class SuiteExecution(_M):

@@ -31,6 +31,7 @@ def parse_suite_output(
                     test_id=d["test_id"],
                     status=d["status"],
                     message=str(d.get("message", ""))[:300],
+                    observed_category=d.get("observed_category"),
                 )
             except (ValueError, KeyError, TypeError):
                 continue

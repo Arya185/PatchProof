@@ -209,7 +209,7 @@ class ECVEnv:
         return self.ctl.verify(suite_id, p, public_targets=list(targets), verification_id=vid)
 
 
-def make_env(tmp_path: Path, *, extraction=default_constraints, specs=default_specs, cfg: DecisionConfig | None = None,  # noqa: ANN001
+def make_env(tmp_path: Path, *, issue: str | None = None, extraction=default_constraints, specs=default_specs, cfg: DecisionConfig | None = None,  # noqa: ANN001
              budget: Phase3Budget | None = None, files: dict | None = None) -> ECVEnv:  # fmt: skip
     ok, why = docker_available()
     settings = Settings(_env_file=None)
@@ -229,7 +229,7 @@ def make_env(tmp_path: Path, *, extraction=default_constraints, specs=default_sp
         repo="syn/numlib",
         base_commit=SHA,
         version="1",
-        problem_statement=ISSUE,
+        problem_statement=issue or ISSUE,
         datasets=["verified"],
     )
     digest, _ = snapshot_checksum(snap)

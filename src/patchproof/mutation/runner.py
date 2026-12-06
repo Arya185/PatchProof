@@ -12,6 +12,7 @@ from pathlib import Path
 from patchproof.agent.controller import parse_pytest
 from patchproof.mutation.generator import MutantPlan
 from patchproof.mutation.models import MutantRecord, MutantStatus, MutationSummary
+from patchproof.mutation.operators import OPERATORS, OPERATORS_V11
 from patchproof.tools.executor import ToolExecutor
 from patchproof.verification.budget import BudgetExceeded, Phase3Budget
 from patchproof.verification.freeze import SuiteIntegrityError
@@ -47,6 +48,10 @@ def summarize(records: list[MutantRecord]) -> MutationSummary:
         s.mutation_score = round(s.killed / s.eligible, 4)
         s.public_only_score = round(s.killed_by_public / s.eligible, 4)
         s.ecv_only_score = round(s.killed_by_ecv / s.eligible, 4)
+        s.public_mutation_score = s.public_only_score
+        s.combined_mutation_score = s.mutation_score
+        s.additional_ecv_kills = s.killed - s.killed_by_public
+        s.mutation_score_delta = round(s.additional_ecv_kills / s.eligible, 4)
     else:
         s.unavailable_reason = (
             "no eligible mutants (none generated, or all invalid/timeout/error/equivalent)"
@@ -129,6 +134,8 @@ def run_mutants(
             mutant_id=plan.mutant_id, candidate_digest=plan.candidate_digest, mutation_operator=plan.site.operator,
             relative_path=plan.path, source_location=f"{plan.site.lineno}:{plan.site.col}",
             mutation_digest=plan.mutation_digest, description=plan.site.description,
+            original_span=f"{plan.site.lineno}:{plan.site.col}-{plan.site.end_lineno}:{plan.site.end_col}",
+            operator_version="1.1" if plan.site.operator in OPERATORS_V11[len(OPERATORS) :] else "1.0",
         )  # fmt: skip
         if plan.mutated_source is None:
             records.append(

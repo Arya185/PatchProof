@@ -30,6 +30,7 @@ def freeze_suite(
     *, suite_dir: Path, suite_id: str, case_id: str, repository: str, base_commit: str, snapshot_sha256: str,
     pool: list[VerifierEvidence], constraints: list[Constraint], tests: list[SuiteTest], models: dict[str, Any],
     prompt_versions: dict[str, str], config: dict[str, Any], diagnostics: dict[str, Any],
+    policy: dict[str, Any] | None = None,
 ) -> dict[str, Any]:  # fmt: skip
     if suite_dir.exists():
         raise SuiteIntegrityError(
@@ -67,6 +68,7 @@ def freeze_suite(
         "prompt_versions": prompt_versions,
         "config": config,
         "diagnostics": diagnostics,
+        **({"policy": policy} if policy is not None else {}),
         "candidate_exposed_before_freeze": False,
         "frozen_at": datetime.now(UTC).isoformat(),
     }

@@ -37,11 +37,15 @@ from patchproof.verification.counterexamples import (
     PROMPT_VERSION as SPEC_PROMPT,
 )
 from patchproof.verification.counterexamples import (
+    PROMPT_VERSION_V11 as SPEC_PROMPT_V11,
+)
+from patchproof.verification.counterexamples import (
     build_spec_messages,
     defining_module_hints,
     parse_specs,
 )
 from patchproof.verification.decision import (
+    POLICY_V11,
     Decision,
     DecisionConfig,
     DecisionInputs,
@@ -52,6 +56,7 @@ from patchproof.verification.freeze import SuiteIntegrityError, freeze_suite, ve
 from patchproof.verification.models import (
     DecisionState,
     Reason,
+    SuiteExecution,
     SuiteTest,
     canonical_json,
 )
@@ -231,14 +236,15 @@ class ECVController:
             paths = [e.item.source.path for e in pool]
             syms = sorted({s for c in executable for s in c.applicable_symbols})
             hints = defining_module_hints(snap, paths, syms)
-            reply = self.verifier_llm.chat(build_spec_messages(executable, hints))
+            v11 = self.cfg.policy_version == POLICY_V11
+            reply = self.verifier_llm.chat(build_spec_messages(executable, hints, v11=v11))
             specs_res = parse_specs(reply.content, snapshot=snap, constraints=executable)
             if (specs_res.rejected or not specs_res.specs) and self.budget.used[
                 "verifier_requests"
             ] < self.budget.max_verifier_requests:
                 # ONE bounded correction round: the model sees only validator reason codes (public, candidate-free)
                 reply2 = self.verifier_llm.chat(
-                    build_spec_messages(executable, hints, fix=specs_res.rejected)
+                    build_spec_messages(executable, hints, fix=specs_res.rejected, v11=v11)
                 )
                 res2 = parse_specs(reply2.content, snapshot=snap, constraints=executable)
                 have = {s.test_id for s in specs_res.specs}
@@ -252,9 +258,15 @@ class ECVController:
                     Reason.NO_VALID_COUNTEREXAMPLE, "no valid counterexample specification"
                 )
 
-            tests = self._classify_on_base(
-                suite_id, specs_res.specs, executable, base_ex, diagnostics
-            )
+            policy_block: dict[str, Any] | None = None
+            if v11:
+                tests, policy_block = self._classify_v11(
+                    suite_id, specs_res, ext.constraints, executable, pool, base_ex, diagnostics
+                )
+            else:
+                tests = self._classify_on_base(
+                    suite_id, specs_res.specs, executable, base_ex, diagnostics
+                )
             if not tests:
                 raise PrepareFailure(
                     Reason.NO_VALID_COUNTEREXAMPLE, "no spec survived baseline validation"
@@ -265,7 +277,8 @@ class ECVController:
                 pool=pool, constraints=ext.constraints, tests=tests,
                 models={"extraction": self.extraction_llm.model, "verifier": self.verifier_llm.model,
                         "embedding": getattr(self.retriever, "embed_model", None), "rerank": getattr(self.retriever, "rerank_model", None)},
-                prompt_versions={"extraction": EXTRACT_PROMPT, "specs": SPEC_PROMPT, "ecv": ECV_VERSION},
+                prompt_versions={"extraction": EXTRACT_PROMPT, "specs": SPEC_PROMPT_V11 if v11 else SPEC_PROMPT, "ecv": ECV_VERSION},
+                policy=policy_block,
                 config={"decision": self.cfg.__dict__, "mode": self.mode, "budget": self.budget.snapshot()["limits"]},
                 diagnostics={**diagnostics, "extraction_request_ids": self.extraction_llm.request_ids,
                              "verifier_request_ids": self.verifier_llm.request_ids},
@@ -293,6 +306,137 @@ class ECVController:
         except BudgetExceeded as exc:
             self._ev("prepare_failed", "failure", "BUDGET_EXHAUSTED")
             raise PrepareFailure(Reason.BUDGET_EXHAUSTED, exc.reason) from exc
+
+    def _baseline_runs(
+        self, suite_id: str, specs: list, base_ex: ToolExecutor
+    ) -> list[SuiteExecution]:
+        from patchproof.verification.counterexamples import compile_suite
+        from patchproof.verification.runner import parse_suite_output
+
+        draft = self.paths.runs_dir / "ecv" / f"{suite_id}.draft"
+        if draft.exists():
+            _rmtree(draft)
+        draft.mkdir(parents=True)
+        try:
+            for name, text in compile_suite(specs).items():
+                (draft / name).write_text(text)
+            runs = []
+            for _ in range(2):  # repeated base execution (stability)
+                t0 = time.perf_counter()
+                r = base_ex.run_ecv_suite(
+                    "baseline",
+                    draft,
+                    timeout_s=self.budget.exec_timeout(
+                        sum(s.execution_timeout for s in specs) + 20
+                    ),
+                )
+                self.budget.add_exec(time.perf_counter() - t0)
+                runs.append(
+                    parse_suite_output(
+                        r.output,
+                        [s.test_id for s in specs],
+                        exit_code=r.exit_code,
+                        timed_out=bool(r.meta.get("timed_out")),
+                    )
+                )
+            return runs
+        finally:
+            _rmtree(draft)
+
+    def _classify_v11(self, suite_id: str, specs_res: Any, all_constraints: list[Constraint], executable: list[Constraint],
+                      pool: list, base_ex: ToolExecutor, diagnostics: dict[str, Any]) -> tuple[list[SuiteTest], dict[str, Any]]:  # fmt: skip
+        """Semantic + oracle gate, baseline interpretation, evidence classes and materiality — ALL before freeze."""
+        from patchproof.mutation.operators import OPERATOR_VERSIONS
+        from patchproof.verification.oracle_validation import ORACLE_VALIDATOR_VERSION
+        from patchproof.verification.semantic_validation import (
+            SEMANTIC_VALIDATOR_VERSION,
+            interpret_baseline,
+            validate_semantics,
+        )
+
+        ev_map = {e.evidence_id: e for e in pool}
+        cons = {c.constraint_id: c for c in executable}
+        quarantine: list[dict[str, Any]] = []
+        sem: list[dict[str, Any]] = []
+        gated = []
+        for sp in specs_res.specs:
+            r = validate_semantics(
+                sp,
+                cons[sp.constraint_id],
+                ev_map,
+                case_id=self.case.instance_id,
+                base_commit=self.case.base_commit,
+            )
+            sem.append(r.model_dump(mode="json"))
+            if r.validation_status == "VALID":
+                gated.append(sp)
+            else:
+                quarantine.append({"test_id": sp.test_id, "constraint_id": sp.constraint_id, "status": r.validation_status, "stage": "semantic/oracle",
+                                   "reason_codes": r.reason_codes, "evidence_ids": r.evidence_ids})  # fmt: skip
+        tests: list[SuiteTest] = []
+        baseline: dict[str, Any] = {}
+        if gated:
+            runs = self._baseline_runs(suite_id, gated, base_ex)
+            for sp in gated:
+                o = [next(x for x in run.outcomes if x.test_id == sp.test_id) for run in runs]
+                bi = interpret_baseline(sp, o)
+                baseline[sp.test_id] = {
+                    "interpretation": bi.kind,
+                    "reasons": bi.reasons,
+                    "observed_category": bi.observed_category,
+                }
+                if not bi.usable:
+                    quarantine.append({"test_id": sp.test_id, "constraint_id": sp.constraint_id, "status": "INVALID" if bi.kind == "invalid" else "UNCERTAIN",
+                                       "stage": "baseline", "reason_codes": bi.reasons, "evidence_ids": list(sp.evidence_ids)})  # fmt: skip
+                    continue
+                con = cons[sp.constraint_id]
+                cls = (
+                    "definitive"
+                    if con.definitive
+                    else "corroborative"
+                    if con.corroboration >= 2
+                    else "advisory"
+                )
+                trusts = {ev_map[e].trust for e in con.evidence_ids if e in ev_map}
+                material = (
+                    "public_issue" in trusts or con.corroboration >= 2
+                )  # frozen rule; never consults a candidate
+                tests.append(SuiteTest(spec=sp, kind="bug_reproducing" if o[0].status == "fail" else "regression_preservation",
+                                       strength="definitive" if cls == "definitive" else "advisory", baseline_status=o[0].status,
+                                       evidence_class=cls, material=material, oracle_status="VALID"))  # fmt: skip
+        cmat = {
+            c.constraint_id: (
+                "public_issue" in {ev_map[e].trust for e in c.evidence_ids if e in ev_map}
+                or c.corroboration >= 2
+            )
+            for c in all_constraints
+        }
+        required = sorted(c.constraint_id for c in executable if c.definitive)
+        covered = {t.spec.constraint_id for t in tests if t.evidence_class == "definitive"}
+        n_inv = sum(q["status"] == "INVALID" for q in quarantine)
+        n_unc = sum(q["status"] == "UNCERTAIN" for q in quarantine)
+        policy = {
+            "decision_policy_version": POLICY_V11,
+            "semantic_validator_version": SEMANTIC_VALIDATOR_VERSION,
+            "oracle_validator_version": ORACLE_VALIDATOR_VERSION,
+            "mutation_operator_set": "v1.1",
+            "mutation_operator_versions": OPERATOR_VERSIONS["v1.1"],
+            "materiality_rule": "a non-definitive test/constraint is MATERIAL iff its constraint cites public_issue evidence or has >=2 distinct provenance groups; fixed before candidate exposure",
+            "evidence_classes": {t.spec.test_id: {"class": t.evidence_class, "material": t.material} for t in tests},
+            "constraint_materiality": cmat,
+            "required_constraints": required,
+            "uncovered_required_at_freeze": sorted(set(required) - covered),
+            "quarantine": quarantine,
+            "quarantine_counts": {"generated": diagnostics["specs"]["valid"] + len(diagnostics["specs"]["rejected"]), "static_rejected": len(diagnostics["specs"]["rejected"]),
+                                  "valid_frozen": len(tests), "invalid": n_inv, "uncertain": n_unc, "quarantined": len(quarantine)},
+            "semantic_results": sem,
+            "baseline_interpretation": baseline,
+        }  # fmt: skip
+        diagnostics["policy_v11"] = {
+            k: policy[k] for k in ("quarantine_counts", "uncovered_required_at_freeze")
+        }
+        self._ev("semantic_validation", details=policy["quarantine_counts"])
+        return tests, policy
 
     def _classify_on_base(self, suite_id: str, specs: list, executable: list[Constraint], base_ex: ToolExecutor,
                           diagnostics: dict[str, Any]) -> list[SuiteTest]:  # fmt: skip
@@ -377,6 +521,7 @@ class ECVController:
         ws_root = self.paths.ws(self.case.instance_id, f"ecv-{verification_id}")
         cand_dir = ws_root / "candidate"
         inputs = DecisionInputs(True, None, None, PublicResult(), [], None, [], None)
+        self._eff_cfg = self.cfg
         try:
             manifest = verify_integrity(sdir)
             rep.suite_digest = manifest["suite_digest"]
@@ -390,8 +535,16 @@ class ECVController:
                 or manifest["snapshot_sha256"] != snap_sha
             ):
                 raise SuiteIntegrityError("suite was frozen for a different base snapshot")
+            # a frozen suite is ALWAYS judged under the policy version it was frozen with (v1.0 manifests keep v1.0 semantics)
+            from dataclasses import replace
+
             from patchproof.verification.models import SuiteTest as _ST
 
+            frozen_ver = (manifest.get("config", {}).get("decision", {}) or {}).get(
+                "policy_version", "ecv-v1.0"
+            )
+            self._eff_cfg = replace(self.cfg, policy_version=frozen_ver)
+            inputs.policy = manifest.get("policy")
             tests = [_ST.model_validate(t) for t in manifest["tests"]]
             cons = [Constraint.model_validate(c) for c in manifest["constraints"]]
             inputs.suite_tests, inputs.constraints = tests, cons
@@ -468,7 +621,10 @@ class ECVController:
                 }
                 return self._finish(rep, inputs, t0)
             plans = plan_mutants(
-                cand_dir, candidate_patch, max_attempts=2 * self.budget.max_mutants
+                cand_dir,
+                candidate_patch,
+                max_attempts=2 * self.budget.max_mutants,
+                operator_set="v1.1" if self._eff_cfg.policy_version == POLICY_V11 else "v1.0",
             )
             summary = run_mutants(
                 plans, candidate_dir=cand_dir, mutants_root=ws_root / "mutants",
@@ -542,7 +698,7 @@ class ECVController:
     def _finish(
         self, rep: VerificationReport, inputs: DecisionInputs, t0: float
     ) -> VerificationReport:
-        rep.decision = decide(inputs, self.cfg)
+        rep.decision = decide(inputs, getattr(self, "_eff_cfg", self.cfg))
         rep.budget = {**rep.budget, **self.budget.snapshot()}
         rep.duration_s = round(time.monotonic() - t0, 2)
         out = self.paths.results_dir / rep.verification_id

@@ -38,6 +38,16 @@ EXCEPTIONS = frozenset({"ValueError", "TypeError", "ZeroDivisionError", "KeyErro
 MAX_TESTS = 12
 RUNNER_PATH = Path(__file__).parent / "templates" / "ecv_runner.py"
 PROMPT_VERSION = "ecv-spec-v2"
+PROMPT_VERSION_V11 = "ecv-spec-v3"
+ORACLE_ADDENDUM = """
+ORACLE FIELDS (policy ecv-v1.1; tests without a valid evidence-backed oracle are quarantined, never executed as gates):
+- oracle_kind: DOCUMENTED_LITERAL | PUBLIC_TEST_EXPECTATION | STRUCTURAL_PROPERTY | TRUSTED_MATHEMATICAL_ORACLE | METAMORPHIC_RELATION | EXPECTED_EXCEPTION
+- oracle_evidence_ids: ids (subset of the constraint's evidence_ids) whose TEXT supports the expectation
+- oracle_derivation: a VERBATIM snippet copied from that evidence that states the expected behaviour (it is checked as a substring)
+- oracle_template_id: for TRUSTED_MATHEMATICAL_ORACLE only, equal to expected_relation.oracle. Never name the function under test.
+- Never derive an expectation from what the existing implementation currently returns (set derived_from_implementation=true if you did; such tests are rejected).
+- precondition_checks (optional, trusted bounded checks on literal inputs): [{"kind":"arg_int_range|arg_nonempty|arg_type|arg_sorted|arg_len_max","arg":0,"lo":0,"hi":9,"type":"int"}]
+"""
 
 
 class SpecRejected(ValueError):
@@ -234,6 +244,7 @@ def build_spec_messages(
     constraints: list[Constraint],
     hints: list[dict[str, str]],
     fix: list[dict[str, str]] | None = None,
+    v11: bool = False,
 ) -> list[dict[str, str]]:
     cons = [
         {"constraint_id": c.constraint_id, "statement": c.behavioral_statement, "preconditions": list(c.preconditions),
@@ -254,7 +265,10 @@ def build_spec_messages(
             + json.dumps(fix[:8], indent=1)
             + "\nResend ONLY corrected versions of the rejected tests (same JSON shape, new unique test_ids). Do not resend accepted tests."
         )
-    return [{"role": "system", "content": SPEC_SYSTEM}, {"role": "user", "content": user}]
+    return [
+        {"role": "system", "content": SPEC_SYSTEM + (ORACLE_ADDENDUM if v11 else "")},
+        {"role": "user", "content": user},
+    ]
 
 
 @dataclass

@@ -883,6 +883,93 @@ def cmd_ecv_synthetic(args: argparse.Namespace) -> int:
     return 0 if res["all_match"] else 1
 
 
+def cmd_ecv_v11_report(args: argparse.Namespace) -> int:
+    """Run the Phase 3.1 synthetic workflows (real sandbox, scripted verifier) and write the public-safe reports."""
+    from patchproof.benchmark.reporting import write_json
+    from patchproof.verification.synthetic import SyntheticUnavailable
+    from patchproof.verification.synthetic_v11 import run_v11_reports
+
+    out_dir = Path(args.out)
+    try:
+        with tempfile.TemporaryDirectory(prefix="pp-ecv-v11-") as tmp:
+            res = run_v11_reports(Path(tmp) / "s")
+    except SyntheticUnavailable as exc:
+        out(f"BLOCKED: {exc}")
+        return 2
+    write_json(
+        out_dir / "semantic_validation_results.json",
+        {"label": res["label"], "validator": "semantic-1.1", "results": res["semantic"]},
+    )
+    write_json(
+        out_dir / "oracle_validation_results.json",
+        {
+            "label": res["label"],
+            "validator": "oracle-1.1",
+            "results": res["oracle"],
+            "limitation": "textual support only; no semantic entailment is proven",
+        },
+    )
+    write_json(
+        out_dir / "synthetic_mutation_results.json",
+        {"label": res["label"], **res["mutation"], "quarantine": res["quarantine"]},
+    )
+    write_json(
+        out_dir / "policy_regression_results.json",
+        {"label": res["label"], "results": res["policy"]},
+    )
+    ok = all(r["match"] for r in [*res["semantic"], *res["policy"]])
+    for r in res["semantic"]:
+        out(
+            f"  [{'OK ' if r['match'] else 'BAD'}] semantic: {r['scenario']}: expected={r['expected']} observed={r['observed']}"
+        )
+    for r in res["policy"]:
+        out(
+            f"  [{'OK ' if r['match'] else 'BAD'}] policy:   {r['scenario']}: expected={r['expected']} observed={r['observed']}"
+        )
+    m = res["mutation"]
+    out(
+        f"  declarative mutation (v1.1): attempted={m['attempted']} eligible={m['eligible']} killed={m['killed']} invalid={m['invalid']} public={m['public_mutation_score']} combined={m['combined_mutation_score']} additional_ecv_kills={m['additional_ecv_kills']}"
+    )
+    out(
+        f"  same patch under legacy v1.0 operators: eligible={m['legacy_v1_0_same_patch']['eligible']} ({m['legacy_v1_0_same_patch']['unavailable_reason']})"
+    )
+    out(f"all synthetic expectations match: {ok}   artefacts: {out_dir}")
+    return 0 if ok else 1
+
+
+def cmd_ecv_protocol(args: argparse.Namespace) -> int:
+    from patchproof.verification import protocol
+
+    root, out_dir = PROJECT_ROOT, Path(args.out)
+    if args.action == "freeze":
+        try:
+            mf, digest = protocol.freeze(
+                root, out_dir, originals_manifest=out_dir / "original_artifacts_manifest.json"
+            )
+        except FileExistsError as exc:
+            out(f"refused: {exc}")
+            return 1
+        out(
+            f"froze {protocol.PROTOCOL_VERSION}: {mf}\n  sha256={digest}\n  verify with: patchproof ecv protocol verify --out {out_dir}"
+        )
+        return 0
+    if args.action == "verify":
+        r = protocol.verify(root, out_dir)
+        out(
+            f"protocol verification: {'OK' if r['ok'] else 'FAILED'} version={r.get('protocol_version')} sha256={r.get('manifest_sha256')} source_files={r.get('source_files')}"
+        )
+        for p in r["problems"]:
+            out(f"  problem: {p}")
+        return 0 if r["ok"] else 1
+    r = protocol.verify_originals(root)
+    out(
+        f"original Phase 3 artefacts: {'UNCHANGED' if r['ok'] else 'CHANGED'} ({r['files_checked']} files re-hashed) B0={r['candidate_sha256']['B0'][:12]} B1={r['candidate_sha256']['B1'][:12]} suite={r['suite_digest'][:12]}"
+    )
+    for p in r["mismatched"]:
+        out(f"  mismatch: {p}")
+    return 0 if r["ok"] else 1
+
+
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="patchproof", description="PatchProof Phase 1 CLI")
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -985,6 +1072,18 @@ def build_parser() -> argparse.ArgumentParser:
     er_ = ecs.add_parser("report", help="show stored artefacts for a suite or verification id")
     er_.add_argument("--id", required=True)
     er_.set_defaults(fn=cmd_ecv_report)
+    e11 = ecs.add_parser(
+        "v11-report", help="Phase 3.1 synthetic reports (semantic/oracle/mutation/policy)"
+    )
+    e11.add_argument("--out", default=str(RESULTS_DIR.parent / "phase3_1"))
+    e11.set_defaults(fn=cmd_ecv_v11_report)
+    epr = ecs.add_parser(
+        "protocol",
+        help="freeze / verify the ECV v1.1 protocol manifest; verify original Phase 3 artefacts",
+    )
+    epr.add_argument("action", choices=["freeze", "verify", "originals"])
+    epr.add_argument("--out", default=str(RESULTS_DIR.parent / "phase3_1"))
+    epr.set_defaults(fn=cmd_ecv_protocol)
     es_ = ecs.add_parser(
         "synthetic", help="run the synthetic ECV scenarios (real sandbox, scripted verifier)"
     )

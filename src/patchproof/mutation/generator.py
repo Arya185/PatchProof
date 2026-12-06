@@ -9,8 +9,10 @@ from pathlib import Path
 
 from patchproof.mutation.operators import (
     OPERATORS,
+    OPERATORS_V11,
     Site,
     apply_site,
+    changed_statement_regions,
     enclosing_function_regions,
     find_sites,
 )
@@ -60,7 +62,12 @@ def changed_lines_by_file(patch: str) -> dict[str, set[int]]:
 
 
 def plan_mutants(
-    candidate_root: Path, patch: str, *, max_attempts: int, seed: int = 0
+    candidate_root: Path,
+    patch: str,
+    *,
+    max_attempts: int,
+    seed: int = 0,
+    operator_set: str = "v1.0",
 ) -> list[MutantPlan]:
     """Round-robin over operators, changed-line sites first, in a fully deterministic order."""
     digest = patch_sha256(patch)
@@ -72,14 +79,25 @@ def plan_mutants(
         if not f.is_file() or f.is_symlink():
             continue
         src = f.read_text("utf-8")
-        for lo, hi in enclosing_function_regions(src, changed):
-            for site in find_sites(src, region=(lo, hi)):
+        regions = enclosing_function_regions(src, changed)
+        if (
+            operator_set == "v1.1"
+        ):  # declarative changes (class attributes, module constants) have no function region
+            regions += [r for r in changed_statement_regions(src, changed) if r not in regions]
+        ops = OPERATORS_V11 if operator_set == "v1.1" else OPERATORS
+        seen_tx: set[tuple] = set()
+        for lo, hi in regions:
+            for site in find_sites(src, region=(lo, hi), operator_set=operator_set):
+                key = (rel, site.lineno, site.col, site.end_lineno, site.end_col, site.replacement)
+                if operator_set == "v1.1" and key in seen_tx:
+                    continue  # identical transformations are deduplicated
+                seen_tx.add(key)
                 touched = any(site.lineno <= c <= site.end_lineno for c in changed)
                 ranked.append(
                     (
                         (
                             0 if touched else 1,
-                            OPERATORS.index(site.operator),
+                            ops.index(site.operator),
                             rel,
                             site.lineno,
                             site.col,
@@ -94,7 +112,7 @@ def plan_mutants(
     buckets: dict[str, list[tuple[str, Site, str]]] = {}
     for _, rel, site, src in ranked:
         buckets.setdefault(site.operator, []).append((rel, site, src))
-    order = [op for op in OPERATORS if op in buckets]
+    order = [op for op in (OPERATORS_V11 if operator_set == "v1.1" else OPERATORS) if op in buckets]
     plans: list[MutantPlan] = []
     i = 0
     while len(plans) < max_attempts and any(buckets.values()):

@@ -86,6 +86,25 @@ TYPES = {
 }
 
 
+OBSERVED = [None]
+
+
+def category(v):
+    if isinstance(v, bool):
+        return "bool"
+    if isinstance(v, (int, float)):
+        return "number"
+    if isinstance(v, str):
+        return "string"
+    if isinstance(v, (list, tuple, set, frozenset)):
+        return "sequence"
+    if isinstance(v, dict):
+        return "mapping"
+    if v is None:
+        return "none"
+    return "object"
+
+
 class Timeout(Exception):
     pass
 
@@ -190,6 +209,7 @@ def evaluate(spec):
                 )
             )
         v = post(r)
+        OBSERVED[0] = category(v)
         if kind == "equals":
             return (
                 ("pass", "equal")
@@ -268,6 +288,7 @@ def main():
         return 3
     signal.signal(signal.SIGALRM, _alarm)
     for spec in specs:
+        OBSERVED[0] = None
         signal.alarm(int(spec.get("execution_timeout", 10)))
         try:
             status, msg = evaluate(spec)
@@ -279,7 +300,7 @@ def main():
             signal.alarm(0)
         print(
             "ECV_RESULT "
-            + json.dumps({"test_id": spec["test_id"], "status": status, "message": msg[:MAX_TEXT]})
+            + json.dumps({"test_id": spec["test_id"], "status": status, "message": msg[:MAX_TEXT], "observed_category": OBSERVED[0]})
         )
         sys.stdout.flush()
     print("ECV_DONE %d" % len(specs))
