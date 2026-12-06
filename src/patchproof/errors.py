@@ -55,8 +55,10 @@ class SIEError(PatchProofError):
         status: int | None = None,
         request_id: str | None = None,
         retryable: bool = False,
+        attempts: int = 1,
     ) -> None:
         super().__init__(message)
+        self.attempts = attempts
         self.kind = kind
         self.status = status
         self.request_id = request_id

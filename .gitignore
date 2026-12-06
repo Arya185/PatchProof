@@ -18,8 +18,12 @@ sie_models.json
 logs/
 audit/
 artifacts/
-results/
+results/*
+!results/phase3/
 gold.*.json
 
 # Old dependency backup
 requirements-before-swebench-fix.txt
+runs/
+index/
+cache/

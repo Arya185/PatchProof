@@ -38,3 +38,28 @@ any other version). **A case counts as validated only when the official harness 
 ## Reproducibility
 
 `run_id = pp-<kind>-<instance>-<sha256(kind|instance|patch|dataset|version|nonce)[:8]>`.
+
+
+## Phase 2 protocol
+
+* **Result classes (never mixed):** synthetic fixtures · gold-patch infrastructure validation (Phase 1) · public
+  verification (frozen reproducer + existing public tests, baseline vs candidate) · independent held-out grading.
+* **Configurations:** B0 = BM25 only; B1 = BM25 → SIE embeddings → SIE rerank → provenance-aware selection. Same
+  model, snapshot, issue text, budgets, tool policy and verification. B1 changes several components at once and does
+  not isolate reranking.
+* **Evidence inputs:** the public issue text and the exact base snapshot only. Retrieval labels are never derived
+  from private data; no gold-patch locations are used.
+* **Freeze then grade:** the repair loop writes `candidate.patch` + `frozen.json` (SHA-256) and stops. Held-out grading
+  is a separate command, once per frozen candidate, result stored in `runs/<id>/evaluation.json` and never fed back.
+  A candidate changed after grading is a new run.
+* **Not graded so far:** none of the Phase 2 candidates has been held-out graded.
+* **Run-to-run variance:** temperature 0 is not deterministic on this provider; arms swapped outcomes between pairs.
+  Report all runs, not the best.
+
+## Phase 2.1 protocol notes
+* Controller configurations are versioned (`controller_version` in `config.json`/`metrics.json`/`frozen.json`); runs from different versions are never pooled into one comparison.
+* Localisation uses only the public issue text and the immutable snapshot index. Issue symbols are extracted generically; no file/class names are configured per case.
+* Pilot rule: at most one extra pilot per case after a justified *generic* fix; stop on first publicly verified candidate. Publicly verified ≠ resolved; held-out grading remains a separate, authorised, once-per-candidate step.
+
+## Phase 3 protocol
+See ECV_PROTOCOL.md. B1-vs-ECV comparisons are valid only on identical candidate hashes; prospective vs retrospective is recorded; official grading remains one-way, optional and authorised; denominators are always reported.

@@ -46,3 +46,28 @@ trusted/manifests/<case>.json commit, tree, snapshot checksum, line counts
 trusted/evaluation/<run>/    SWE-bench logs/reports (may contain reference data; never shown to agent)
 audit/*.jsonl                audit logs
 ```
+
+
+## Phase 2 additions
+
+```
+issue ──► Retriever ──► evidence (provenance groups, budgeted) ─┐
+          ▲ BM25 / SIE embed+rerank (cache)                    ▼
+          │                                         RepairAgent (state machine, controller-side limits)
+          │                                          │ JSON action ▲ validated
+          │                                          ▼             │
+          └──────────── LLMClient (SIE chat/completions) ──── ActionPolicy ► ToolExecutor ► Docker sandbox
+                                                       (read-only /workspace + read-only /repro; no network)
+runs/<id>/{evidence,reproduction,attempt_N,candidate.patch,frozen,metrics}.json   ← outside every writable mount
+```
+
+States: INITIALIZE → RETRIEVE → INSPECT → REPRODUCE → PROPOSE_PATCH → POLICY_CHECK → APPLY_PATCH →
+RUN_PUBLIC_TESTS → (REVISE → PROPOSE_PATCH)* → FREEZE → COMPLETE, with ABSTAIN / FAILED reachable; transitions are
+table-checked (`agent/actions.py`). Limits (attempts, tool calls, generations, wall clock) are enforced by the
+controller, independent of the prompt. The model proposes edits `(path, exact old_text, new_text)`; the controller
+builds the unified diff from the immutable snapshot, validates it, rebuilds the candidate workspace from the snapshot,
+applies it, and runs the frozen reproducer plus public tests on baseline and candidate. The agent package has no
+import of the SWE-bench harness; held-out grading is the separate command `patchproof evaluate candidate`.
+
+## Phase 2.1 additions
+Symbol localisation (`retrieval/symbols.py`) feeds both modes; `agent/context.py` bounds and deduplicates model context; controller stages: inspect → reproduce → patch → verify, each with its own generation budget; actions added: `symbol_lookup`, `inspect_batch`. See PHASE21_STATUS.md.

@@ -23,6 +23,9 @@ class ActionType(StrEnum):
     INSPECT_DIFF = "inspect_diff"
     RUN_TEST = "run_test"
     APPLY_PATCH = "apply_patch"
+    CREATE_REPRODUCER = "create_reproducer"
+    RUN_REPRODUCER = "run_reproducer"
+    RUN_ECV_SUITE = "run_ecv_suite"
     # always-denied in Phase 1
     SHELL = "shell"
     RAW_COMMAND = "raw_command"
@@ -69,7 +72,7 @@ _ENV_NAME_RE = re.compile(r"^\.env(\..*)?$")
 
 # Test runners accepted by `run_test`. The argv is built here; callers never supply it.
 PYTEST_FLAGS = frozenset(
-    {"-x", "-q", "-v", "-vv", "--tb=short", "--tb=line", "--tb=no", "-s", "--maxfail=1"}
+    {"-x", "-q", "-v", "-vv", "--tb=short", "--tb=line", "--tb=no", "-s", "--maxfail=1", "-rf"}
 )
 MAX_TARGETS = 20
 MAX_KEYWORD_LEN = 200
@@ -81,6 +84,7 @@ SAFE_ENV = {
     "PYTHONDONTWRITEBYTECODE": "1",
     "PYTHONHASHSEED": "0",
     "PYTHONUNBUFFERED": "1",
+    "PYTHONPATH": "/workspace",
 }
 
 
@@ -93,6 +97,7 @@ class ActionRequest:
     patch_sha256: str | None = None
     keyword: str | None = None
     flags: tuple[str, ...] = ()
+    content: str | None = None  # reproducer source (create_reproducer only)
 
 
 @dataclass(frozen=True)
@@ -177,6 +182,23 @@ class ActionPolicy:
 
         if req.action in ALWAYS_DENIED:
             return self._deny_forbidden(req)
+
+        if req.action == ActionType.CREATE_REPRODUCER:
+            from patchproof.tools.reproducer import validate_reproducer
+
+            try:
+                validate_reproducer(req.content or "")
+            except ValueError as exc:
+                return deny("REPRODUCER_REJECTED", str(exc))
+            return allow("ALLOWED_REPRODUCER", "reproducer stored outside the source tree")
+        if req.action == ActionType.RUN_ECV_SUITE:
+            if req.target not in ("baseline", "candidate"):
+                return deny("ECV_TARGET_INVALID", "target must be 'baseline' or 'candidate'")
+            return allow("ALLOWED_ECV_SUITE", "fixed trusted runner, read-only mounts, no network")
+        if req.action == ActionType.RUN_REPRODUCER:
+            if req.target not in ("baseline", "candidate"):
+                return deny("REPRODUCER_TARGET_INVALID", "target must be 'baseline' or 'candidate'")
+            return allow("ALLOWED_REPRODUCER_RUN", "sandboxed read-only execution")
 
         if req.action in READ_ONLY | {ActionType.RUN_TEST, ActionType.APPLY_PATCH}:
             if req.action in (ActionType.LIST_FILES, ActionType.READ_FILE, ActionType.SEARCH):

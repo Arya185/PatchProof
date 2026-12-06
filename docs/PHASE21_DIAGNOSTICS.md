@@ -1,0 +1,19 @@
+# Phase 2.1 diagnostic report (from public Phase 2 run artifacts only)
+
+Sources: `runs/*/{metrics,transcript,reproduction,attempt_*}.json`, `audit/*.jsonl` of nine Phase 2 runs
+(seven mine; `phase2-20590-bm25-001` and `phase2-20590-sie-001` were launched by the user). No evaluator-private
+data, no reference patches, no held-out results were consulted. Phase 2 artefacts are preserved unchanged.
+
+| # | Finding | Evidence | Root cause | Phase 2.1 response |
+|---|---|---|---|---|
+| 1 | **Generation budget exhausted before a repair converged** | 6 of 9 runs end `limit:generation_limit` at 15/15 (the other three: two empty-reply failures, one provider outage) | one flat 15-request cap shared by inspection, reproduction and patching; ≈9–13 requests went to reads/searches, 1 to the reproducer, 1–2 to patching | stage budgets 12/6/14/8 (total 40), attempts 5; last turn of a stage restricted to its exit actions; stage caps sum to the total so patching is always reserved |
+| 2 | **Repeated inspection** | sie-003: 11 searches, 4 reads, many identical; sie-005: 10 searches | model re-issued identical searches; only the last 8 raw outputs were visible | Phase 2 added dedupe; Phase 2.1 adds a deduplicated ledger, `inspect_batch` (≤4 lookups per turn), `symbol_lookup`, and duplicates that cost no tool call |
+| 3 | **Exact-match edit failures** | lex-004, sie-004 (attempt 2), phase2-bm25-001: `old_text must match exactly once (found 0)` | model paraphrased/mis-indented code it had read | actionable feedback: closest line **plus a ±6-line numbered excerpt** of the snapshot file; multi-match feedback lists lines. Exact-match validation unchanged |
+| 4 | **Reproducers** | 5 of 5 runs that tried produced a genuine `behavioral_failure` | – (works) | unchanged; frozen reproducer + AST/sandbox rules kept |
+| 5 | **Provider availability** | `phase2-20590-sie-001`: `provider_error:unavailable`, 0 tokens, 24 s, HTTP 503 | client gave up after 3 retries / ~8 s of back-off, but SIE's documented cold start needs ≥150 s attempts and minutes of `Retry-After` retries | generation retry policy per SIE guidance: retry 429/503 **only with `Retry-After`** and without `X-SIE-Fallback-Error`, 120 s cap per wait, 600 s deadline, never retry 401/403/402/timeouts; logical requests vs HTTP attempts recorded separately |
+| 6 | **Empty replies** | sie-001/002: `reasoning_effort=medium` ⇒ empty content | reasoning consumed the output on this deployment | `reasoning_effort=none` kept (as instructed) |
+| 7 | **Context growth** | ≈6.1–7.4k input tokens/request, ~55% of it re-sent evidence; observations window held up to 24k chars of raw output | evidence text re-sent verbatim every turn; raw tool outputs | evidence full for the first 2 turns then compact; ledger of deduplicated excerpts capped at 36k chars (oldest-first eviction); issue, reproducer, current patch and latest verification never evicted |
+| 8 | **Missing implementation localisation** | B0 evidence led with unrelated files (e.g. a code-generation `Token` class); every patch targeted the symbol named in the issue, not where the behaviour is defined | whole-issue BM25/embedding queries are dominated by incidental words; nothing linked the issue's symbols to their definitions or base classes | generic symbol-aware localisation: issue symbols → AST definitions → class outlines (class attributes such as `__slots__`, methods) → bounded base-class expansion → tests/callers/docs; same in B0 and B1; selector no longer rewards file diversity for low-relevance items |
+| 9 | **Selector diversity bonus** | sie-004 evidence included `doc/…/gotchas.rst`, `solveset.py`, etc. at rank 4–10 | coverage term rewarded new files independent of relevance | coverage multiplied by relevance gate; relevance floor 0.1 unless symbol-linked |
+
+Items 1, 3, 5, 7, 8 are controller/retrieval changes; none contains case-specific knowledge.

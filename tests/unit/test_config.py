@@ -14,7 +14,12 @@ def make(**kw) -> Settings:
 def test_defaults_and_missing_sie_key_fails_clearly():
     s = make()
     assert s.sie_base_url == "https://api.superlinked.com"
-    assert s.max_repair_attempts == 3 and s.require_human_approval is True
+    assert (
+        s.max_repair_attempts == 5
+        and s.max_generation_requests == 40
+        and s.max_inspect_generations == 12
+        and s.require_human_approval is True
+    )
     with pytest.raises(ConfigError, match="SIE_API_KEY is not set"):
         s.require_sie()
 

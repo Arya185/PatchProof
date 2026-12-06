@@ -85,6 +85,9 @@ class SIEClient:
     backoff_cap_s: float = 20.0
     session: Any = field(default_factory=requests.Session)
     sleep: Callable[[float], None] = time.sleep
+    generation_policy: bool = False
+    deadline_s: float | None = None
+    max_retry_after_s: float = MAX_RETRY_AFTER_S
     _models_cache: list[ModelInfo] | None = field(default=None, init=False, repr=False)
 
     def __post_init__(self) -> None:
@@ -105,6 +108,14 @@ class SIEClient:
     def _request(
         self, method: str, path: str, body: dict[str, Any] | None = None
     ) -> tuple[Any, CallMeta]:
+        """One *logical* request. HTTP attempts (retries) are counted in `CallMeta.attempts`.
+
+        Embedding/rerank policy (default): retry 429/503, timeouts and connection errors, bounded
+        by `max_retries`. Generation policy (`generation_policy=True`, per SIE's retry guidance): a
+        generation may only be re-sent when SIE refused it before running it, i.e. 429/503 WITH a
+        `Retry-After` header and WITHOUT `X-SIE-Fallback-Error`; timeouts/connection errors are not
+        retried (the request may have run). `deadline_s` bounds total time spent retrying.
+        """
         url = f"{self.base_url}{path}"
         headers = {
             "Authorization": f"Bearer {self.api_key}",
@@ -113,20 +124,25 @@ class SIEClient:
         }
         t0 = time.perf_counter()
         last: SIEError | None = None
-        for attempt in range(1, self.max_retries + 2):
+        attempt = 0
+        slept: list[float] = []
+        while attempt <= self.max_retries:
+            attempt += 1
             try:
                 resp = self.session.request(
                     method, url, json=body, headers=headers, timeout=self.timeout_s
                 )
             except requests.Timeout:
                 last = SIEError("request timed out", kind="timeout", retryable=True)
-                self._maybe_wait(attempt, None, last)
+                if self.generation_policy or not self._wait(attempt, None, t0, slept):
+                    break
                 continue
             except requests.ConnectionError as exc:
                 last = SIEError(
                     f"connection error: {type(exc).__name__}", kind="connection", retryable=True
                 )
-                self._maybe_wait(attempt, None, last)
+                if self.generation_policy or not self._wait(attempt, None, t0, slept):
+                    break
                 continue
 
             rid = next(
@@ -141,6 +157,13 @@ class SIEClient:
                 raise SIEAccessError(
                     "SIE denied access (HTTP 403)", kind="access", status=403, request_id=rid
                 )
+            if status == 402:
+                raise SIEError(
+                    f"SIE refused the request: {self._error_code(resp)} (HTTP 402)",
+                    kind="credits_exhausted",
+                    status=402,
+                    request_id=rid,
+                )
             if status in RETRYABLE_STATUS:
                 last = SIEError(
                     f"SIE unavailable or rate limited (HTTP {status})",
@@ -149,7 +172,13 @@ class SIEClient:
                     request_id=rid,
                     retryable=True,
                 )
-                self._maybe_wait(attempt, resp.headers.get("Retry-After"), last)
+                retry_after = resp.headers.get("Retry-After")
+                if self.generation_policy and (
+                    retry_after is None or resp.headers.get("X-SIE-Fallback-Error")
+                ):
+                    break  # the request may have run upstream, or SIE gave no wait guidance
+                if not self._wait(attempt, retry_after, t0, slept):
+                    break
                 continue
             if status >= 400:
                 raise SIEError(
@@ -173,23 +202,38 @@ class SIEClient:
             return data, meta
         assert last is not None
         raise SIEError(
-            f"{last} after {self.max_retries + 1} attempts",
+            f"{last} after {attempt} HTTP attempt(s)",
             kind=last.kind,
             status=last.status,
             request_id=last.request_id,
+            attempts=attempt,
         )
 
-    def _maybe_wait(self, attempt: int, retry_after: str | None, err: SIEError) -> None:
+    def _wait(self, attempt: int, retry_after: str | None, t0: float, slept: list[float]) -> bool:
+        """Sleep before the next attempt. Returns False when retries/deadline are exhausted."""
         if attempt > self.max_retries:
-            return  # loop ends; caller raises
-        delay = min(self.backoff_cap_s, self.backoff_base_s * 2 ** (attempt - 1))
-        delay += random.uniform(0, delay * 0.1)  # noqa: S311 - jitter, not security
-        if retry_after:
+            return False
+        if self.generation_policy:
             try:
-                delay = max(delay, min(float(retry_after), MAX_RETRY_AFTER_S))
+                delay = float(retry_after) if retry_after is not None else 5.0
             except ValueError:
-                pass
+                delay = 5.0  # documented fallback when Retry-After is not whole seconds
+            delay = max(0.0, min(delay, self.max_retry_after_s))
+        else:
+            delay = min(self.backoff_cap_s, self.backoff_base_s * 2 ** (attempt - 1))
+            delay += random.uniform(0, delay * 0.1)  # noqa: S311 - jitter, not security
+            if retry_after:
+                try:
+                    delay = max(delay, min(float(retry_after), self.max_retry_after_s))
+                except ValueError:
+                    pass
+        # max(): real sleeps are already inside wall time; injected (test) sleeps are not.
+        elapsed = max(time.perf_counter() - t0, sum(slept))
+        if self.deadline_s is not None and elapsed + delay > self.deadline_s:
+            return False
+        slept.append(delay)
         self.sleep(delay)
+        return True
 
     @staticmethod
     def _error_code(resp: Any) -> str:

@@ -264,6 +264,29 @@ class Preparer:
             shutil.copytree(self.snapshot_dir(case_id), cand, symlinks=True)
             _make_writable(cand)
 
+    def reset_candidate(self, case_id: str) -> Path:
+        """Replace the candidate workspace with a fresh copy of the immutable snapshot.
+
+        The new copy is built beside the old one and swapped in, so a failure never leaves a
+        half-written candidate. Only the candidate directory is ever deleted.
+        """
+        cand = self.candidate_dir(case_id)
+        fresh = cand.with_name("candidate.new")
+        old = cand.with_name("candidate.old")
+        for leftover in (fresh, old):
+            if leftover.exists():
+                _make_writable(leftover)
+                shutil.rmtree(leftover)
+        shutil.copytree(self.snapshot_dir(case_id), fresh, symlinks=True)
+        _make_writable(fresh)
+        if cand.exists():
+            cand.rename(old)
+        fresh.rename(cand)
+        if old.exists():
+            _make_writable(old)
+            shutil.rmtree(old)
+        return cand
+
     def verify(self, case: CaseRecord) -> dict[str, Any]:
         """Re-verify an existing snapshot against its manifest and the requested commit."""
         m = self._load_manifest(case.instance_id)

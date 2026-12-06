@@ -12,6 +12,7 @@ dependencies = [
   "pydantic>=2.5",
   "pydantic-settings>=2.2",
   "requests>=2.31",
+  "numpy>=1.26",
 ]
 
 [project.optional-dependencies]
@@ -35,6 +36,8 @@ markers = [
 ]
 
 [tool.ruff]
+# the ECV runner is a trusted script that executes in the Python 3.9 sandbox, not in this interpreter
+extend-exclude = ["src/patchproof/verification/templates"]
 line-length = 100
 target-version = "py312"
 src = ["src", "tests"]
@@ -42,7 +45,10 @@ src = ["src", "tests"]
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B", "S"]
 # subprocess is used with argv lists and shell=False by design
-ignore = ["S101", "S603", "S607", "S404"]
+ignore = ["S101", "S603", "S607", "S404", "E501"]  # E501: formatter owns wrapping; long string literals are fine
 
 [tool.ruff.lint.per-file-ignores]
 "tests/**" = ["S", "B", "E501"]
+
+[tool.setuptools.package-data]
+patchproof = ["verification/templates/*.py"]

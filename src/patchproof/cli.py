@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 import sys
 import tempfile
 from pathlib import Path
@@ -341,6 +342,547 @@ def cmd_sandbox_build(_: argparse.Namespace) -> int:
     return 0
 
 
+# ---------------------------------------------------------------------- phase 2 helpers
+def _case_and_prep(settings: Settings, case_id: str):  # noqa: ANN202
+    from patchproof.prepare import Preparer
+    from patchproof.registry import load_registry
+
+    reg = load_registry(CASES_DIR)
+    if case_id not in reg:
+        raise PatchProofError(f"unknown case {case_id!r}")
+    prep = Preparer(settings.trusted_dir, settings.workspace_dir)
+    manifest = prep.verify(reg[case_id])  # recomputes the snapshot checksum
+    return reg[case_id], prep, manifest
+
+
+def _retriever(settings: Settings, case, prep, manifest, *, live_sie: bool):  # noqa: ANN001, ANN202
+    from patchproof.retrieval.pipeline import Retriever
+    from patchproof.sie.client import client_from_settings
+
+    return Retriever(
+        case=case,
+        snapshot_dir=prep.snapshot_dir(case.instance_id),
+        snapshot_sha256=manifest["snapshot_sha256"],
+        index_dir=settings.index_dir,
+        evaluator_dir=settings.evaluator_dir,
+        sie=client_from_settings(settings) if live_sie else None,
+        cache_path=settings.cache_path,
+        embed_model=settings.sie_embed_model,
+        rerank_model=settings.sie_rerank_model,
+        bm25_candidates=settings.bm25_candidates,
+        semantic_top_k=settings.semantic_top_k,
+        final_k=settings.final_evidence_k,
+        token_budget=settings.evidence_token_budget,
+        batch_size=settings.embed_batch_size,
+    )
+
+
+def cmd_llm_doctor(args: argparse.Namespace) -> int:
+    from patchproof.llm.client import LLMError, llm_from_settings
+
+    settings = _settings()
+    out(
+        f"LLM provider={settings.llm_provider} model={settings.safe_summary()['llm_effective_model']}"
+    )
+    if not args.live:
+        _status_line("live generation", SKIPPED, "run with --live (NOT verified)")
+        return 0
+    try:
+        llm = llm_from_settings(settings)
+    except PatchProofError as exc:
+        _status_line("live generation", BLOCKED, str(exc))
+        return 2
+    audit = _audit(settings, "llm_doctor")
+    t = audit.timer()
+    try:
+        r = llm.chat([{"role": "user", "content": "Reply with exactly: OK"}], max_tokens=64)
+    except (LLMError, SIEError) as exc:
+        _status_line("live generation", FAIL, f"{getattr(exc, 'kind', 'error')}: {exc}")
+        audit.emit(component="llm", action="doctor", decision="n/a", outcome="failure",
+                   reason_code=str(getattr(exc, "kind", "error")).upper(), duration_ms=t.ms())  # fmt: skip
+        return 1
+    caps = llm.capabilities() if llm.check_capability else {}
+    ok = "OK" in r.content
+    _status_line(
+        "live generation", PASS if ok else FAIL,
+        f"model={r.model} finish={r.finish_reason} latency={r.meta.latency_ms}ms request_id={r.meta.request_id} "
+        f"tokens(in/out/reasoning)={r.prompt_tokens}/{r.completion_tokens}/{r.reasoning_tokens} "
+        f"credits_charged={r.credits_charged} (provider credits, not money)",
+    )  # fmt: skip
+    if caps:
+        c = caps["capabilities"] or {}
+        out(
+            f"  discovered outputs={caps['outputs']} tools={c.get('tools')} grammar={c.get('grammar')}"
+        )
+    audit.emit(component="llm", action="doctor", decision="n/a", outcome="success" if ok else "failure",
+               reason_code="LIVE_OK" if ok else "UNEXPECTED_REPLY", duration_ms=t.ms(),
+               model_id=r.model, sie_request_id=r.meta.request_id)  # fmt: skip
+    return 0 if ok else 1
+
+
+def cmd_index_build(args: argparse.Namespace) -> int:
+    settings = _settings()
+    case, prep, manifest = _case_and_prep(settings, args.case)
+    m = _retriever(settings, case, prep, manifest, live_sie=False).build_index()
+    out(f"indexed {args.case}: {m['chunks']} chunks in {m['build_ms']} ms; parsers={m['parsers']}")
+    out(
+        f"  files seen={m['stats']['files_seen']} skipped={m['stats']['files_skipped']} duplicates folded={m['stats']['duplicates_folded']}"
+    )
+    out(f"  source: {m['source']}")
+    return 0
+
+
+def cmd_retrieve(args: argparse.Namespace) -> int:
+    settings = _settings()
+    case, prep, manifest = _case_and_prep(settings, args.case)
+    r = _retriever(settings, case, prep, manifest, live_sie=args.mode == "sie")
+    res = r.retrieve(args.query, args.mode)
+    for k, v in res.metrics.items():
+        if k != "sie_request_ids":
+            out(f"  {k}: {v}")
+    for e in res.selection.selected:
+        s = e.item.source
+        out(f"  {s.path}:{s.start_line}-{s.end_line} {s.symbol} [{e.category}] score={e.item.selection_score} "
+            f"rerank={e.item.rerank_score} bm25={e.item.bm25_score and round(e.item.bm25_score, 2)}")  # fmt: skip
+    return 0
+
+
+def _runtime(settings: Settings, args: argparse.Namespace):  # noqa: ANN202
+    from patchproof.agent.controller import Limits, RepairAgent
+    from patchproof.agent.runs import RunStore
+    from patchproof.llm.client import llm_from_settings
+    from patchproof.tools.docker_backend import DockerBackend, docker_available, image_present
+    from patchproof.tools.executor import ToolExecutor
+    from patchproof.tools.policy import ActionPolicy
+
+    ok, why = docker_available()
+    if not ok or not image_present(settings.sandbox_image):
+        raise PatchProofError(f"BLOCKED: sandbox unavailable ({why}); build the image first")
+    case, prep, manifest = _case_and_prep(settings, args.case)
+    store = RunStore(settings.runs_dir, args.run_id)
+    store.create()
+    audit = AuditLog(settings.audit_dir / f"{args.run_id}.jsonl", run_id=args.run_id)
+    retriever = _retriever(settings, case, prep, manifest, live_sie=args.mode == "sie")
+    retriever.load()  # index must have been built from this snapshot
+    llm = llm_from_settings(settings)
+    backend = DockerBackend(
+        settings.sandbox_image, workspace_root=settings.workspace_dir,
+        forbidden_roots=[settings.evaluator_dir], extra_mount_root=settings.runs_dir,
+    )  # fmt: skip
+    ex = ToolExecutor(
+        case_id=case.instance_id, snapshot_dir=prep.snapshot_dir(case.instance_id),
+        candidate_dir=prep.candidate_dir(case.instance_id),
+        policy=ActionPolicy(prep.candidate_dir(case.instance_id), evaluator_dir=settings.evaluator_dir),
+        audit=audit, backend=backend, timeout_s=settings.public_test_timeout_s,
+    )  # fmt: skip
+    limits = Limits(
+        max_attempts=settings.max_repair_attempts, max_tool_calls=settings.max_tool_calls,
+        max_generations=settings.max_generation_requests, wall_clock_s=settings.wall_clock_s,
+        evidence_tokens=settings.evidence_token_budget, public_test_timeout_s=settings.public_test_timeout_s,
+        max_inspect_generations=settings.max_inspect_generations,
+        max_reproduction_generations=settings.max_reproduction_generations,
+        max_patch_generations=settings.max_patch_generations,
+        max_verify_generations=settings.max_verify_generations, context_chars=settings.context_chars,
+        max_credits=settings.max_credits_per_run,
+    )  # fmt: skip
+    return RepairAgent(
+        case=case, mode=args.mode, run_id=args.run_id, llm=llm, retriever=retriever, executor=ex,
+        prep=prep, store=store, audit=audit, limits=limits,
+        sie_models=(settings.sie_embed_model, settings.sie_rerank_model),
+        extra_config={
+            "retrieval": {
+                "bm25_candidates": settings.bm25_candidates, "semantic_top_k": settings.semantic_top_k,
+                "final_evidence_k": settings.final_evidence_k, "evidence_token_budget": settings.evidence_token_budget,
+                "symbol_localization": "2.1", "selector": "2.1",
+            },
+            "llm_retry_deadline_s": settings.llm_retry_deadline_s,
+        },
+    )  # fmt: skip
+
+
+def cmd_repair(args: argparse.Namespace) -> int:
+    settings = _settings()
+    agent = _runtime(settings, args)
+    out(f"repair run {args.run_id}: case={args.case} mode={args.mode} model={agent.llm.model}")
+    out("Held-out grading is NOT triggered by this command.")
+    m = agent.run()
+    out(f"  final_state={m.final_state} termination={m.termination_reason}")
+    out(
+        f"  reproduction={m.reproduction_status} public_test_status={m.public_test_status} publicly_verified={m.publicly_verified}"
+    )
+    out(
+        f"  attempts={m.repair_attempts} tool_calls={m.tool_calls} llm_requests={m.llm_requests} blocked={m.blocked_actions} duration={m.duration_s}s"
+    )
+    out(f"  patch_sha256={m.patch_sha256} bytes={m.patch_size_bytes}")
+    out(f"  artefacts: {agent.store.dir}")
+    return 0 if m.final_state == "COMPLETE" else 1
+
+
+def cmd_run_inspect(args: argparse.Namespace) -> int:
+    from patchproof.agent.runs import RunStore
+
+    store = RunStore(_settings().runs_dir, args.run_id)
+    if not store.exists("metrics.json"):
+        out(f"no metrics for run {args.run_id}")
+        return 1
+    m = store.read_json("metrics.json")
+    keys = ["case_id", "configuration", "runtime_model", "final_state", "termination_reason", "reproduction_status",
+            "public_test_status", "publicly_verified", "baseline_test_outcome", "candidate_test_outcome",
+            "repair_attempts", "tool_calls", "llm_requests", "llm_input_tokens", "llm_output_tokens",
+            "llm_credits_charged", "blocked_actions", "invalid_actions", "patch_sha256", "patch_size_bytes", "duration_s"]  # fmt: skip
+    for k in keys:
+        out(f"  {k}: {m.get(k)}")
+    ev = store.dir / "evaluation.json"
+    out(
+        f"  independent_evaluation: {json.loads(ev.read_text())['status'] if ev.exists() else 'not_run'}"
+    )
+    out(f"  state trace: {' > '.join(m.get('state_trace', []))}")
+    return 0
+
+
+def cmd_evaluate_candidate(args: argparse.Namespace) -> int:
+    """Held-out grading of a FROZEN candidate. Never called by the repair loop."""
+    import hashlib
+
+    from patchproof.agent.runs import RunStore
+    from patchproof.evaluation.harness import SWEBenchAdapter
+
+    settings = _settings()
+    store = RunStore(settings.runs_dir, args.run_id)
+    if not store.exists("frozen.json"):
+        out("run has no frozen candidate; nothing to grade")
+        return 1
+    frozen = store.read_json("frozen.json")
+    patch = (store.dir / "candidate.patch").read_text()
+    if (
+        hashlib.sha256(patch.encode()).hexdigest() != frozen["patch_sha256"]
+        or frozen["case_id"] != args.case
+    ):
+        out("frozen candidate hash/case mismatch; refusing to grade")
+        return 1
+    if store.exists("evaluation.json") and not args.force:
+        out(
+            "this frozen candidate was already graded; one held-out evaluation per frozen candidate"
+        )
+        return 1
+    if not args.confirm_final:
+        out("refusing: pass --confirm-final to run the single independent held-out evaluation")
+        return 1
+    adapter = SWEBenchAdapter(
+        settings.trusted_dir, dataset=settings.swebench_dataset, namespace=settings.swebench_namespace,
+        expected_version=settings.swebench_pinned_version, timeout_s=settings.exec_timeout_s * 6,
+    )  # fmt: skip
+    audit = _audit(settings, "evaluate")
+    t = audit.timer()
+    res = adapter.evaluate_candidate(args.case, patch, model_name=args.run_id)
+    store.write_json("evaluation.json", {"status": res.status, "resolved": res.resolved, "run_id": res.run_id,
+                                         "patch_sha256": frozen["patch_sha256"], "swebench": res.swebench_version,
+                                         "kind": res.kind, "note": "held-out outcome; never fed back to the agent"})  # fmt: skip
+    audit.emit(component="evaluation", action="heldout_candidate_grading", decision="allow",
+               outcome="success" if res.resolved else "failure", reason_code=res.status.upper(), case_id=args.case,
+               duration_ms=t.ms(), candidate_patch_sha256=frozen["patch_sha256"])  # fmt: skip
+    out(
+        f"INDEPENDENT HELD-OUT EVALUATION: status={res.status} resolved={res.resolved} (run {res.run_id})"
+    )
+    return 0
+
+
+def cmd_metrics_compare(args: argparse.Namespace) -> int:
+    from patchproof.agent.runs import RunStore
+
+    settings = _settings()
+    rows = []
+    for rid in args.runs:
+        st = RunStore(settings.runs_dir, rid)
+        if not st.exists("metrics.json"):
+            out(f"missing metrics for {rid}")
+            return 1
+        m = st.read_json("metrics.json")
+        ev = (
+            json.loads((st.dir / "evaluation.json").read_text())["status"]
+            if st.exists("evaluation.json")
+            else "not_run"
+        )
+        retr = m["retrieval"][0] if m["retrieval"] else {}
+        rows.append((rid, m, ev, retr))
+
+    def stage(r, st):  # noqa: ANN001, ANN202
+        return int(r[1].get("stage_usage", {}).get(st, {}).get("requests", 0))
+
+    cols = [("controller", lambda r: r[1].get("controller_version", "phase2")), ("configuration", lambda r: r[1]["configuration"]),
+            ("final", lambda r: r[1]["final_state"]), ("termination", lambda r: r[1]["termination_reason"][:34]),
+            ("candidate_status", lambda r: r[1].get("candidate_status", "n/a")), ("repro", lambda r: r[1]["reproduction_status"][:18]),
+            ("public_verified", lambda r: r[1]["publicly_verified"]), ("attempts", lambda r: r[1]["repair_attempts"]),
+            ("gen insp/rep/patch/ver", lambda r: "/".join(str(stage(r, x)) for x in ("inspect", "reproduce", "patch", "verify"))),
+            ("tools", lambda r: r[1]["tool_calls"]), ("llm_req", lambda r: r[1]["llm_requests"]),
+            ("http_attempts", lambda r: r[1].get("llm_http_attempts", "n/a")),
+            ("tok_in", lambda r: r[1]["llm_input_tokens"]), ("tok_out", lambda r: r[1]["llm_output_tokens"]),
+            ("credits", lambda r: r[1]["llm_credits_charged"]), ("secs", lambda r: r[1]["duration_s"]),
+            ("retr_ms", lambda r: r[3].get("retrieval_latency_ms")), ("files", lambda r: r[3].get("unique_source_files")),
+            ("heldout", lambda r: r[2])]  # fmt: skip
+    out("run_id | " + " | ".join(c for c, _ in cols))
+    for r in rows:
+        out(f"{r[0]} | " + " | ".join(str(f(r)) for _, f in cols))
+    out("NOTE: runs from different controller versions are NOT a controlled comparison.")
+    out("CAUTION: B1 differs from B0 in several retrieval components at once (SIE embeddings, reranking, "
+        "provenance-aware selection); a single run per arm is an anecdote, not evidence of an effect.")  # fmt: skip
+    return 0
+
+
+# ---------------------------------------------------------------------- Phase 3: ECV
+ECV_EXIT = {"ACCEPT": 0, "REJECT": 10, "ABSTAIN": 20}
+RESULTS_DIR = PROJECT_ROOT / "results" / "phase3"
+
+
+def _ecv_controller(
+    settings: Settings,
+    case_id: str,
+    *,
+    name: str,
+    mode: str,
+    live: bool,
+    args: argparse.Namespace | None = None,
+):  # noqa: ANN202
+    from patchproof.llm.client import llm_from_settings
+    from patchproof.tools.docker_backend import DockerBackend, docker_available, image_present
+    from patchproof.verification.budget import Phase3Budget
+    from patchproof.verification.controller import ECVController, ECVPaths
+    from patchproof.verification.decision import DecisionConfig
+
+    ok, why = docker_available()
+    if not ok or not image_present(settings.sandbox_image):
+        raise PatchProofError(f"BLOCKED: sandbox unavailable ({why})")
+    case, prep, manifest = _case_and_prep(settings, case_id)
+    audit = AuditLog(settings.audit_dir / f"ecv-{name}.jsonl", run_id=f"ecv-{name}")
+    retriever = _retriever(settings, case, prep, manifest, live_sie=live and mode == "sie")
+    retriever.load()
+    backend = DockerBackend(settings.sandbox_image, workspace_root=settings.workspace_dir,
+                            forbidden_roots=[settings.evaluator_dir], extra_mount_root=settings.runs_dir)  # fmt: skip
+    cfg = DecisionConfig(
+        min_eligible_mutants=getattr(args, "min_eligible_mutants", 2),
+        min_mutation_score=getattr(args, "min_mutation_score", 0.67),
+    )
+    ctl = ECVController(
+        case=case, prep=prep, backend=backend, audit=audit, paths=ECVPaths(settings.runs_dir, settings.workspace_dir, RESULTS_DIR),
+        evaluator_dir=settings.evaluator_dir, budget=Phase3Budget(), decision_cfg=cfg, retriever=retriever, mode=mode,
+        extraction_llm=llm_from_settings(settings), verifier_llm=llm_from_settings(settings),  # two SEPARATE clients/histories
+        test_timeout_s=settings.public_test_timeout_s,
+    )  # fmt: skip
+    return ctl
+
+
+def cmd_ecv_prepare(args: argparse.Namespace) -> int:
+    from patchproof.benchmark.reporting import write_artifacts
+    from patchproof.verification.controller import PrepareFailure
+
+    settings = _settings()
+    ctl = _ecv_controller(settings, args.case, name=args.suite_id, mode=args.mode, live=True)
+    out("ECV prepare: the suite is built and frozen BEFORE any candidate is shown to the verifier.")
+    try:
+        m = ctl.prepare(args.suite_id)
+    except PrepareFailure as exc:
+        out(f"ABSTAIN at prepare ({exc.reason.value}): {exc}")
+        fail = {"suite_id": args.suite_id, "decision": "ABSTAIN", "reason": exc.reason.value, "detail": str(exc)[:300],
+                "diagnostics": exc.diagnostics, "budget": ctl.budget.snapshot()}  # fmt: skip
+        write_artifacts(
+            RESULTS_DIR / f"{args.suite_id}-failed",
+            manifest=None,
+            report=None,
+            comparison=None,
+            metrics=None,
+            synthetic=fail,
+        )
+        out(
+            f"  failure diagnostics (public data only): {RESULTS_DIR / (args.suite_id + '-failed') / 'synthetic_results.json'}"
+        )
+        return ECV_EXIT["ABSTAIN"]
+    write_artifacts(
+        RESULTS_DIR / args.suite_id, manifest=m, report=None, comparison=None, metrics=None
+    )
+    bc = m["diagnostics"]["baseline_classification"]
+    out(f"frozen suite {args.suite_id} digest={m['suite_digest']}")
+    out(
+        f"  constraints={len(m['constraints'])} tests={len(m['tests'])} bug_reproducing={bc['bug_reproducing']} regression_preservation={bc['regression_preservation']} dropped={len(bc['dropped'])}"
+    )
+    out(
+        f"  rejected constraints={len(m['diagnostics']['extraction']['rejected'])} rejected specs={len(m['diagnostics']['specs']['rejected'])}"
+    )
+    out(f"  budget used: {ctl.budget.snapshot()['used']}")
+    out(f"  artefacts: {RESULTS_DIR / args.suite_id}")
+    return 0
+
+
+def cmd_ecv_verify(args: argparse.Namespace) -> int:
+    from patchproof.benchmark.conditions import load_run_candidate
+    from patchproof.benchmark.metrics import ecv_case_metrics
+    from patchproof.benchmark.reporting import render_summary, write_artifacts
+    from patchproof.verification.freeze import load_manifest
+
+    settings = _settings()
+    if bool(args.run_id) == bool(args.patch_file):
+        out("provide exactly one of --run-id or --patch-file")
+        return 1
+    targets = list(args.targets or [])
+    notes: list[str] = []
+    if args.run_id:
+        loaded = load_run_candidate(settings.runs_dir, args.run_id)
+        if loaded["patch"] is None:
+            out(f"run {args.run_id} has no frozen candidate")
+            return 1
+        patch, targets = loaded["patch"], targets or loaded["targets"]
+    else:
+        patch = Path(args.patch_file).read_text()
+    ctl = _ecv_controller(
+        settings, args.case, name=args.verification_id, mode="lexical", live=False, args=args
+    )
+    sdir = ctl.paths.suite_dir(args.suite_id)
+    manifest = load_manifest(sdir)
+    if args.run_id:
+        prospective = (
+            loaded["frozen"]["frozen_at"]
+            > __import__("datetime").datetime.fromisoformat(manifest["frozen_at"]).timestamp()
+        )
+        notes.append(
+            "prospective: candidate was frozen after the verification suite"
+            if prospective
+            else "RETROSPECTIVE: candidate existed before the suite was frozen (the verifier never saw it)"
+        )
+    rep = ctl.verify(
+        args.suite_id, patch, public_targets=targets, verification_id=args.verification_id
+    )
+    d = rep.as_dict()
+    metrics = ecv_case_metrics(manifest, d)
+    write_artifacts(RESULTS_DIR / args.verification_id, manifest=manifest, report=d, comparison=None, metrics=metrics,
+                    summary=render_summary(f"ECV verification {args.verification_id}", d, None, notes))  # fmt: skip
+    st = rep.decision.state.value
+    out(f"ECV DECISION: {st} reasons={[r.value for r in rep.decision.reasons]}")
+    out(
+        f"  candidate={rep.candidate_sha256[:16]} suite={str(rep.suite_digest)[:16]} public={rep.public.get('candidate_outcome')} new_public_failures={rep.public.get('new_failures')}"
+    )
+    mu = rep.mutation
+    out(
+        f"  mutation: attempted={mu.get('attempted')} eligible={mu.get('eligible')} killed={mu.get('killed')} survived={mu.get('survived')} invalid={mu.get('invalid')} score={mu.get('mutation_score')} ({mu.get('unavailable_reason')})"
+    )
+    for n in notes:
+        out(f"  note: {n}")
+    out(
+        "  ACCEPT = verified under the implemented checks (not proof of correctness; does not authorise merging)."
+    )
+    out(f"  artefacts: {RESULTS_DIR / args.verification_id}")
+    return ECV_EXIT[st]
+
+
+def cmd_ecv_compare(args: argparse.Namespace) -> int:
+    from patchproof.benchmark.comparison import compare
+    from patchproof.benchmark.conditions import (
+        ConditionResult,
+        load_run_candidate,
+        official_status,
+        public_status,
+    )
+    from patchproof.benchmark.reporting import write_artifacts
+
+    settings = _settings()
+    rep = json.loads((RESULTS_DIR / args.verification_id / "verification_results.json").read_text())
+
+    def cond(label: str, run_id: str | None) -> ConditionResult | None:
+        if not run_id:
+            return None
+        ld = load_run_candidate(settings.runs_dir, run_id)
+        sha = ld["frozen"]["patch_sha256"] if ld["frozen"] else None
+        m = ld["metrics"]
+        return ConditionResult(label, args.case, run_id, sha, "historical_agent", False, public_status(ld), retrieval_mode=m.get("configuration"),
+                               controller_version=m.get("controller_version", "phase2"), official=official_status(settings.runs_dir, run_id))  # fmt: skip
+
+    b1 = cond("B1", args.b1_run)
+    assert b1 is not None
+    from datetime import datetime
+
+    suite_frozen = (
+        datetime.fromisoformat(rep["suite_frozen_at"]).timestamp()
+        if rep.get("suite_frozen_at")
+        else None
+    )
+    run_frozen = load_run_candidate(settings.runs_dir, args.b1_run)["frozen"]["frozen_at"]
+    prospective = bool(
+        suite_frozen and run_frozen > suite_frozen
+    )  # suite frozen BEFORE the candidate existed
+    ecv = ConditionResult("ECV", args.case, args.b1_run, rep["candidate_sha256"], "historical_agent", prospective, "n/a",
+                          ecv_decision=rep["decision"]["state"], ecv_reasons=rep["decision"]["reason_codes"], official=b1.official)  # fmt: skip
+    pub = {"outcome": rep["public"].get("candidate_outcome"), "passed": rep["public"].get("passed"), "new_failures": rep["public"].get("new_failures"),
+           "targets": rep["public"].get("targets")}  # fmt: skip
+    out_cmp = compare(cond("B0", args.b0_run), b1, ecv, pub)
+    write_artifacts(
+        RESULTS_DIR / args.verification_id,
+        manifest=None,
+        report=None,
+        comparison=out_cmp,
+        metrics=None,
+    )
+    ve = out_cmp["verification_effect"]
+    out(
+        f"B1 vs ECV on candidate {str(ve['b1_candidate_sha256'])[:16]}: valid={ve['valid']} B1 public={ve['b1_public_decision']} ECV={ve['ecv_decision']} {ve['ecv_reason_codes']}"
+    )
+    if "retrieval_effect" in out_cmp:
+        re_ = out_cmp["retrieval_effect"]
+        out(
+            f"B0 vs B1: B0 public={re_['b0']['public_decision']} B1 public={re_['b1']['public_decision']} same_controller={re_['same_controller_version']}"
+        )
+    for c in out_cmp["caveats"]:
+        out(f"  caveat: {c}")
+    return 0 if ve["valid"] else 1
+
+
+def cmd_ecv_report(args: argparse.Namespace) -> int:
+    if args.id == "all":
+        from patchproof.benchmark.reporting import aggregate
+
+        res = aggregate(RESULTS_DIR)
+        out(
+            f"aggregated {len(res['historical_ecv_verifications'])} historical verification(s); synthetic all-match={res['synthetic_all_match']}"
+        )
+        out(f"  written: {RESULTS_DIR / 'metrics.json'}, {RESULTS_DIR / 'summary.md'}")
+        return 0
+    d = RESULTS_DIR / args.id
+    if not d.exists():
+        out(f"no artefacts at {d}")
+        return 1
+    for f in sorted(d.iterdir()):
+        out(f"  {f.name} ({f.stat().st_size} bytes)")
+    if (d / "summary.md").exists():
+        out("")
+        out((d / "summary.md").read_text())
+    return 0
+
+
+def cmd_ecv_synthetic(args: argparse.Namespace) -> int:
+    from patchproof.benchmark.reporting import write_artifacts
+    from patchproof.verification.synthetic import SyntheticUnavailable, run_scenarios
+
+    out_dir = Path(args.out or RESULTS_DIR / "synthetic")
+    try:
+        with tempfile.TemporaryDirectory(prefix="pp-ecv-syn-") as tmp:
+            res = run_scenarios(Path(tmp) / "s")
+    except SyntheticUnavailable as exc:
+        out(f"BLOCKED: {exc}")
+        return 2
+    write_artifacts(
+        out_dir,
+        manifest=None,
+        report=None,
+        comparison=res["comparison_b1_vs_ecv_identical_candidate"],
+        metrics=res["tally"],
+        synthetic=res,
+    )
+    out(res["label"])
+    for r in res["scenarios"]:
+        out(
+            f"  [{'OK ' if r['match'] else 'BAD'}] {r['scenario']}: expected={r['expected']} observed={r['observed']}"
+        )
+    out(f"all scenarios match expectations: {res['all_match']}   artefacts: {out_dir}")
+    return 0 if res["all_match"] else 1
+
+
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="patchproof", description="PatchProof Phase 1 CLI")
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -362,6 +904,92 @@ def build_parser() -> argparse.ArgumentParser:
     eg = es.add_parser("gold", help="gold-patch INFRASTRUCTURE validation")
     eg.add_argument("--case", required=True)
     eg.set_defaults(fn=cmd_evaluate_gold)
+
+    ec = es.add_parser("candidate", help="independent held-out grading of a FROZEN candidate")
+    ec.add_argument("--case", required=True)
+    ec.add_argument("--run-id", required=True)
+    ec.add_argument(
+        "--confirm-final", action="store_true", help="acknowledge this is the single final grading"
+    )
+    ec.add_argument("--force", action="store_true")
+    ec.set_defaults(fn=cmd_evaluate_candidate)
+
+    ll = sub.add_parser("llm", help="runtime LLM")
+    lls = ll.add_subparsers(dest="sub", required=True)
+    ld = lls.add_parser("doctor")
+    ld.add_argument("--live", action="store_true")
+    ld.set_defaults(fn=cmd_llm_doctor)
+
+    ix = sub.add_parser("index", help="retrieval index")
+    ixs = ix.add_subparsers(dest="sub", required=True)
+    ib = ixs.add_parser("build")
+    ib.add_argument("--case", required=True)
+    ib.set_defaults(fn=cmd_index_build)
+
+    rt = sub.add_parser("retrieve", help="evidence retrieval")
+    rt.add_argument("--case", required=True)
+    rt.add_argument("--query", required=True)
+    rt.add_argument("--mode", choices=["lexical", "sie"], required=True)
+    rt.set_defaults(fn=cmd_retrieve)
+
+    rp = sub.add_parser("repair", help="autonomous repair attempt (does NOT run held-out grading)")
+    rp.add_argument("--case", required=True)
+    rp.add_argument("--mode", choices=["lexical", "sie"], required=True)
+    rp.add_argument("--run-id", required=True)
+    rp.set_defaults(fn=cmd_repair)
+
+    rn = sub.add_parser("run", help="run artefacts")
+    rns = rn.add_subparsers(dest="sub", required=True)
+    ri = rns.add_parser("inspect")
+    ri.add_argument("--run-id", required=True)
+    ri.set_defaults(fn=cmd_run_inspect)
+
+    mt = sub.add_parser("metrics", help="metrics")
+    mts = mt.add_subparsers(dest="sub", required=True)
+    mc = mts.add_parser("compare")
+    mc.add_argument("--runs", nargs="+", required=True)
+    mc.set_defaults(fn=cmd_metrics_compare)
+
+    ecv = sub.add_parser("ecv", help="Evidence-Guided Counterexample Verification (Phase 3)")
+    ecs = ecv.add_subparsers(dest="sub", required=True)
+    ep = ecs.add_parser(
+        "prepare", help="build + FREEZE the verification suite (no candidate involved)"
+    )
+    ep.add_argument("--case", required=True)
+    ep.add_argument("--suite-id", required=True)
+    ep.add_argument("--mode", choices=["sie", "lexical"], default="sie")
+    ep.set_defaults(fn=cmd_ecv_prepare)
+    ev_ = ecs.add_parser(
+        "verify",
+        help="verify a candidate against a frozen suite (exit 0 ACCEPT, 10 REJECT, 20 ABSTAIN)",
+    )
+    ev_.add_argument("--case", required=True)
+    ev_.add_argument("--suite-id", required=True)
+    ev_.add_argument("--verification-id", required=True)
+    ev_.add_argument("--run-id", help="frozen repair run whose candidate.patch is verified")
+    ev_.add_argument("--patch-file")
+    ev_.add_argument(
+        "--targets", nargs="*", help="public test files (default: those the repair run used)"
+    )
+    ev_.add_argument("--min-mutation-score", type=float, default=0.67)
+    ev_.add_argument("--min-eligible-mutants", type=int, default=2)
+    ev_.set_defaults(fn=cmd_ecv_verify)
+    ec_ = ecs.add_parser(
+        "compare", help="B0 / B1 / ECV comparison (B1 vs ECV uses the identical candidate hash)"
+    )
+    ec_.add_argument("--case", required=True)
+    ec_.add_argument("--verification-id", required=True)
+    ec_.add_argument("--b1-run", required=True)
+    ec_.add_argument("--b0-run")
+    ec_.set_defaults(fn=cmd_ecv_compare)
+    er_ = ecs.add_parser("report", help="show stored artefacts for a suite or verification id")
+    er_.add_argument("--id", required=True)
+    er_.set_defaults(fn=cmd_ecv_report)
+    es_ = ecs.add_parser(
+        "synthetic", help="run the synthetic ECV scenarios (real sandbox, scripted verifier)"
+    )
+    es_.add_argument("--out")
+    es_.set_defaults(fn=cmd_ecv_synthetic)
 
     s = sub.add_parser("security", help="security policy")
     ss = s.add_subparsers(dest="sub", required=True)

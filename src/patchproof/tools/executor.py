@@ -17,6 +17,7 @@ from typing import Any
 from patchproof.audit import AuditLog
 from patchproof.errors import PolicyViolation
 from patchproof.tools.docker_backend import ExecutionBackend
+from patchproof.tools.patching import validate_patch_text
 from patchproof.tools.policy import (
     ActionPolicy,
     ActionRequest,
@@ -24,7 +25,6 @@ from patchproof.tools.policy import (
     PolicyDecision,
     resolve_in_workspace,
     sensitive_part,
-    validate_patch_paths,
 )
 
 MAX_READ_BYTES = 200_000
@@ -57,7 +57,9 @@ class ToolExecutor:
         audit: AuditLog,
         backend: ExecutionBackend | None,
         timeout_s: int = 300,
+        allow_test_edits: bool = False,
     ) -> None:
+        self.allow_test_edits = allow_test_edits
         self.case_id = case_id
         self.snapshot_dir = Path(snapshot_dir)
         self.candidate_dir = Path(candidate_dir)
@@ -203,6 +205,8 @@ class ToolExecutor:
         *,
         keyword: str | None = None,
         flags: tuple[str, ...] = ("-q", "--tb=short"),
+        workspace: str = "candidate",
+        timeout_s: int | None = None,
     ) -> ToolResult:
         """Run an approved pytest command inside the Docker sandbox (network off, ro mount)."""
         req = ActionRequest(
@@ -221,7 +225,10 @@ class ToolExecutor:
             argv += ["-k", keyword]
         argv += targets
         res = self.backend.run(
-            argv, mount_dir=self.candidate_dir, writable=False, timeout_s=self.timeout_s
+            argv,
+            mount_dir=self._root(workspace),
+            writable=False,
+            timeout_s=timeout_s or self.timeout_s,
         )
         outcome = "failure" if res.timed_out else "success"
         self._done(
@@ -247,15 +254,18 @@ class ToolExecutor:
             return self._blocked(d)
         t0 = time.perf_counter()
         try:
-            if len(patch_text.encode()) > MAX_PATCH_BYTES:
-                raise ValueError("patch too large")
-            validate_patch_paths(patch_text)
+            validate_patch_text(patch_text, self.candidate_dir, allow_tests=self.allow_test_edits)
         except ValueError as exc:
             self.audit.emit(
-                component="executor", action="apply_patch", decision="deny", outcome="blocked",
-                reason_code="PATCH_PATH_REJECTED", case_id=self.case_id,
-                candidate_patch_sha256=sha, details={"error": str(exc)},
-            )  # fmt: skip
+                component="executor",
+                action="apply_patch",
+                decision="deny",
+                outcome="blocked",
+                reason_code="PATCH_PATH_REJECTED",
+                case_id=self.case_id,
+                candidate_patch_sha256=sha,
+                details={"error": str(exc)},
+            )
             return ToolResult(
                 False, PolicyDecision(False, "PATCH_PATH_REJECTED", str(exc)), f"BLOCKED: {exc}"
             )
@@ -264,12 +274,103 @@ class ToolExecutor:
                 ["git", "apply", "--whitespace=nowarn", *mode, "-"],
                 input=patch_text, cwd=self.candidate_dir, capture_output=True, text=True,
                 timeout=60, check=False,
+                # GIT_CEILING_DIRECTORIES stops git discovering an enclosing repository (e.g. the
+                # PatchProof checkout that contains workspaces/), so paths resolve against cwd only.
+                env={
+                    "PATH": "/usr/bin:/bin:/usr/local/bin",
+                    "GIT_CONFIG_NOSYSTEM": "1",
+                    "GIT_CONFIG_GLOBAL": "/dev/null",
+                    "GIT_CEILING_DIRECTORIES": str(self.candidate_dir.resolve().parent),
+                    "HOME": "/nonexistent",
+                },
             )  # fmt: skip
             if proc.returncode != 0:
                 self._done(req, d, t0, "failure", details={"error": proc.stderr[:200]})
                 return ToolResult(False, d, proc.stderr[:2000], exit_code=proc.returncode)
         self._done(req, d, t0, "success")
         return ToolResult(True, d, "applied", meta={"patch_sha256": sha})
+
+    # ------------------------------------------------------------------ reproducers
+    def create_reproducer(self, code: str, repro_dir: Path) -> ToolResult:
+        """Store a reproducer OUTSIDE the source tree (never part of the candidate diff)."""
+        req = ActionRequest(ActionType.CREATE_REPRODUCER, self.case_id, "repro.py", content=code)
+        d = self._gate(req)
+        if not d.allowed:
+            return self._blocked(d)
+        t0 = time.perf_counter()
+        repro_dir.mkdir(parents=True, exist_ok=True)
+        target = repro_dir / "repro.py"
+        if target.exists():
+            target.chmod(0o644)
+        tmp = repro_dir / ".repro.tmp"
+        tmp.write_text(code, encoding="utf-8")
+        tmp.replace(target)
+        self._done(req, d, t0, "success", details={"chars": len(code)})
+        return ToolResult(
+            True, d, "stored", meta={"sha256": hashlib.sha256(code.encode()).hexdigest()}
+        )
+
+    def run_reproducer(
+        self, which: str, repro_dir: Path, timeout_s: int | None = None
+    ) -> ToolResult:
+        from patchproof.tools.reproducer import classify
+
+        req = ActionRequest(ActionType.RUN_REPRODUCER, self.case_id, which)
+        d = self._gate(req)
+        if not d.allowed:
+            return self._blocked(d)
+        if self.backend is None:
+            raise PolicyViolation(
+                "NO_SANDBOX", "no execution backend configured; refusing to run on host"
+            )
+        t0 = time.perf_counter()
+        mount = self.snapshot_dir if which == "baseline" else self.candidate_dir
+        res = self.backend.run(
+            ["python", "/repro/repro.py"],
+            mount_dir=mount,
+            writable=False,
+            timeout_s=timeout_s or self.timeout_s,
+            extra_ro_mount=repro_dir,
+        )
+        out = classify(res.exit_code, res.stdout, res.stderr, res.timed_out)
+        self._done(
+            req, d, t0, "success" if not res.timed_out else "failure",
+            test_exit_code=res.exit_code, details={"classification": out.status, "target": which},
+        )  # fmt: skip
+        text = res.stdout[-4000:] + (("\n[stderr]\n" + res.stderr[-4000:]) if res.stderr else "")
+        return ToolResult(
+            ok=out.status == "passes", decision=d, output=text, exit_code=res.exit_code,
+            truncated=res.truncated, meta={"classification": out.status, "detail": out.detail},
+        )  # fmt: skip
+
+    def run_ecv_suite(
+        self, which: str, suite_dir: Path, timeout_s: int | None = None
+    ) -> ToolResult:
+        """Run the FROZEN ECV suite with the fixed trusted runner (argv is constant; spec data is never code)."""
+        req = ActionRequest(ActionType.RUN_ECV_SUITE, self.case_id, which)
+        d = self._gate(req)
+        if not d.allowed:
+            return self._blocked(d)
+        if self.backend is None:
+            raise PolicyViolation(
+                "NO_SANDBOX", "no execution backend configured; refusing to run on host"
+            )
+        t0 = time.perf_counter()
+        res = self.backend.run(
+            ["python", "/repro/ecv_runner.py"],
+            mount_dir=self.snapshot_dir if which == "baseline" else self.candidate_dir,
+            writable=False,
+            timeout_s=timeout_s or self.timeout_s,
+            extra_ro_mount=suite_dir,
+        )
+        self._done(
+            req, d, t0, "success" if not res.timed_out else "failure", test_exit_code=res.exit_code,
+            details={"target": which, "timed_out": res.timed_out},
+        )  # fmt: skip
+        return ToolResult(
+            ok=res.exit_code == 0, decision=d, output=res.stdout, exit_code=res.exit_code, truncated=res.truncated,
+            meta={"timed_out": res.timed_out, "stderr": res.stderr[-1500:]},
+        )  # fmt: skip
 
     def _root(self, which: str) -> Path:
         if which == "candidate":

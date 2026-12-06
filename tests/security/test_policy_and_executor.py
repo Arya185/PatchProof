@@ -332,6 +332,7 @@ def test_credentials_never_reach_container_argv(monkeypatch, tmp_path):
         "PYTHONDONTWRITEBYTECODE",
         "PYTHONHASHSEED",
         "PYTHONUNBUFFERED",
+        "PYTHONPATH",
     }
     assert "--env-file" not in cmd
 
@@ -418,7 +419,7 @@ def test_docker_mount_outside_workspace_home_or_evaluator_rejected(tmp_path):
 
 def test_single_bind_mount_only(tmp_path):
     cmd, root = good_cmd(tmp_path)
-    with pytest.raises(PolicyViolation, match="exactly one"):
+    with pytest.raises(PolicyViolation, match="exactly one workspace mount"):
         validate_docker_argv(
             [*cmd[:2], "-v", f"{root}:/x:ro", *cmd[2:]], allowed_mount_root=root, forbidden_roots=[]
         )

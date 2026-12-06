@@ -22,6 +22,7 @@ from patchproof.tools.policy import SAFE_ENV
 
 MAX_OUTPUT_BYTES = 64 * 1024
 CONTAINER_WORKDIR = "/workspace"
+REPRO_MOUNT = "/repro"
 FORBIDDEN_FLAGS = frozenset(
     {"--privileged", "--pid=host", "--network=host", "--net=host", "--ipc=host", "--userns=host"}
 )
@@ -40,7 +41,13 @@ class ExecResult:
 
 class ExecutionBackend(Protocol):
     def run(
-        self, argv: list[str], *, mount_dir: Path, writable: bool, timeout_s: int
+        self,
+        argv: list[str],
+        *,
+        mount_dir: Path,
+        writable: bool,
+        timeout_s: int,
+        extra_ro_mount: Path | None = None,
     ) -> ExecResult: ...
 
 
@@ -51,6 +58,7 @@ def build_docker_argv(
     mount_dir: Path,
     writable: bool,
     container_name: str,
+    extra_ro_mount: Path | None = None,
     memory: str = "2g",
     cpus: str = "2",
     pids: int = 256,
@@ -70,8 +78,10 @@ def build_docker_argv(
         "--pids-limit", str(pids),
         "--ulimit", "nofile=1024:1024",
         "-v", f"{mount_dir.resolve()}:{CONTAINER_WORKDIR}:{mode}",
-        "--workdir", CONTAINER_WORKDIR,
     ]  # fmt: skip
+    if extra_ro_mount is not None:
+        cmd += ["-v", f"{extra_ro_mount.resolve()}:{REPRO_MOUNT}:ro"]
+    cmd += ["--workdir", CONTAINER_WORKDIR]
     for key, value in SAFE_ENV.items():
         cmd += ["-e", f"{key}={value}"]
     cmd += [image, *argv]
@@ -79,7 +89,11 @@ def build_docker_argv(
 
 
 def validate_docker_argv(
-    cmd: list[str], *, allowed_mount_root: Path, forbidden_roots: list[Path]
+    cmd: list[str],
+    *,
+    allowed_mount_root: Path,
+    forbidden_roots: list[Path],
+    extra_mount_root: Path | None = None,
 ) -> None:
     """Static guard run before every container start (and unit-tested)."""
     joined = " ".join(cmd)
@@ -99,16 +113,30 @@ def validate_docker_argv(
     if user.split(":")[0] in {"0", "root"}:
         raise PolicyViolation("ROOT_USER", "container must not run as root")
     mounts = [cmd[i + 1] for i, a in enumerate(cmd) if a == "-v"]
-    if len(mounts) != 1:
-        raise PolicyViolation("MOUNTS", "exactly one bind mount is permitted")
-    src = Path(mounts[0].split(":")[0]).resolve()
-    root = allowed_mount_root.resolve()
-    if src != root and root not in src.parents:
-        raise PolicyViolation("MOUNT_OUTSIDE_WORKSPACE", "mount source outside workspace root")
-    for bad in forbidden_roots:
-        b = bad.expanduser().resolve()
-        if src == b or b in src.parents or src in b.parents:
-            raise PolicyViolation("MOUNT_FORBIDDEN", "mount overlaps a forbidden directory")
+    primary = [m for m in mounts if m.split(":")[1] == CONTAINER_WORKDIR]
+    extra = [m for m in mounts if m.split(":")[1] == REPRO_MOUNT]
+    if len(primary) != 1 or len(mounts) != len(primary) + len(extra) or len(extra) > 1:
+        raise PolicyViolation(
+            "MOUNTS", "exactly one workspace mount (+ optional read-only /repro) permitted"
+        )
+    roots = [(primary[0], allowed_mount_root)]
+    if extra:
+        if not extra[0].endswith(":ro") or extra_mount_root is None:
+            raise PolicyViolation(
+                "MOUNTS", "/repro mount must be read-only and within the runs root"
+            )
+        roots.append((extra[0], extra_mount_root))
+    for mount, root_dir in roots:
+        src = Path(mount.split(":")[0]).resolve()
+        root = root_dir.resolve()
+        if src != root and root not in src.parents:
+            raise PolicyViolation(
+                "MOUNT_OUTSIDE_WORKSPACE", "mount source outside its permitted root"
+            )
+        for bad in forbidden_roots:
+            b = bad.expanduser().resolve()
+            if src == b or b in src.parents or src in b.parents:
+                raise PolicyViolation("MOUNT_FORBIDDEN", "mount overlaps a forbidden directory")
     envs = [cmd[i + 1] for i, a in enumerate(cmd) if a == "-e"]
     for e in envs:
         key = e.split("=", 1)[0]
@@ -150,21 +178,41 @@ def _drain(stream, sink: bytearray, cap: int, flag: list[bool]) -> None:  # noqa
 
 class DockerBackend:
     def __init__(
-        self, image: str, *, workspace_root: Path, forbidden_roots: list[Path] | None = None
+        self,
+        image: str,
+        *,
+        workspace_root: Path,
+        forbidden_roots: list[Path] | None = None,
+        extra_mount_root: Path | None = None,
     ) -> None:
+        self.extra_mount_root = extra_mount_root
         self.image = image
         self.workspace_root = Path(workspace_root)
         self.forbidden_roots = forbidden_roots or []
 
     def run(
-        self, argv: list[str], *, mount_dir: Path, writable: bool, timeout_s: int
+        self,
+        argv: list[str],
+        *,
+        mount_dir: Path,
+        writable: bool,
+        timeout_s: int,
+        extra_ro_mount: Path | None = None,
     ) -> ExecResult:
         name = f"pp-{uuid.uuid4().hex[:12]}"
         cmd = build_docker_argv(
-            argv, image=self.image, mount_dir=mount_dir, writable=writable, container_name=name
+            argv,
+            image=self.image,
+            mount_dir=mount_dir,
+            writable=writable,
+            container_name=name,
+            extra_ro_mount=extra_ro_mount,
         )
         validate_docker_argv(
-            cmd, allowed_mount_root=self.workspace_root, forbidden_roots=self.forbidden_roots
+            cmd,
+            allowed_mount_root=self.workspace_root,
+            forbidden_roots=self.forbidden_roots,
+            extra_mount_root=self.extra_mount_root,
         )
         t0 = time.perf_counter()
         proc = subprocess.Popen(  # noqa: S603
