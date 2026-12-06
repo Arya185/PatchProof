@@ -20,3 +20,6 @@ audit/
 artifacts/
 results/
 gold.*.json
+
+# Old dependency backup
+requirements-before-swebench-fix.txt
