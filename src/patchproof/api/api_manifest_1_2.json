@@ -1,0 +1,12 @@
+{
+ "api": "api-1.2",
+ "api_1_0_manifest_sha256": "c04584775f1a37b81dce634cdc333d1775388c7e3225a21e53f2c6c5031c7790",
+ "api_1_1_manifest_sha256": "768fd2e51941ee3c7fa0cccf83a9e7384f1cf71abd46eadcdd3dad09b9704068",
+ "extends": "api-1.1",
+ "note": "adds approval, revocation and hash-bound patch export; earlier API sources and manifests unchanged",
+ "product_manifest_sha256": "ec91072690f575477ab7840fd06c51cfcf3a2641af2397baebd7b9f42db34091",
+ "source_sha256": {
+  "app_v12.py": "0fa0bc0eb634ca82495baaf03c7be23fd139a60128e87bcff2d9b976e0700e62",
+  "approval.py": "a9d74d51d48cdd883f51cc613eeee3a9facd017c5e392178c6ca4c35adf6318c"
+ }
+}

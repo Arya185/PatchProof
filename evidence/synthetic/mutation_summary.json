@@ -1,0 +1,8 @@
+{
+ "eligible": 5,
+ "killed": 5,
+ "killed_exclusively_by_ecv_tests": 1,
+ "label": "SYNTHETIC fixture with a scripted verifier; not an autonomous or historical result",
+ "note": "counters only; no per-mutant paired outcomes, so no improvement percentage is derived",
+ "scenario": "correct_candidate_accepted"
+}

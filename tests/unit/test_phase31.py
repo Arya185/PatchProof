@@ -204,9 +204,17 @@ def test_violated_precondition_is_invalid_and_distinct_from_a_defect():
         == "VIOLATED"
     )
     unchecked = sem(spec(), constraint(preconditions=("input is a list",)))
+    # 1.1.1 correction: a declared precondition we cannot verify with trusted structured checks must NOT yield VALID
     assert (
-        unchecked.precondition_status == "UNCHECKED_TEXT" and unchecked.validation_status == "VALID"
-    )  # warning only (documented limitation)
+        unchecked.precondition_status == "UNCHECKED_TEXT"
+        and unchecked.validation_status == "UNCERTAIN"
+    )
+    assert "PRECONDITIONS_UNCHECKED_REQUIRED" in codes(unchecked)
+    checked = sem(
+        spec(precondition_checks=[{"kind": "arg_nonempty", "arg": 0}]),
+        constraint(preconditions=("input is a list",)),
+    )
+    assert checked.precondition_status == "CHECKED" and checked.validation_status == "VALID"
 
 
 # ---------------------------------------------------------------- oracle validation
@@ -705,3 +713,59 @@ def test_threshold_is_stored_as_an_exact_ratio_not_a_rounded_decimal():
     assert 2 * den >= num * 3 and not (
         1 * den >= num * 3
     )  # 2/3 passes, 1/3 fails, evaluated with integers only
+
+
+def test_historical_manifest_integrity_is_reported_separately_from_current_source(tmp_path):
+    from patchproof.verification import protocol
+
+    root = tmp_path / "root"
+    (root / "src/patchproof").mkdir(parents=True)
+    (root / "src/patchproof/cli.py").write_text("x = 1\n")
+    out = root / "results/p1"
+    protocol.freeze(root, out, version="ecv-protocol-test-1")
+    ok = protocol.verify(root, out)
+    assert (
+        ok["status"] == "ACTIVE_OK"
+        and ok["manifest_integrity"] == "INTACT"
+        and ok["current_source_integrity"] == "MATCHES"
+    )
+    (root / "src/patchproof/cli.py").write_text("x = 2\n")  # source moves on
+    strict = protocol.verify(root, out)
+    assert (
+        not strict["ok"]
+        and strict["status"] == "FAILED"
+        and strict["manifest_integrity"] == "INTACT"
+        and strict["current_source_integrity"].startswith("DIFFERS")
+    )
+    hist = protocol.verify(root, out, manifest_only=True)
+    assert (
+        hist["ok"]
+        and hist["status"].startswith("HISTORICAL_MANIFEST_INTACT_BUT_SOURCE_DIFFERS")
+        and hist["drifted_files"] == ["src/patchproof/cli.py"]
+    )  # never reported as matching
+    # a child protocol records the parent digest and fails if the parent file is altered
+    child = root / "results/p2"
+    protocol.freeze(root, child, version="ecv-protocol-test-2", parent_dir=out)
+    assert protocol.verify(root, child)["status"] == "ACTIVE_OK"
+    (out / "protocol_manifest.sha256").chmod(0o644)
+    (out / "protocol_manifest.sha256").write_text("0" * 64 + "  protocol_manifest.json\n")
+    assert any("parent protocol digest" in p for p in protocol.verify(root, child)["problems"])
+
+
+def test_active_protocol_pointer_resolution_fails_closed(tmp_path):
+    from patchproof.verification import protocol
+
+    root = tmp_path / "root"
+    (root / "src/patchproof").mkdir(parents=True)
+    (root / "src/patchproof/cli.py").write_text("x = 1\n")
+    (root / "results").mkdir()
+    with pytest.raises(FileNotFoundError):
+        protocol.resolve_active(root)
+    out = root / "results/p1"
+    protocol.freeze(root, out, version="ecv-protocol-test-1")
+    protocol.activate(root, out)
+    assert protocol.resolve_active(root) == out
+    (out / "protocol_manifest.sha256").chmod(0o644)
+    (out / "protocol_manifest.sha256").write_text("1" * 64 + "  protocol_manifest.json\n")
+    with pytest.raises(ValueError):
+        protocol.resolve_active(root)

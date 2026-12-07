@@ -659,6 +659,9 @@ def _ecv_controller(
     backend = DockerBackend(settings.sandbox_image, workspace_root=settings.workspace_dir,
                             forbidden_roots=[settings.evaluator_dir], extra_mount_root=settings.runs_dir)  # fmt: skip
     cfg = DecisionConfig(
+        policy_version=getattr(
+            args, "policy", "ecv-v1.0"
+        ),  # reaches the controller: prepare() dispatches on this
         min_eligible_mutants=getattr(args, "min_eligible_mutants", 2),
         min_mutation_score=getattr(args, "min_mutation_score", 0.67),
     )
@@ -676,8 +679,12 @@ def cmd_ecv_prepare(args: argparse.Namespace) -> int:
     from patchproof.verification.controller import PrepareFailure
 
     settings = _settings()
-    ctl = _ecv_controller(settings, args.case, name=args.suite_id, mode=args.mode, live=True)
-    out("ECV prepare: the suite is built and frozen BEFORE any candidate is shown to the verifier.")
+    ctl = _ecv_controller(
+        settings, args.case, name=args.suite_id, mode=args.mode, live=True, args=args
+    )
+    out(
+        f"ECV prepare (policy {args.policy}): the suite is built and frozen BEFORE any candidate is shown to the verifier."
+    )
     try:
         m = ctl.prepare(args.suite_id)
     except PrepareFailure as exc:
@@ -700,7 +707,9 @@ def cmd_ecv_prepare(args: argparse.Namespace) -> int:
         RESULTS_DIR / args.suite_id, manifest=m, report=None, comparison=None, metrics=None
     )
     bc = m["diagnostics"]["baseline_classification"]
-    out(f"frozen suite {args.suite_id} digest={m['suite_digest']}")
+    out(
+        f"frozen suite {args.suite_id} digest={m['suite_digest']} policy={m['config']['decision']['policy_version']}"
+    )
     out(
         f"  constraints={len(m['constraints'])} tests={len(m['tests'])} bug_reproducing={bc['bug_reproducing']} regression_preservation={bc['regression_preservation']} dropped={len(bc['dropped'])}"
     )
@@ -940,26 +949,53 @@ def cmd_ecv_v11_report(args: argparse.Namespace) -> int:
 def cmd_ecv_protocol(args: argparse.Namespace) -> int:
     from patchproof.verification import protocol
 
-    root, out_dir = PROJECT_ROOT, Path(args.out)
+    root = PROJECT_ROOT
+    if args.out is None and args.action == "verify":  # plain `verify` means: the ACTIVE protocol
+        args.active = True
+    if args.out is None and args.action == "freeze":
+        out("freeze requires an explicit --out directory (frozen protocols are never overwritten)")
+        return 1
+    out_dir = Path(args.out) if args.out else root / "results/phase3_1"
     if args.action == "freeze":
         try:
             mf, digest = protocol.freeze(
-                root, out_dir, originals_manifest=out_dir / "original_artifacts_manifest.json"
+                root,
+                out_dir,
+                originals_manifest=PROJECT_ROOT
+                / "results/phase3_1/original_artifacts_manifest.json",
+                version=args.version or protocol.PROTOCOL_VERSION,
+                parent_dir=Path(args.parent) if args.parent else None,
             )
         except FileExistsError as exc:
             out(f"refused: {exc}")
             return 1
+        if args.activate:
+            out(f"active protocol pointer: {protocol.activate(root, out_dir)}")
         out(
-            f"froze {protocol.PROTOCOL_VERSION}: {mf}\n  sha256={digest}\n  verify with: patchproof ecv protocol verify --out {out_dir}"
+            f"froze {args.version or protocol.PROTOCOL_VERSION}: {mf}\n  sha256={digest}\n  verify with: patchproof ecv protocol verify --out {out_dir}"
         )
         return 0
     if args.action == "verify":
-        r = protocol.verify(root, out_dir)
-        out(
-            f"protocol verification: {'OK' if r['ok'] else 'FAILED'} version={r.get('protocol_version')} sha256={r.get('manifest_sha256')} source_files={r.get('source_files')}"
-        )
+        historical = args.manifest_only or args.historical
+        if args.active:
+            try:
+                out_dir = protocol.resolve_active(root)
+            except (FileNotFoundError, ValueError) as exc:
+                out(f"cannot resolve the active protocol: {exc}")
+                return 1
+        r = protocol.verify(root, out_dir, manifest_only=historical)
+        out(f"protocol {r.get('protocol_version')} sha256={r.get('manifest_sha256')}")
+        out(f"  manifest integrity (historical): {r.get('manifest_integrity')}")
+        out(f"  current source integrity:        {r.get('current_source_integrity')}")
+        out(f"  status: {r.get('status')}")
         for p in r["problems"]:
             out(f"  problem: {p}")
+        if r.get("note"):
+            out(f"  note: {r['note']}")
+        if historical and r.get("status", "").startswith("HISTORICAL") and r["drifted_files"]:
+            out(
+                "  this protocol does NOT describe the current source; verify the ACTIVE protocol with `patchproof ecv protocol verify --active`"
+            )
         return 0 if r["ok"] else 1
     r = protocol.verify_originals(root)
     out(
@@ -1045,6 +1081,12 @@ def build_parser() -> argparse.ArgumentParser:
     ep.add_argument("--case", required=True)
     ep.add_argument("--suite-id", required=True)
     ep.add_argument("--mode", choices=["sie", "lexical"], default="sie")
+    ep.add_argument(
+        "--policy",
+        choices=["ecv-v1.0", "ecv-v1.1"],
+        default="ecv-v1.0",
+        help="decision policy the suite is frozen under (recorded in the manifest; verification always uses the recorded policy)",
+    )
     ep.set_defaults(fn=cmd_ecv_prepare)
     ev_ = ecs.add_parser(
         "verify",
@@ -1082,7 +1124,33 @@ def build_parser() -> argparse.ArgumentParser:
         help="freeze / verify the ECV v1.1 protocol manifest; verify original Phase 3 artefacts",
     )
     epr.add_argument("action", choices=["freeze", "verify", "originals"])
-    epr.add_argument("--out", default=str(RESULTS_DIR.parent / "phase3_1"))
+    epr.add_argument("--version", default=None, help="protocol version label for freeze")
+    epr.add_argument(
+        "--parent",
+        default=None,
+        help="directory of the parent protocol manifest (recorded, never modified)",
+    )
+    epr.add_argument(
+        "--active",
+        action="store_true",
+        help="verify the designated ACTIVE protocol (strict: manifest AND current source)",
+    )
+    epr.add_argument(
+        "--activate", action="store_true", help="with freeze: designate the new protocol as active"
+    )
+    epr.add_argument(
+        "--historical",
+        action="store_true",
+        help="verify only the historical manifest integrity; reports source drift explicitly",
+    )
+    epr.add_argument(
+        "--manifest-only",
+        action="store_true",
+        help="verify only the manifest/digest; report source drift as information",
+    )
+    epr.add_argument(
+        "--out", default=None, help="protocol directory (verify default: the active protocol)"
+    )
     epr.set_defaults(fn=cmd_ecv_protocol)
     es_ = ecs.add_parser(
         "synthetic", help="run the synthetic ECV scenarios (real sandbox, scripted verifier)"

@@ -1,0 +1,74 @@
+{
+ "candidate_sha256": "b4b277ab0bee13e35684f63a512bbebb19b7f38427c2fb2ee10d395100b6c6bd",
+ "classification": "FULL_WORKFLOW_VALIDATED_UNCERTIFIED",
+ "classification_note": "ECV abstained: the candidate is uncertified; correctness for this example comes from the separate fixture check",
+ "commit": "8db22c4dd58669318c90bbec14c590bed1f81064",
+ "duration_s": 35.883,
+ "ecv": {
+  "decision": "ABSTAIN",
+  "frozen_bug_reproducing_tests": 0,
+  "frozen_regression_tests": 3,
+  "frozen_suite_sha256": "71e22d889d329ff3d64ff9bae629d1aeafe0d3aad69c043afdc20c8479bed312",
+  "preparation": "FROZEN",
+  "reasons": [
+   "REQUIRED_CONSTRAINT_UNVERIFIED"
+  ]
+ },
+ "events": [
+  "job_queued",
+  "repair_started",
+  "snapshot_prepared",
+  "repository_validated",
+  "sandbox_preflight_passed",
+  "indexing_completed",
+  "constraints_extracted",
+  "ecv_preparation_completed",
+  "suite_frozen",
+  "repair_agent_finished",
+  "candidate_generated",
+  "verification_completed",
+  "verification_decision",
+  "mutation_completed",
+  "public_tests_completed",
+  "job_completed"
+ ],
+ "independent_fixture_correctness": {
+  "passed": true,
+  "scope": "fixture-specific check run after the job; never shown to the agent"
+ },
+ "job_id": "job_5bfd5d5ac54fdca5",
+ "label": "Live product validation on ONE controlled toy fixture (not a benchmark, not a large-repository case)",
+ "models": {
+  "embedding": "BAAI/bge-m3",
+  "generation": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+  "rerank": "Qwen/Qwen3-Reranker-0.6B"
+ },
+ "mutation": {
+  "additional_ecv_kills": 0,
+  "attempted": 3,
+  "eligible": 3,
+  "errors": 0,
+  "invalid": 0,
+  "killed": 3,
+  "killed_by_ecv": 3,
+  "killed_by_public": 3,
+  "survived": 0
+ },
+ "public_tests": true,
+ "repair_agent": {
+  "authorized_tool_executions": 8,
+  "blocked_actions": 0,
+  "invalid_actions": 0,
+  "repair_attempts": 1,
+  "requests": 3
+ },
+ "repository": "https://github.com/Arya185/medianlib-demo",
+ "sie": {
+  "credits": 819.0,
+  "dollar_cost": "not reported (rate unverified)",
+  "input_tokens": 14183,
+  "output_tokens": 3258,
+  "requests": 6
+ },
+ "snapshot_sha256": "d2096dca1c5e344cc3c22957a4a2a7a4e43d0dfc8fb6c8827d4182d5d1ef5fc0"
+}

@@ -1,0 +1,74 @@
+{
+ "action_capabilities": {
+  "capability_text_sha256": "51ccd566253b1d79f871c0276d62a437e0d575187682e9fd54226dc5905aab20",
+  "default_mode": "batch",
+  "nested_batch_actions": [
+   "read_file",
+   "search",
+   "symbol_lookup"
+  ]
+ },
+ "correction_budgets": {
+  "agent_invalid_in_row": "unchanged (engine default 5)",
+  "ecv_semantic_correction_rounds_max": 1,
+  "ecv_verifier_requests_total": 2
+ },
+ "engine_versions": {
+  "agent_controller": "phase2.1",
+  "ecv_policy": "ecv-v1.1"
+ },
+ "historical_protocol_reference": {
+  "active_protocol_file": "results/active_protocol.json",
+  "content_sha256": "4933351091a7ba3d20e4dfbe8d6a7cf567cddd5a324781dca4166f929d325ceb",
+  "fields": {
+   "manifest_sha256": "768cf77d863d120543a0abc4dacb1d744bf1e21c67d24f16c4332c755777ef71",
+   "version": "ecv-protocol-1.2.1"
+  }
+ },
+ "kind": "product execution protocol; not a benchmark protocol",
+ "model_configuration": "taken from Settings at run time (embedding BAAI/bge-m3, rerank Qwen/Qwen3-Reranker-0.6B, generation via SIE, reasoning_effort=none); recorded in each product report",
+ "precondition_coverage_policy": {
+  "fail_closed": true,
+  "rules": [
+   "NONEMPTY",
+   "LIST",
+   "SORTED",
+   "INT",
+   "STR",
+   "NUMERIC_ELEMENTS",
+   "ENVIRONMENT"
+  ],
+  "unmapped": "UNSUPPORTED -> quarantine",
+  "version": "product-precondition-coverage-1"
+ },
+ "prompts": {
+  "agent": {
+   "action_mode": "batch",
+   "sha256": "386d786be0e66aeabfab7a71c941d2064b8a650f24006733a1a5db534f448ad3",
+   "version": "product-agent-prompt-1"
+  },
+  "verifier_guidance": {
+   "sha256": "3aa887e6f2514c447740216746a505a5f839a4f394ed98ba587dabbc441f4f8a",
+   "version": "product-verifier-guidance-1"
+  }
+ },
+ "protocol": "product-protocol-1.0",
+ "safety": {
+  "credentials": "controller process only",
+  "diagnostics": "hashes, lengths, codes; no raw provider text",
+  "sandbox": "network none, read-only root, caps dropped, non-root, job-only mounts"
+ },
+ "source_sha256": {
+  "agent_adapter.py": "cb97a6f91873a8680c58a74adf8649607329c281fe7a901c28b4eac2e6a3813f",
+  "case_factory.py": "188c430fd019db90c7d88e20665879252a566939c344aa327145995af320ea80",
+  "config.py": "606e7d6e17c71436123381d6a7b736c3308f718c6a16f17e7dc2f2bebbecd8a8",
+  "diagnostics.py": "50bd5d2231457c7b89587c0f1bdb3add4c1d66c7866360aba8aadf7f9e3bac21",
+  "ecv_adapter.py": "df14d6f82c01f35c34f089be013a1341e921c51f42068c906f225390d6b0b754",
+  "environment.py": "4ed14dbd184b26e8b985850cb82d69ab404415029710557d39a6d6b288e108e8",
+  "ingest.py": "8d1366615ace535068d73dc9bfde08b854d7246a286848581035b51110b50719",
+  "jobs.py": "44bf6c308b2ae635194c31805ec167c4ad919b54ca9bcb6692f732f8347ddb9d",
+  "result.py": "035b3260b54884df815e8eabddd7a39273c3d2f170ea2f27ec825aa82ff9b69f",
+  "runtime.py": "31485a6792ad2b4bd505214f77d255d979a46edc0c894bb4f824b4c22b7a575a",
+  "safety.py": "9f89245550a714b5ea61f511515c083b8f72494a9bcb0d4513e8cb90c7bcb4aa"
+ }
+}

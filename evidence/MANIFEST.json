@@ -1,0 +1,360 @@
+{
+ "files": [
+  {
+   "derivative": "evidence/historical/benchmark_summary.json",
+   "derivative_sha256": "c25ed4a54d7a9ac5e9a491f8429f82643a3b24994e7cb28cb18fc1b11b2af21a",
+   "excluded_categories": "raw model transcripts, session tokens, host paths, process IDs, private correctness-check code, raw approval-state files, held-out tests, gold patches, evaluator data, source snippets",
+   "fields_retained": "computed counts only",
+   "note": "source hashes are provenance references to originals that are not published; they are not independent public verification of the originals' contents",
+   "sources": [
+    {
+     "path": "results/phase4_3/official_outcomes_recovered.json",
+     "sha256": "618ee82a0bc3e3c2fd80e80c44f4fb9a5e41979409293c487254230af7c93c12",
+     "source_remains_private_or_unpublished": true
+    },
+    {
+     "path": "results/phase4_2/final_candidate_registry.json",
+     "sha256": "8d4781c8782b84578b99f7a6a95bd96744f026195c434cef307ea96e32e86873",
+     "source_remains_private_or_unpublished": true
+    },
+    {
+     "path": "results/phase4_2/final_experiment_manifest.json",
+     "sha256": "901b39571d4626b18bf220459aa9796066cf056652fffd871101352b1dd5e894",
+     "source_remains_private_or_unpublished": true
+    }
+   ],
+   "sources_inspected_in_this_phase": true
+  },
+  {
+   "derivative": "evidence/historical/case_outcomes.json",
+   "derivative_sha256": "5d8f8f1ab912a39226d27662dd18157b3e7a46392cc7078dcf270a3cbc161cb3",
+   "excluded_categories": "raw model transcripts, session tokens, host paths, process IDs, private correctness-check code, raw approval-state files, held-out tests, gold patches, evaluator data, source snippets",
+   "fields_retained": "run ids, hashes, outcomes, statuses",
+   "note": "source hashes are provenance references to originals that are not published; they are not independent public verification of the originals' contents",
+   "sources": [
+    {
+     "path": "results/phase4_3/official_outcomes_recovered.json",
+     "sha256": "618ee82a0bc3e3c2fd80e80c44f4fb9a5e41979409293c487254230af7c93c12",
+     "source_remains_private_or_unpublished": true
+    },
+    {
+     "path": "results/phase4_2/final_candidate_registry.json",
+     "sha256": "8d4781c8782b84578b99f7a6a95bd96744f026195c434cef307ea96e32e86873",
+     "source_remains_private_or_unpublished": true
+    }
+   ],
+   "sources_inspected_in_this_phase": true
+  },
+  {
+   "derivative": "evidence/historical/official_grading_summary.json",
+   "derivative_sha256": "1568a7ec5fd36d57387d49f2ebcc34d003c498e9ac77cfdb95293797c705181e",
+   "excluded_categories": "raw model transcripts, session tokens, host paths, process IDs, private correctness-check code, raw approval-state files, held-out tests, gold patches, evaluator data, source snippets",
+   "fields_retained": "case, run, hash, status, resolved",
+   "note": "source hashes are provenance references to originals that are not published; they are not independent public verification of the originals' contents",
+   "sources": [
+    {
+     "path": "results/phase4_3/official_outcomes_recovered.json",
+     "sha256": "618ee82a0bc3e3c2fd80e80c44f4fb9a5e41979409293c487254230af7c93c12",
+     "source_remains_private_or_unpublished": true
+    }
+   ],
+   "sources_inspected_in_this_phase": true
+  },
+  {
+   "derivative": "evidence/historical/verification_summary.json",
+   "derivative_sha256": "3cb52ca1ba84128c37b884628c455d4cb2756dc2d024922663e64e60817ff570",
+   "excluded_categories": "raw model transcripts, session tokens, host paths, process IDs, private correctness-check code, raw approval-state files, held-out tests, gold patches, evaluator data, source snippets",
+   "fields_retained": "decisions, funnel counts, reason counts",
+   "note": "source hashes are provenance references to originals that are not published; they are not independent public verification of the originals' contents",
+   "sources": [
+    {
+     "path": "results/phase4_2/case_results.json",
+     "sha256": "44b0c9b43a0427cecd779e5af1611aecdd99e51af7005e0c2921bbb09b024c32",
+     "source_remains_private_or_unpublished": true
+    },
+    {
+     "path": "results/phase4_2/final_candidate_registry.json",
+     "sha256": "8d4781c8782b84578b99f7a6a95bd96744f026195c434cef307ea96e32e86873",
+     "source_remains_private_or_unpublished": true
+    }
+   ],
+   "sources_inspected_in_this_phase": true
+  },
+  {
+   "derivative": "evidence/synthetic/mutation_summary.json",
+   "derivative_sha256": "1119eabe5c82b6282360f450ac6f703fc0c7b66cb716f7e18354ffbf430e8adf",
+   "excluded_categories": "raw model transcripts, session tokens, host paths, process IDs, private correctness-check code, raw approval-state files, held-out tests, gold patches, evaluator data, source snippets",
+   "fields_retained": "mutation counters",
+   "note": "source hashes are provenance references to originals that are not published; they are not independent public verification of the originals' contents",
+   "sources": [
+    {
+     "path": "results/phase3/synthetic/synthetic_results.json",
+     "sha256": "83ddc456b799ab095db7e67250e17658da36837fe46808be73554cbb997f1119",
+     "source_remains_private_or_unpublished": true
+    }
+   ],
+   "sources_inspected_in_this_phase": true
+  },
+  {
+   "derivative": "evidence/product/live_validation.json",
+   "derivative_sha256": "a6c4ab75d4dda6f0088ddc102a0797d4eaf845506bdf2ef2c729c09025922b4f",
+   "excluded_categories": "raw model transcripts, session tokens, host paths, process IDs, private correctness-check code, raw approval-state files, held-out tests, gold patches, evaluator data, source snippets",
+   "fields_retained": "selected report, metrics and suite counts",
+   "note": "source hashes are provenance references to originals that are not published; they are not independent public verification of the originals' contents",
+   "sources": [
+    {
+     "path": "product_data/jobs/job_5bfd5d5ac54fdca5/report/product_report.json",
+     "sha256": "73424919dd21853c24955ca47ef3333d9ab6226e0db4f2ded0ede80c34f2f20d",
+     "source_remains_private_or_unpublished": true
+    },
+    {
+     "path": "product_data/jobs/job_5bfd5d5ac54fdca5/report/independent_validation.json",
+     "sha256": "be75d93454cc85a936646b57147c3a63feb08b8a68f25493d0a81fcf3e0d1831",
+     "source_remains_private_or_unpublished": true
+    },
+    {
+     "path": "product_data/jobs/job_5bfd5d5ac54fdca5/runs/product-run-1/metrics.json",
+     "sha256": "0abccc75993fdb104ba7f43dfb4630fadbbc5bfba08eb525b85b66208e63de5c",
+     "source_remains_private_or_unpublished": true
+    },
+    {
+     "path": "product_data/jobs/job_5bfd5d5ac54fdca5/runs/ecv/product-suite-1/freeze_manifest.json",
+     "sha256": "4c6e0efeb31fa0e9fde0513900a1029d22b3f4b85559e2de9fd73fe635dc2624",
+     "source_remains_private_or_unpublished": true
+    },
+    {
+     "path": "product_data/jobs/job_5bfd5d5ac54fdca5/api_events.jsonl",
+     "sha256": "4ef49ca8198b93c2847756d0384b9a2fe23f2f7d424f6dd8d4daa38b5d8b9969",
+     "source_remains_private_or_unpublished": true
+    }
+   ],
+   "sources_inspected_in_this_phase": true
+  },
+  {
+   "derivative": "evidence/product/approval_export_summary.json",
+   "derivative_sha256": "d2094a5b8873f8d7d92d2f55fe43673933dd2b1e3e9115af7e8e186e280ed6b0",
+   "excluded_categories": "raw model transcripts, session tokens, host paths, process IDs, private correctness-check code, raw approval-state files, held-out tests, gold patches, evaluator data, source snippets",
+   "fields_retained": "binding fields, timestamps, audit action names",
+   "note": "source hashes are provenance references to originals that are not published; they are not independent public verification of the originals' contents",
+   "sources": [
+    {
+     "path": "product_data/jobs/job_5bfd5d5ac54fdca5/approval_state.json",
+     "sha256": "97e6229eda6d28024e1c4ed35818b2fa30c2058142a2af8961a0b1c61084e9c8",
+     "source_remains_private_or_unpublished": true
+    },
+    {
+     "path": "product_data/jobs/job_5bfd5d5ac54fdca5/audit/api.jsonl",
+     "sha256": "48c2ec286e3bfde29ee21e1e66b790256ca75a54d1a631b43db49056b5a83a59",
+     "source_remains_private_or_unpublished": true
+    },
+    {
+     "path": "product_data/jobs/job_5bfd5d5ac54fdca5/runs/product-run-1/frozen.json",
+     "sha256": "5c925b414c02be513aa8b5b99dc538c0f858c465a479d728e69e4be890ad1b23",
+     "source_remains_private_or_unpublished": true
+    }
+   ],
+   "sources_inspected_in_this_phase": true
+  },
+  {
+   "derivative": "evidence/product/safety_summary.json",
+   "derivative_sha256": "2934f7f61d8b8d14e1f1391d4fcaa82901a04f8e02b695ae3743e3a7c5de9f64",
+   "excluded_categories": "raw model transcripts, session tokens, host paths, process IDs, private correctness-check code, raw approval-state files, held-out tests, gold patches, evaluator data, source snippets",
+   "fields_retained": "chain validity, counts",
+   "note": "source hashes are provenance references to originals that are not published; they are not independent public verification of the originals' contents",
+   "sources": [
+    {
+     "path": "product_data/jobs/job_5bfd5d5ac54fdca5/audit/product.jsonl",
+     "sha256": "7716c43371fd17e90217487a432c7d74d4e139ef685b045ba8df9851d0917ff2",
+     "source_remains_private_or_unpublished": true
+    },
+    {
+     "path": "product_data/jobs/job_5bfd5d5ac54fdca5/audit/api.jsonl",
+     "sha256": "48c2ec286e3bfde29ee21e1e66b790256ca75a54d1a631b43db49056b5a83a59",
+     "source_remains_private_or_unpublished": true
+    },
+    {
+     "path": "product_data/jobs/job_5bfd5d5ac54fdca5/report/product_report.json",
+     "sha256": "73424919dd21853c24955ca47ef3333d9ab6226e0db4f2ded0ede80c34f2f20d",
+     "source_remains_private_or_unpublished": true
+    }
+   ],
+   "sources_inspected_in_this_phase": true
+  },
+  {
+   "derivative": "evidence/security/security_validation.json",
+   "derivative_sha256": "f1a5a5791e6c7f2cb769a68d0f462092a5e12fe66e8435c0ac18ecb2fd300664",
+   "excluded_categories": "none beyond what the runner never records",
+   "fields_retained": "complete result (reviewed: no host paths, tokens or credentials; probe outputs are bounded error messages)",
+   "note": "identical copy of the Phase 8.1 result; Phase 8.1 real-enforcement validation, not an autonomous repair experiment",
+   "sources": [
+    {
+     "path": "results/phase8_1/security_validation.json",
+     "sha256": "f1a5a5791e6c7f2cb769a68d0f462092a5e12fe66e8435c0ac18ecb2fd300664",
+     "source_remains_private_or_unpublished": false
+    }
+   ],
+   "sources_inspected_in_this_phase": true
+  },
+  {
+   "derivative": "evidence/successor/live_runs.json",
+   "derivative_sha256": "6068dbecc2e1833ce2e64a6fa73b52eb303e48b5ac626af878bc0daa997a76e2",
+   "excluded_categories": "raw model replies and transcripts, credentials, session tokens, host paths, private correctness-check source, raw audit logs, raw product storage, held-out tests, gold patches, evaluator data",
+   "fields_retained": "counts, codes, hashes, budget totals and statuses only",
+   "note": "source hashes are provenance references to originals that are not published; they are not independent public verification",
+   "sources": [
+    {
+     "path": "results/phase8_4_live/run_20261207T150140Z_LIVE/report_product_report.json",
+     "sha256": "faff26e1a0cb390629a423d33c45ae52ad525ce5698f2e9ff82b3fc42b92a843",
+     "source_remains_private_or_unpublished": true
+    },
+    {
+     "path": "results/phase8_4_live/run_20261207T150140Z_LIVE/report_successor_lineage.json",
+     "sha256": "79f500a66ec2fe9a84839bc610508ae8db811de4adee3331cdba5835c32e6e29",
+     "source_remains_private_or_unpublished": true
+    },
+    {
+     "path": "results/phase8_4_live/run_20261207T150140Z_LIVE/report_budget_ledger.json",
+     "sha256": "d07ab1234af03635b2b313e735ffea418812d1f5c2131be24b24486e7faa19dd",
+     "source_remains_private_or_unpublished": true
+    },
+    {
+     "path": "results/phase8_4_live/run_20261207T150140Z_LIVE/runs_product-run-1_metrics.json",
+     "sha256": "b342e03371873649ce881e83b4a29996be1298adfc32fb1bbfc760ecd18a97ce",
+     "source_remains_private_or_unpublished": true
+    },
+    {
+     "path": "results/phase8_4_live/run_20261207T150140Z_LIVE/final_outcome.json",
+     "sha256": "ba51c72c12485aeaf15e9ce0ceec40b85615ad61bb61131e328a44f32e5c01ae",
+     "source_remains_private_or_unpublished": true
+    },
+    {
+     "path": "results/phase8_4_live/run_20261207T150140Z_LIVE/api_events.sse",
+     "sha256": "3ecfe31585514a95ae9373acb3b3b356e316163c77ea74af40ac3f5d10f1f9d7",
+     "source_remains_private_or_unpublished": true
+    },
+    {
+     "path": "results/phase8_4_live/run_20261207T150140Z_LIVE/frozen_config.json",
+     "sha256": "fff17ce2b6d06a215a8b99a7f60272982d14f0cd7b8b3e1f09da4318b0772bd4",
+     "source_remains_private_or_unpublished": true
+    },
+    {
+     "path": "results/phase8_4_live/run_20261207T152349Z_R2_LIVE/report_product_report.json",
+     "sha256": "4090b75dfad61ed7ebd4df0b9c41a18ab47ce9a4d94deed95789ecdc83d1ef98",
+     "source_remains_private_or_unpublished": true
+    },
+    {
+     "path": "results/phase8_4_live/run_20261207T152349Z_R2_LIVE/report_successor_lineage.json",
+     "sha256": "04f04d09d46f19b181c01f9de46a7439915cd3ad702cd389ecb217ddb4dfba35",
+     "source_remains_private_or_unpublished": true
+    },
+    {
+     "path": "results/phase8_4_live/run_20261207T152349Z_R2_LIVE/report_budget_ledger.json",
+     "sha256": "20282d401fdd7855912b3651f6d17196324efac21194290e29c40898bba99138",
+     "source_remains_private_or_unpublished": true
+    },
+    {
+     "path": "results/phase8_4_live/run_20261207T152349Z_R2_LIVE/runs_product-run-1_metrics.json",
+     "sha256": "fdcb41d6c84c53ed174f81ccaf4812b17cc5e749344bc7a849fe6fc9f8414723",
+     "source_remains_private_or_unpublished": true
+    },
+    {
+     "path": "results/phase8_4_live/run_20261207T152349Z_R2_LIVE/final_outcome.json",
+     "sha256": "68d219946f2086c7fa29c7d955b94cf0844f39b84dec982a62d353308dd3d5a8",
+     "source_remains_private_or_unpublished": true
+    },
+    {
+     "path": "results/phase8_4_live/run_20261207T152349Z_R2_LIVE/api_events.sse",
+     "sha256": "457e3f2ecd8781659426f1dba753f66ab373b33fcffd9aae8f4bc53df82f2552",
+     "source_remains_private_or_unpublished": true
+    },
+    {
+     "path": "results/phase8_4_live/run_20261207T152349Z_R2_LIVE/frozen_config.json",
+     "sha256": "bcac4f24c92a965161153a321cb402c864eeab843851f49ad476ad597870b744",
+     "source_remains_private_or_unpublished": true
+    },
+    {
+     "path": "results/phase8_4_live/run_20261207T152349Z_R2_LIVE/independent_correctness_valid.json",
+     "sha256": "3bb7d52c591f14fadfe283cae04236a04861de09337f5206ffddfa7faf51426e",
+     "source_remains_private_or_unpublished": true
+    },
+    {
+     "path": "results/phase8_4_live/run_20261207T152349Z_R2_LIVE/independent_correctness.json",
+     "sha256": "e3aa8524fefd993c6360220d121fe917c021144baff080ee94c1fb5d1d99498b",
+     "source_remains_private_or_unpublished": true
+    },
+    {
+     "path": "results/phase8_4_live/run_20261207T152349Z_R2_LIVE/api_approval.json",
+     "sha256": "6517e9ac202ad79dcb3fd10734b20053ad72a3fbd3265244f2283a8d348c57be",
+     "source_remains_private_or_unpublished": true
+    }
+   ],
+   "sources_inspected_in_this_phase": true
+  },
+  {
+   "derivative": "evidence/successor/scripted_experiments.json",
+   "derivative_sha256": "7ec00b1fe05bec7d5bec1380503dd79150d40bb12b9bc5ba9297164af4736d4e",
+   "excluded_categories": "raw model replies and transcripts, credentials, session tokens, host paths, private correctness-check source, raw audit logs, raw product storage, held-out tests, gold patches, evaluator data",
+   "fields_retained": "counts and decisions only",
+   "note": "source hashes are provenance references to originals that are not published; they are not independent public verification",
+   "sources": [
+    {
+     "path": "results/phase8_2c/fixtures_summary.json",
+     "sha256": "2a376ffef367709298bb5434e1cec7f6b30d97ba0c40071fe2dd32365299a8ee",
+     "source_remains_private_or_unpublished": true
+    },
+    {
+     "path": "results/phase8_3/run_20261207T135044Z/summary.json",
+     "sha256": "70a83185e13b567e281d254a1bf8f4a48e79e8110a6bf95fef1ba8d94b109817",
+     "source_remains_private_or_unpublished": true
+    },
+    {
+     "path": "results/phase8_4/run_20261207T141113Z/mutation_results.json",
+     "sha256": "4cedf2eaba0a7ffcc1483a908a9d6c6ecdbe84560455447e9ac946571f8f43fb",
+     "source_remains_private_or_unpublished": true
+    },
+    {
+     "path": "results/phase8_4/run_20261207T141113Z/integrated_summary.json",
+     "sha256": "7361c811be713dd645f70b074600f0aad9d8e1f35a578c11d6479bbd65d739be",
+     "source_remains_private_or_unpublished": true
+    },
+    {
+     "path": "results/phase8_4_3/run_20261207T145443Z/integrated_full_budget.json",
+     "sha256": "76db1795a18c34a170273ac40a8fd11f9170436d789055a3aabc2a9eca769a19",
+     "source_remains_private_or_unpublished": true
+    },
+    {
+     "path": "results/phase8_4_3/run_20261207T145443Z/integrated_exhausted_budget_logical_generation_4.json",
+     "sha256": "4ee590bc4b4c171823cdec859c2cfb39617c1a10f99be560280b805167cddb9a",
+     "source_remains_private_or_unpublished": true
+    }
+   ],
+   "sources_inspected_in_this_phase": true
+  },
+  {
+   "derivative": "evidence/budget/budget_validation.json",
+   "derivative_sha256": "401345396ad7f2815b1df2bbfe12dd754f567aa4fb2593a675458632f8cfdb83",
+   "excluded_categories": "raw model replies and transcripts, credentials, session tokens, host paths, private correctness-check source, raw audit logs, raw product storage, held-out tests, gold patches, evaluator data",
+   "fields_retained": "limits, descriptions and totals only",
+   "note": "source hashes are provenance references to originals that are not published; they are not independent public verification",
+   "sources": [
+    {
+     "path": "results/phase8_4_live/run_20261207T152349Z_R2_LIVE/frozen_config.json",
+     "sha256": "bcac4f24c92a965161153a321cb402c864eeab843851f49ad476ad597870b744",
+     "source_remains_private_or_unpublished": true
+    },
+    {
+     "path": "results/phase8_4_live/run_20261207T150140Z_LIVE/report_budget_ledger.json",
+     "sha256": "d07ab1234af03635b2b313e735ffea418812d1f5c2131be24b24486e7faa19dd",
+     "source_remains_private_or_unpublished": true
+    },
+    {
+     "path": "results/phase8_4_live/run_20261207T152349Z_R2_LIVE/report_budget_ledger.json",
+     "sha256": "20282d401fdd7855912b3651f6d17196324efac21194290e29c40898bba99138",
+     "source_remains_private_or_unpublished": true
+    }
+   ],
+   "sources_inspected_in_this_phase": true
+  }
+ ],
+ "package": "PatchProof public evidence"
+}

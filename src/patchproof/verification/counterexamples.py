@@ -36,9 +36,16 @@ BANNED_MODULES = frozenset({"os", "sys", "subprocess", "socket", "shutil", "ctyp
 EXCEPTIONS = frozenset({"ValueError", "TypeError", "ZeroDivisionError", "KeyError", "IndexError", "AttributeError",
                         "NotImplementedError", "OverflowError", "AssertionError"})  # fmt: skip
 MAX_TESTS = 12
+MAX_INPUT_INT = 10**12
+MAX_INPUT_STRING = 200
+MAX_INPUT_LIST = 50
+MAX_INPUT_DICT = 20
+MAX_KEY_LEN = 40
+MAX_BOUNDED_ORACLE_SPAN = 200
 RUNNER_PATH = Path(__file__).parent / "templates" / "ecv_runner.py"
 PROMPT_VERSION = "ecv-spec-v2"
-PROMPT_VERSION_V11 = "ecv-spec-v3"
+PROMPT_VERSION_V11_LEGACY = "ecv-spec-v3"
+PROMPT_VERSION_V11 = "ecv-spec-v4"  # capability-aware (Phase 4.1)
 ORACLE_ADDENDUM = """
 ORACLE FIELDS (policy ecv-v1.1; tests without a valid evidence-backed oracle are quarantined, never executed as gates):
 - oracle_kind: DOCUMENTED_LITERAL | PUBLIC_TEST_EXPECTATION | STRUCTURAL_PROPERTY | TRUSTED_MATHEMATICAL_ORACLE | METAMORPHIC_RELATION | EXPECTED_EXCEPTION
@@ -63,7 +70,7 @@ def check_json_value(v: Any, depth: int = 0) -> None:
     if v is None or isinstance(v, bool):
         return
     if isinstance(v, int):
-        if abs(v) > 10**12:
+        if abs(v) > MAX_INPUT_INT:
             raise SpecRejected("INPUT_INT_TOO_LARGE")
         return
     if isinstance(v, float):
@@ -71,20 +78,20 @@ def check_json_value(v: Any, depth: int = 0) -> None:
             raise SpecRejected("INPUT_NON_FINITE")
         return
     if isinstance(v, str):
-        if len(v) > 200:
+        if len(v) > MAX_INPUT_STRING:
             raise SpecRejected("INPUT_STRING_TOO_LONG")
         return
     if isinstance(v, list):
-        if len(v) > 50:
+        if len(v) > MAX_INPUT_LIST:
             raise SpecRejected("INPUT_LIST_TOO_LONG")
         for x in v:
             check_json_value(x, depth + 1)
         return
     if isinstance(v, dict):
-        if len(v) > 20:
+        if len(v) > MAX_INPUT_DICT:
             raise SpecRejected("INPUT_DICT_TOO_LARGE")
         for k, x in v.items():
-            if not isinstance(k, str) or len(k) > 40:
+            if not isinstance(k, str) or len(k) > MAX_KEY_LEN:
                 raise SpecRejected("INPUT_BAD_KEY")
             check_json_value(x, depth + 1)
         return
@@ -161,7 +168,7 @@ def validate_relation(spec: CounterexampleSpec) -> None:
         if (
             None in (rel.lo, rel.hi, rel.vary_arg, rel.oracle)
             or rel.hi < rel.lo
-            or rel.hi - rel.lo > 200
+            or rel.hi - rel.lo > MAX_BOUNDED_ORACLE_SPAN
         ):
             raise SpecRejected(
                 "BOUNDED_ORACLE_INVALID", "needs lo<=hi, <=201 values, vary_arg, oracle"
@@ -240,6 +247,12 @@ RULES
 "deterministic_seed":0,"execution_timeout":10,"rationale":"..."}]}"""
 
 
+def _capability_block() -> str:
+    from patchproof.verification.capabilities import capability_block
+
+    return capability_block()
+
+
 def build_spec_messages(
     constraints: list[Constraint],
     hints: list[dict[str, str]],
@@ -263,10 +276,14 @@ def build_spec_messages(
         user += (
             "\n\n## CORRECTION ROUND. These tests from your previous reply were rejected by the validator (reason codes):\n"
             + json.dumps(fix[:8], indent=1)
+            + "\nOnly the CAPABILITIES in the system message can be executed; if a rejected test needs an unsupported operation, drop it instead of rewording it."
             + "\nResend ONLY corrected versions of the rejected tests (same JSON shape, new unique test_ids). Do not resend accepted tests."
         )
     return [
-        {"role": "system", "content": SPEC_SYSTEM + (ORACLE_ADDENDUM if v11 else "")},
+        {
+            "role": "system",
+            "content": SPEC_SYSTEM + (ORACLE_ADDENDUM + "\n" + _capability_block() if v11 else ""),
+        },
         {"role": "user", "content": user},
     ]
 

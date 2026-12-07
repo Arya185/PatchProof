@@ -1,0 +1,10 @@
+{
+ "api": "api-1.1",
+ "api_1_0_manifest_sha256": "c04584775f1a37b81dce634cdc333d1775388c7e3225a21e53f2c6c5031c7790",
+ "extends": "api-1.0",
+ "note": "adds GET /api/jobs/{job_id}/meta only; api-1.0 sources unchanged",
+ "product_manifest_sha256": "ec91072690f575477ab7840fd06c51cfcf3a2641af2397baebd7b9f42db34091",
+ "source_sha256": {
+  "app_ext.py": "f5e470e568077d6a1775c4fd05321e22cb2ba3c246f6087332b3176d191afe38"
+ }
+}

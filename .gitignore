@@ -19,7 +19,7 @@ logs/
 audit/
 artifacts/
 results/*
-!results/phase3/
+!results/active_protocol.json
 gold.*.json
 
 # Old dependency backup
@@ -27,3 +27,23 @@ requirements-before-swebench-fix.txt
 runs/
 index/
 cache/
+
+# dashboard generated
+dashboard/node_modules/
+dashboard/dist/
+dashboard/.vite/
+dashboard/coverage/
+dashboard/*.tsbuildinfo
+dashboard/.cache/
+
+# product runtime storage (jobs, snapshots, object stores); product source and tests are tracked
+product_data/
+
+# local tooling and logs
+.gstack/
+*.log
+dashboard/qa-screenshots/
+dashboard/qa-screenshots-obsidian/
+dashboard/qa-screenshots-product/
+dashboard/qa-screenshots-approval/
+dashboard/qa-screenshots-final/scripted-not-live/

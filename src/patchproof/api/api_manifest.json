@@ -1,0 +1,13 @@
+{
+ "api": "api-1.0",
+ "note": "API modules wrap the unmodified product runtime; execution behaviour is governed by the product protocol manifest",
+ "product_manifest_sha256": "ec91072690f575477ab7840fd06c51cfcf3a2641af2397baebd7b9f42db34091",
+ "product_protocol": "product-protocol-1.0",
+ "source_sha256": {
+  "app.py": "7baa13213fb2159fc6c1be4ce81e77b0d89fd0f5fe7d49d5ad97a809a8de4142",
+  "scheduler.py": "244e42fff4abac339a90fb1229f2e903f75571881daf07e29936524ff62b9450",
+  "schemas.py": "76a62680c21f90dc50f2af73e3efb65fe710651763990c0b1d6b45de718496a6",
+  "store.py": "f811ff7434bdc3326469335806770c731885a82bfdecec3eb830afea7b23cd29",
+  "worker.py": "e08f4b59e654c75e1168bf3a77ff1af6b2595e93f4d328101f0e4164ece0c834"
+ }
+}

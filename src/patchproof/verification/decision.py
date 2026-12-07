@@ -19,6 +19,7 @@ from patchproof.verification.models import DecisionState, Reason, SuiteExecution
 
 POLICY_V10 = "ecv-v1.0"
 POLICY_V11 = "ecv-v1.1"
+SUPPORTED_POLICIES = (POLICY_V10, POLICY_V11)
 
 
 @dataclass(frozen=True)

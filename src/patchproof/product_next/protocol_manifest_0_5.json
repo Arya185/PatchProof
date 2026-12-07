@@ -1,0 +1,89 @@
+{
+ "api_adapter": "not implemented in this phase (CLI/script successor path only); API manifests through 1.3 untouched",
+ "budget": {
+  "extraction_requests": "existing retries (<=2)",
+  "max_candidates": 3,
+  "max_revisions": 2,
+  "verifier_generation_after_freeze": 0,
+  "verifier_generation_requests": 2
+ },
+ "classification": "DEVELOPMENT-ONLY; successor selectable explicitly; stable stays default; not the final prospective evaluation protocol",
+ "correction": {
+  "applies_to": "repair-next-0.4 GuidedRepairAgent (module left unmodified)",
+  "id": "rejected-revision-not-duplicate-0.5"
+ },
+ "earlier": {
+  "ecv-next-controller-0.3": "3398446a9e0daaaa21bd5154da4de3559fac2f1002cea089e8053285e5458d64",
+  "ecv-next-diagnostics-0.1": "2d0df59ff3d4d6604f35857a0c6e8453aaf7901e4a5199d35ad234baa7140cdc",
+  "ecv-next-grounding-0.2": "b7934af19a66c3f6d5698edc9e7913b93005cfb5809f0e4459be064b5a4c9d30"
+ },
+ "fusion_selection": {
+  "added": "expansion at candidate-pool stage; final budget unchanged",
+  "reused": "existing BM25 + symbol localisation + SIE embedding + SIE rerank + select_evidence",
+  "weights_defaults": {
+   "coverage": 0.3,
+   "min_relevance": 0.1,
+   "redundancy": 0.3,
+   "relevance": 0.4,
+   "reliability": 0.3,
+   "symbol": 0.3
+  }
+ },
+ "historical_reference": {
+  "ecv-protocol-1.2.1_active_file_sha256": "4933351091a7ba3d20e4dfbe8d6a7cf567cddd5a324781dca4166f929d325ceb",
+  "product-protocol-1.0": "ec91072690f575477ab7840fd06c51cfcf3a2641af2397baebd7b9f42db34091"
+ },
+ "models": {
+  "embedding": "BAAI/bge-m3",
+  "generation": "deepseek-ai/DeepSeek-V4.1-Flash-1017 (configured; no live call during implementation)",
+  "rerank": "Qwen/Qwen3-Reranker-0.6B"
+ },
+ "parent": {
+  "manifest_sha256": "b5dd8afc4e8a898572c11a30bce1131a0c62a92fda49e485f21993bcd4bc0e0c",
+  "protocol": "repair-next-0.4"
+ },
+ "protocol": "patchproof-next-0.5",
+ "selector": {
+  "default": "stable",
+  "options": {
+   "stable": "product-protocol-1.0",
+   "successor": "patchproof-next-0.5"
+  },
+  "persisted_with_job": true,
+  "successor_implementation_digest": "bc9be10cd529b56220405eea8f2268a3fa3e69d8ef3e1de222f96907d0dd13bb",
+  "unknown": "rejected"
+ },
+ "source_sha256": {
+  "src/patchproof/product_next/__init__.py": "5a6500b471633ce9ef86acc6433864aa17c7ab78a918f4a22c383d212f99f0eb",
+  "src/patchproof/product_next/agent.py": "a3b7f82e1b7bd38d6c45fe0f7a6c1236669b228358c80f6c5a0eff9d576ce096",
+  "src/patchproof/product_next/runtime.py": "4bb30fa48fc4fc4b079e5ed0e1cc1450a5f7233f60e157a045ed401b9cb1bf27",
+  "src/patchproof/product_next/selector.py": "bb303a8c427f9bde41136490122aa2c9eb88813d7a1fe8d497e1575205528493",
+  "src/patchproof/repair_next/feedback.py": "752ebd6be4f4d430f0cd5f49fd04a60e0cd06da03c249e5ab2cf2799372851af",
+  "src/patchproof/repair_next/orchestrator.py": "0f83063e71b28880effeb1ed8e1e8911240941281d9d8480c96f872d2f4bf396",
+  "src/patchproof/repair_next/policy.py": "c64646bdeabb9771fcead122cddcfa93d028cdbfb9b554ea6ad3815875d49654",
+  "src/patchproof/retrieval_next/__init__.py": "162539c4d689dfae5bdba5f03d357d120a4c29809a440fd1b983f4246368007f",
+  "src/patchproof/retrieval_next/expand.py": "f5935acafecb044674b387d6208b84b3f906ff2c83581a9088da341a29ceac9c",
+  "src/patchproof/retrieval_next/fixture.py": "da44e459ca3ecf0aab0bef995d9fc872c1d1d239f8db94a504a2a00382625748",
+  "src/patchproof/retrieval_next/retriever.py": "f4e52f23dfbd2ffc22f40c267f62c370e127c85be8f41a77e225a5c5c520c9dc",
+  "src/patchproof/retrieval_next/scripted_sie.py": "399e55cc2a36ab0f67680204d66f60fbf9f4b59f9d7d4e998212b92cdcaa1aff"
+ },
+ "structural_expansion": {
+  "kinds": [
+   "test",
+   "caller",
+   "import",
+   "doc"
+  ],
+  "max_additional": 24,
+  "max_depth": 1,
+  "per_seed": 4,
+  "priors_heuristic_not_trained": {
+   "caller": 0.7,
+   "doc": 0.75,
+   "import": 0.4,
+   "test": 0.8
+  },
+  "unresolved_policy": "dynamic or unparseable references are reported, never added as edges",
+  "version": "structural-expansion-0.5"
+ }
+}

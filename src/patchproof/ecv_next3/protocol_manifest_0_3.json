@@ -1,0 +1,43 @@
+{
+ "budgets": {
+  "correction_rounds": 1,
+  "exec_timeout_s": 60,
+  "max_generation_requests": 2,
+  "mutation_attempts": 4
+ },
+ "classification": "DEVELOPMENT-ONLY; explicitly selectable; not the final prospective evaluation protocol",
+ "decision_policy": "ecv-next-policy-0.3",
+ "frozen_thresholds": {
+  "min_eligible_mutants": 2,
+  "min_mutation_score": 0.67
+ },
+ "historical_reference": {
+  "active_protocol_file_sha256": "4933351091a7ba3d20e4dfbe8d6a7cf567cddd5a324781dca4166f929d325ceb",
+  "protocol": "ecv-protocol-1.2.1"
+ },
+ "invariants": [
+  "no generation after freeze",
+  "candidate never shown to generator",
+  "NOT_RUN separate from ABSTAIN",
+  "missing mutation evidence prevents ACCEPT",
+  "unrelated regression does not cover a defect constraint"
+ ],
+ "parents": {
+  "ecv-next-diagnostics-0.1": "2d0df59ff3d4d6604f35857a0c6e8453aaf7901e4a5199d35ad234baa7140cdc",
+  "ecv-next-grounding-0.2": "b7934af19a66c3f6d5698edc9e7913b93005cfb5809f0e4459be064b5a4c9d30"
+ },
+ "prompt_hash": "59f37cc395ca13d1a6f0413b101c058fd0ab7416098c6f2c2447418d90ecf143",
+ "protocol": "ecv-next-controller-0.3",
+ "source_sha256": {
+  "__init__.py": "93dd566c76e6ad5f647bc17d3b8b667523b875eafc2dc8b26c10aa36ee551e9b",
+  "controller3.py": "10a8cf7a226125b6b99ceb99a509660d9fc0c674f4dcc99d91b2294850795a84",
+  "decision3.py": "eeb60f3fa5e67ee88994a446a24d914833a30c8bd603cc7b014be2be4e258159",
+  "fixtures.py": "050e719b0513e09a6b86973ddeb94b70cc1b4ffa78839d14202f52d47be20837",
+  "prompt3.py": "8fa10bbaaf72564e6dea7ba6a85c1a4a06c61cd9f07fb757f01355eed444a35b"
+ },
+ "test_configuration": {
+  "fixtures": "scripted synthetic, real Docker; never live",
+  "inference": "none",
+  "tests": "tests/unit/test_ecv_next3.py"
+ }
+}

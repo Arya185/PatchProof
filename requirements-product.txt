@@ -1,0 +1,4 @@
+# Optional product API dependencies (kept out of pyproject.toml because the frozen protocol covers that file)
+fastapi>=0.110
+uvicorn>=0.27
+httpx>=0.27

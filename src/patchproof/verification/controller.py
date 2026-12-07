@@ -46,6 +46,7 @@ from patchproof.verification.counterexamples import (
 )
 from patchproof.verification.decision import (
     POLICY_V11,
+    SUPPORTED_POLICIES,
     Decision,
     DecisionConfig,
     DecisionInputs,
@@ -72,6 +73,42 @@ class PrepareFailure(PatchProofError):
         super().__init__(f"{reason.value}: {detail}")
         self.reason = reason
         self.diagnostics: dict[str, Any] = {}
+
+
+def failure_funnel(
+    specs: dict[str, Any], quarantine: list[dict[str, Any]], usable: int
+) -> dict[str, Any]:
+    """Per-stage counts and per-reason-code counts for the specification funnel (public, candidate-free)."""
+    rejected = len(specs.get("rejected", []))
+    valid_schema = int(specs.get("valid", 0))
+    sem = [q for q in quarantine if q["stage"] == "semantic/oracle"]
+    base = [q for q in quarantine if q["stage"] == "baseline"]
+    codes: dict[str, int] = {}
+    for q in quarantine:
+        for c in q["reason_codes"]:
+            codes[f"{q['stage']}:{c}"] = codes.get(f"{q['stage']}:{c}", 0) + 1
+    for r in specs.get("rejected", []):
+        code = str(r.get("reason", "")).split(":")[0] or "UNKNOWN"
+        codes[f"static:{code}"] = codes.get(f"static:{code}", 0) + 1
+    return {
+        "generated": valid_schema + rejected, "schema_and_capability_valid": valid_schema,
+        "semantic_oracle_valid": valid_schema - len(sem), "baseline_valid": valid_schema - len(sem) - len(base),
+        "usable": usable, "reason_counts": dict(sorted(codes.items())),
+    }  # fmt: skip
+
+
+def resolve_frozen_policy(manifest: dict[str, Any]) -> str:
+    """The policy a frozen suite is judged under comes ONLY from its (hash-verified) manifest. Fail closed."""
+    ver = (manifest.get("config", {}).get("decision", {}) or {}).get("policy_version", "ecv-v1.0")
+    if ver not in SUPPORTED_POLICIES:
+        raise SuiteIntegrityError(
+            f"unsupported policy version {ver!r} recorded in the frozen suite"
+        )
+    if ver == POLICY_V11 and not manifest.get("policy"):
+        raise SuiteIntegrityError("an ecv-v1.1 suite must carry its frozen policy block")
+    if ver != POLICY_V11 and manifest.get("policy"):
+        raise SuiteIntegrityError("a v1.0 suite must not carry a v1.1 policy block")
+    return ver
 
 
 def _rmtree(path: Path) -> None:
@@ -109,6 +146,7 @@ class VerificationReport:
     mutation: dict[str, Any] = field(default_factory=dict)
     integrity: dict[str, Any] = field(default_factory=dict)
     suite_frozen_at: str | None = None
+    policy_version: str | None = None
     budget: dict[str, Any] = field(default_factory=dict)
     duration_s: float = 0.0
 
@@ -129,6 +167,10 @@ class ECVController:
         retriever: Retriever | None = None, extraction_llm: Any = None, verifier_llm: Any = None, mode: str = "sie",
         test_timeout_s: int = 300,
     ) -> None:  # fmt: skip
+        if (decision_cfg or DecisionConfig()).policy_version not in SUPPORTED_POLICIES:
+            raise PatchProofError(
+                f"unsupported ECV policy version {(decision_cfg or DecisionConfig()).policy_version!r}"
+            )  # fail closed
         self.case, self.prep, self.backend, self.audit, self.paths = (
             case,
             prep,
@@ -289,6 +331,7 @@ class ECVController:
                     "suite_id": suite_id,
                     "digest": manifest["suite_digest"][:16],
                     "tests": len(tests),
+                    "policy_version": self.cfg.policy_version,
                 },
             )
             return manifest
@@ -435,6 +478,13 @@ class ECVController:
         diagnostics["policy_v11"] = {
             k: policy[k] for k in ("quarantine_counts", "uncovered_required_at_freeze")
         }
+        diagnostics["policy_v11"]["funnel"] = failure_funnel(
+            diagnostics["specs"], quarantine, len(tests)
+        )
+        diagnostics["policy_v11"]["quarantine"] = [
+            {k: q[k] for k in ("test_id", "constraint_id", "status", "stage", "reason_codes")}
+            for q in quarantine
+        ]  # public-safe: ids and stable reason codes only
         self._ev("semantic_validation", details=policy["quarantine_counts"])
         return tests, policy
 
@@ -540,8 +590,13 @@ class ECVController:
 
             from patchproof.verification.models import SuiteTest as _ST
 
-            frozen_ver = (manifest.get("config", {}).get("decision", {}) or {}).get(
-                "policy_version", "ecv-v1.0"
+            frozen_ver = resolve_frozen_policy(
+                manifest
+            )  # unknown / inconsistent policy => SuiteIntegrityError => ABSTAIN
+            rep.policy_version = frozen_ver
+            self._ev(
+                "policy_resolved",
+                details={"policy_version": frozen_ver, "origin": "frozen manifest"},
             )
             self._eff_cfg = replace(self.cfg, policy_version=frozen_ver)
             inputs.policy = manifest.get("policy")

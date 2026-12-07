@@ -1,0 +1,94 @@
+{
+ "graded_candidates": [
+  {
+   "candidate_sha256": "8acc7e5099037d4c1aea9a12bbd2a2a86a07880efb297a04628c7af68d6e6bcf",
+   "case_id": "sympy__sympy-20590",
+   "condition": "B0",
+   "ecv_status": "ABSTAIN ADVISORY_INVARIANT_FAILED (v1.0 pilot)",
+   "experiment": "phase3_pilot",
+   "patch_bytes": 401,
+   "policy": "ecv-v1.0",
+   "public_verification": "publicly_verified",
+   "resolved": true,
+   "retrieval": "lexical",
+   "run_id": "phase3-20590-b0-001",
+   "status": "resolved"
+  },
+  {
+   "candidate_sha256": "93f2ec2c8986fd576d1efb4977e4c1840fa9536afe93d74926e6e7269c3c3016",
+   "case_id": "sympy__sympy-20590",
+   "condition": "B1",
+   "ecv_status": "REJECT BUG_NOT_FIXED (v1.0 pilot)",
+   "experiment": "phase3_pilot",
+   "patch_bytes": 379,
+   "policy": "ecv-v1.0",
+   "public_verification": "UNVERIFIED (public checks only)",
+   "resolved": false,
+   "retrieval": "sie",
+   "run_id": "phase3-20590-b1-001",
+   "status": "unresolved"
+  },
+  {
+   "candidate_sha256": "f57d125fa893cb9aa0c67f3e7971ded5f7cd4f26d25f14a0ab20a5f24956b1fb",
+   "case_id": "sympy__sympy-12419",
+   "condition": "B0",
+   "ecv_status": "NOT RUN (no frozen suite)",
+   "experiment": "phase4_original",
+   "patch_bytes": 518,
+   "policy": "ecv-v1.1",
+   "public_verification": "UNVERIFIED (public checks only)",
+   "resolved": false,
+   "retrieval": "lexical",
+   "run_id": "phase4-12419-b0-001",
+   "status": "unresolved"
+  },
+  {
+   "candidate_sha256": "cabb2de6a6e03584adcfacfac958e2fc8162d1dd6c229c431a40244ad104a07c",
+   "case_id": "sympy__sympy-12419",
+   "condition": "B1",
+   "ecv_status": "NOT RUN (no frozen suite)",
+   "experiment": "phase4_original",
+   "patch_bytes": 355,
+   "policy": "ecv-v1.1",
+   "public_verification": "UNVERIFIED (public checks only)",
+   "resolved": false,
+   "retrieval": "sie",
+   "run_id": "phase4-12419-b1-001",
+   "status": "unresolved"
+  }
+ ],
+ "no_candidate_runs": [
+  {
+   "arm": "B1",
+   "case_id": "sympy__sympy-18199",
+   "protocol": "ecv-protocol-1.2.1",
+   "reason": null,
+   "run_id": "phase42-18199-b1-001",
+   "status": "NO_CANDIDATE"
+  },
+  {
+   "arm": "B0",
+   "case_id": "sympy__sympy-18199",
+   "protocol": "ecv-protocol-1.2.1",
+   "reason": null,
+   "run_id": "phase42-18199-b0-001",
+   "status": "NO_CANDIDATE"
+  },
+  {
+   "arm": "B1",
+   "case_id": "sympy__sympy-18199",
+   "protocol": "ecv-protocol-1.1.2",
+   "reason": "abstain:cannot_reproduce",
+   "run_id": "phase4-18199-b1-001",
+   "status": "NO_CANDIDATE"
+  },
+  {
+   "arm": "B0",
+   "case_id": "sympy__sympy-18199",
+   "protocol": "ecv-protocol-1.1.2",
+   "reason": "abstain:cannot_reproduce",
+   "run_id": "phase4-18199-b0-001",
+   "status": "NO_CANDIDATE"
+  }
+ ]
+}

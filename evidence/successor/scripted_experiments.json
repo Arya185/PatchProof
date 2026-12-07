@@ -1,0 +1,127 @@
+{
+ "budget_exhaustion_8_4_3": {
+  "exhausted_generation_limit_4": {
+   "final_status": "BUDGET_EXHAUSTED",
+   "http_attempts": 9,
+   "transport_calls_after_block": 0
+  },
+  "full_budget": {
+   "final": "ACCEPT",
+   "http_attempts": 10,
+   "role_generation": {
+    "extraction": 1,
+    "repair": 3,
+    "verifier": 1
+   }
+  },
+  "note": "authorised attempts equal calls seen by the scripted transport"
+ },
+ "compat_recovery_8_4_4": "tests/compat (18): observed inspect_batch shape recovered through bounded feedback; persistent invalid actions stop at the unchanged limit of 5 with 0 executions; quotation grounding accepts only unique exact quotes",
+ "constructed_mutation_experiment": {
+  "eligible_mutants_common_denominator": 4,
+  "killed_by_combined_verification": 4,
+  "killed_by_public_tests": 0,
+  "killed_only_by_frozen_suite": 4,
+  "label": "CONSTRUCTED FIXTURE with scripted provider behavior; not general mutation-detection evidence; no live successor mutation verification occurred"
+ },
+ "evidence_class": "SCRIPTED",
+ "integrated_8_4": [
+  {
+   "candidate_count": 2,
+   "scenario": "I1_integrated_revise_to_accept",
+   "verification_decision_final": "ACCEPT",
+   "verification_decision_initial": "REJECT"
+  },
+  {
+   "candidate_count": 1,
+   "scenario": "I2_snapshot_tampering",
+   "verification_decision_final": "ABSTAIN",
+   "verification_decision_initial": "ABSTAIN"
+  },
+  {
+   "candidate_count": 1,
+   "scenario": "I3_frozen_suite_tampering",
+   "verification_decision_final": "ABSTAIN",
+   "verification_decision_initial": "ABSTAIN"
+  },
+  {
+   "candidate_count": 1,
+   "scenario": "I4_revision_escape_edit",
+   "verification_decision_final": "REJECT",
+   "verification_decision_initial": "REJECT"
+  },
+  {
+   "candidate_count": 1,
+   "scenario": "I5_duplicate_candidate",
+   "verification_decision_final": "REJECT",
+   "verification_decision_initial": "REJECT"
+  },
+  {
+   "candidate_count": 3,
+   "scenario": "I6_budget_exhaustion",
+   "verification_decision_final": "REJECT",
+   "verification_decision_initial": "REJECT"
+  },
+  {
+   "candidate_count": 1,
+   "scenario": "I7_missing_constraints",
+   "verification_decision_final": "NOT_RUN",
+   "verification_decision_initial": "NOT_RUN"
+  }
+ ],
+ "note": "scripted provider/model behavior with real local components (parsers, validators, Docker sandbox, scheduler); NOT live model results",
+ "repair_revision_REJECT_to_ACCEPT_8_3": [
+  {
+   "candidates": 2,
+   "final": "ACCEPT",
+   "initial": "REJECT",
+   "scenario": "S1_revise_to_accept"
+  },
+  {
+   "candidates": 3,
+   "final": "REJECT",
+   "initial": "REJECT",
+   "scenario": "S2_persistent_defect"
+  },
+  {
+   "candidates": 2,
+   "final": "REJECT",
+   "initial": "REJECT",
+   "scenario": "S3_regression_in_revision"
+  },
+  {
+   "candidates": 1,
+   "final": "REJECT",
+   "initial": "REJECT",
+   "scenario": "S4_duplicate_candidate"
+  },
+  {
+   "candidates": 1,
+   "final": "ABSTAIN",
+   "initial": "ABSTAIN",
+   "scenario": "S5_missing_coverage"
+  },
+  {
+   "candidates": 1,
+   "final": "ACCEPT",
+   "initial": "ACCEPT",
+   "scenario": "S6_protected_test_edit"
+  },
+  {
+   "candidates": 1,
+   "final": "ACCEPT",
+   "initial": "ACCEPT",
+   "scenario": "S7_verification_artifact_edit"
+  }
+ ],
+ "typed_verifier_fixtures_8_2C": {
+  "decision_counts": {
+   "ABSTAIN": 6,
+   "ACCEPT": 6,
+   "NOT_RUN": 2,
+   "REJECT": 3
+  },
+  "fixtures": 17,
+  "matched_expectation": 17
+ }
+}

@@ -1,0 +1,43 @@
+{
+ "credits": "provider-reported soft target (15,000); an in-flight request may exceed it; reported credits are not verified billing; missing usage stays unknown",
+ "enforcement": "every provider HTTP attempt (generation, embedding, reranking, metadata, retries) is authorised by one job-scoped controller before dispatch; verified with scripted HTTP asserting zero additional transport calls for blocked requests",
+ "input_reservation": "UTF-8 request bytes + 512 per attempt: a CONSERVATIVE HEURISTIC bound (not exact provider token counting and not a mathematically proven bound); it is reconciled to provider-reported usage when present",
+ "limits": {
+  "candidates": 3,
+  "credit_soft_target": 15000.0,
+  "embed_cum_chars": 1500000,
+  "embed_max_chars_item": 4000,
+  "embed_max_chars_request": 140000,
+  "embed_max_items": 32,
+  "http_attempts": 60,
+  "input_overhead_tokens": 512,
+  "input_tokens": 100000,
+  "job_retries": 0,
+  "logical_generation": 20,
+  "max_retries_per_request": 2,
+  "min_output_reserve": 64,
+  "output_tokens": 12000,
+  "rerank_cum_chars": 600000,
+  "rerank_max_chars_doc": 1600,
+  "rerank_max_chars_request": 150000,
+  "rerank_max_docs": 64,
+  "revisions": 2,
+  "verifier_requests": 2,
+  "wall_s": 600.0
+ },
+ "live_observed": {
+  "run1": {
+   "http_attempts": 13,
+   "reported_input_tokens": 12068,
+   "reported_output_tokens": 3586
+  },
+  "run2": {
+   "http_attempts": 13,
+   "reported_input_tokens": 14000,
+   "reported_output_tokens": 3997
+  }
+ },
+ "protocol": "patchproof-next-budget-0.7",
+ "reported_vs_reserved": "reported token usage and reserved tokens are different quantities and are shown separately",
+ "tests": "tests/budget (22): 17 transport-boundary tests + 3 integrated worker tests + manifest"
+}

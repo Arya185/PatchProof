@@ -1,0 +1,52 @@
+{
+ "api": "api-1.5",
+ "binding": "budget_binding.json written write-once at job creation (api-1.5) and verified by worker_v15; successor jobs without it are refused",
+ "cancellation": "SIGTERM handler cancels the job's controller before the process exits; a cancelled controller dispatches nothing",
+ "classification": "DEVELOPMENT-ONLY; scripted-transport tested; no live validation",
+ "credit_semantics": "soft target 15000 on provider-reported credits across all roles; unknown credits reported as unknown (null), never zero; an already dispatched request may exceed it; not a financial cap",
+ "deadline": "one monotonic 600 s job deadline checked before every request/retry; request timeouts clamped to the remaining time",
+ "input_token_method": "conservative upper bound = UTF-8 byte length of the serialized request body + 512 per attempt (a token covers >= 1 byte); reconciled to provider-reported prompt_tokens when present; reservation retained when usage is missing or the request failed after dispatch; exceeding the reservation halts the job",
+ "limits": {
+  "candidates": 3,
+  "credit_soft_target": 15000.0,
+  "embed_cum_chars": 1500000,
+  "embed_max_chars_item": 4000,
+  "embed_max_chars_request": 140000,
+  "embed_max_items": 32,
+  "http_attempts": 60,
+  "input_overhead_tokens": 512,
+  "input_tokens": 100000,
+  "job_retries": 0,
+  "logical_generation": 20,
+  "max_retries_per_request": 2,
+  "min_output_reserve": 64,
+  "output_tokens": 12000,
+  "rerank_cum_chars": 600000,
+  "rerank_max_chars_doc": 1600,
+  "rerank_max_chars_request": 150000,
+  "rerank_max_docs": 64,
+  "revisions": 2,
+  "verifier_requests": 2,
+  "wall_s": 600.0
+ },
+ "output_token_method": "max_tokens clamped to the remaining budget and reserved before dispatch; reconciled to reported completion_tokens; retained when uncertain",
+ "parent": {
+  "manifest_sha256": "b9919680f55f6ed0ba46eeb0216eae4fd549427657d36ba27b4f54a4bf867751",
+  "protocol": "patchproof-next-product-0.6"
+ },
+ "protocol": "patchproof-next-budget-0.7",
+ "retry_policy": "max 2 retries per logical request (generation: only 429/503 with Retry-After and no fallback header; 401/402/403/4xx never retried); every retry is a gated HTTP attempt; sleeps refuse to cross the deadline",
+ "source_sha256": {
+  "src/patchproof/api/app_v15.py": "414b4bff4f5dfed5074007a9867954f64d1270358dd99f6ba0ca3ae0bc255024",
+  "src/patchproof/api/worker_v15.py": "f034b2318a692fa96de1f039d93aceffb4dbcac91b7c3b9893272fc631e61fb1",
+  "src/patchproof/budget_next/__init__.py": "b94593c2f28ef99d03d2d657b0a5e8fabd04ae24ba924a185a2aa90141617b91",
+  "src/patchproof/budget_next/controller.py": "552ed1f6cacca679e9bb95667b5d0d812bd9cddbc76d58e0724d07766991a293",
+  "src/patchproof/budget_next/runtime.py": "c35631888ff293c2e21ef9c9f8165eb770e5608ffff649f0fff796e45109bc34",
+  "src/patchproof/budget_next/transport.py": "3b60e36670c10a7abfd479b120c6b4bf64b0d0547d3cf316e6085aadd3aa3741",
+  "tests/budget/scripted_http.py": "d43d5b9b4555028571fcdcfb31e61550a3188926198d1ef50b75dd9c92d4b8f9",
+  "tests/budget/test_budget_next.py": "38aedc9546b414f65746a8917de080176b8603896e895da4e350136341413b12",
+  "tests/budget/test_integrated.py": "f2bc2e35cd8065f9406b21f9bba22b67bc49cb66c8818dbe7e96b7f12a1578dc"
+ },
+ "transport": "every provider HTTP attempt crosses one gated session.request on a genuine requests.Session (no redirects, adapter max_retries=0); metadata, embedding, rerank, generation and retries all counted; unknown endpoints refused",
+ "verifier_after_freeze": "0 (SuccessorController refuses; verifier role also capped at 2 logical requests)"
+}

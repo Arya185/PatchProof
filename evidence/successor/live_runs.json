@@ -1,0 +1,225 @@
+{
+ "classification_note": "recorded live provider runs on one tiny public fixture (tallylib, 6 files); exploratory; NOT the large-repository evaluation",
+ "comparison": {
+  "label": "DESCRIPTIVE before/after on the same fixture; Run 2 was informed by Run 1; single runs; no causal, statistical or general success-rate claim",
+  "quotation_grounding": "quotation-based grounding was available in Run 2 but whether the model used it was not recorded; no causal attribution",
+  "required_constraints_uncovered": {
+   "run1": "2 of 3",
+   "run2": "2 of 3"
+  },
+  "run1_invalid_evidence_span_count_corrected_to": 6
+ },
+ "fixture": {
+  "commit": "ed1788565d2343c677f6ec9718391eb3a775caa1",
+  "independent_check_sha256": "aa705fc55d094bc4bca71fd45f0a44da98f58647beb43b8fa40bd9fe16e21662",
+  "repository": "https://github.com/Arya185/tallylib",
+  "snapshot_sha256": "66ece89f894e8dfa09f1d4eb4245fb5d98bc88be76fd233ed22826d90ba99b89"
+ },
+ "frozen_run2_configuration": {
+  "classification": "POST_SMOKE_EXPLORATORY_RERUN",
+  "models": {
+   "embedding": "BAAI/bge-m3",
+   "generation": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "provider": "sie",
+   "reranking": "Qwen/Qwen3-Reranker-0.6B"
+  }
+ },
+ "run1": {
+  "budget": {
+   "blocked_requests": 0,
+   "credits_known_calls": 11,
+   "credits_reported": 803.0,
+   "credits_unknown_calls": 2,
+   "halted": null,
+   "http_attempts": 13,
+   "http_by_kind": {
+    "embedding": 1,
+    "generation": 8,
+    "metadata": 2,
+    "rerank": 2
+   },
+   "input_tokens_committed": 12068,
+   "logical_generation": 8,
+   "output_tokens_committed": 3586,
+   "role_generation": {
+    "extraction": 1,
+    "repair": 5,
+    "verifier": 2
+   },
+   "uncertain_requests": 0,
+   "usage_discrepancies": 0
+  },
+  "candidates": [],
+  "classification": "LIVE_SUCCESSOR_NO_CANDIDATE",
+  "credits_note": "provider-reported credits from the budget ledger; 2 calls reported no usage and are unknown, not zero; not verified billing",
+  "duration_s": 25.619,
+  "ecv_decision": "NOT_RUN",
+  "ecv_preparation": "FROZEN_INCOMPLETE_COVERAGE",
+  "events_in_delivery_order": [
+   "job_queued",
+   "engine_selected",
+   "repair_started",
+   "snapshot_prepared",
+   "repository_validated",
+   "sandbox_preflight_passed",
+   "indexing_completed",
+   "structural_expansion_completed",
+   "constraints_extracted",
+   "ecv_preparation_completed",
+   "verification_correction",
+   "suite_frozen",
+   "action_rejected",
+   "action_rejected",
+   "action_rejected",
+   "action_rejected",
+   "repair_agent_finished",
+   "action_rejected",
+   "public_tests_completed",
+   "job_completed"
+  ],
+  "evidence_class": "LIVE",
+  "final_status": "NO_CANDIDATE",
+  "frozen_suite_digest": "975061b32e0efa49592de74e668644fa7b63dbf4c75a8c9a96355b15a02df660",
+  "independent_correctness": {
+   "reason": "no frozen candidate",
+   "status": "NOT_RUN"
+  },
+  "invalid_action_note": "sanitized: nested action types and validator reason only",
+  "job_id_suffix": "8adb63",
+  "label": "Run 1",
+  "mutation": "NOT_RUN",
+  "protocol": "patchproof-next-budget-0.7",
+  "public_tests": "NOT_RUN",
+  "repair_actions": {
+   "executed_tools": 0,
+   "generations": 5,
+   "invalid": 5
+  },
+  "required_constraints": {
+   "covered": 1,
+   "total": 3,
+   "uncovered": 2
+  },
+  "specifications": {
+   "INVALID_EVIDENCE_SPAN": 6,
+   "generated": 9,
+   "grounded_for_baseline": 1,
+   "rejection_reason_counts": {
+    "IMPLEMENTATION_ONLY_EVIDENCE": 1,
+    "INVALID_EVIDENCE_SPAN": 6,
+    "RULE_NOT_SUPPORTED_BY_EVIDENCE": 1
+   }
+  }
+ },
+ "run2": {
+  "approval": {
+   "approval_status": "NONE",
+   "eligibility": "UNCERTIFIED_WITH_ACKNOWLEDGEMENT",
+   "exported": false,
+   "risk_acknowledgement_required": true
+  },
+  "budget": {
+   "blocked_requests": 0,
+   "credits_known_calls": 11,
+   "credits_reported": 908.0,
+   "credits_unknown_calls": 2,
+   "halted": null,
+   "http_attempts": 13,
+   "http_by_kind": {
+    "embedding": 1,
+    "generation": 8,
+    "metadata": 2,
+    "rerank": 2
+   },
+   "input_tokens_committed": 14000,
+   "logical_generation": 8,
+   "output_tokens_committed": 3997,
+   "role_generation": {
+    "extraction": 1,
+    "repair": 5,
+    "verifier": 2
+   },
+   "uncertain_requests": 0,
+   "usage_discrepancies": 0
+  },
+  "candidates": [
+   {
+    "attempt": 1,
+    "ecv_decision": "ABSTAIN",
+    "mutation_status": "SKIPPED",
+    "parent": null,
+    "public_status": "passed",
+    "reason_codes": [
+     "REQUIRED_CONSTRAINT_UNVERIFIED"
+    ],
+    "sha256": "639bf5df0bc21a56b33cb2872e00b4fec44c3220c5964f1183559d79b396279a"
+   }
+  ],
+  "classification": "LIVE_SUCCESSOR_UNCERTIFIED",
+  "credits_note": "provider-reported credits from the budget ledger; 2 calls reported no usage and are unknown, not zero; not verified billing",
+  "duration_s": 31.619,
+  "ecv_decision": "ABSTAIN",
+  "ecv_preparation": "FROZEN_INCOMPLETE_COVERAGE",
+  "events_in_delivery_order": [
+   "job_queued",
+   "engine_selected",
+   "repair_started",
+   "snapshot_prepared",
+   "repository_validated",
+   "sandbox_preflight_passed",
+   "indexing_completed",
+   "structural_expansion_completed",
+   "constraints_extracted",
+   "ecv_preparation_completed",
+   "verification_correction",
+   "suite_frozen",
+   "action_rejected",
+   "action_rejected",
+   "repair_agent_finished",
+   "ecv_verification_completed",
+   "candidate_generated",
+   "final_decision",
+   "verification_decision",
+   "public_tests_completed",
+   "job_completed"
+  ],
+  "evidence_class": "LIVE (POST-SMOKE EXPLORATORY)",
+  "final_status": "ABSTAIN",
+  "frozen_suite_digest": "9c6f86c51d8b4dede66b59774072cf994c649741d81c90b20875ef46ede95a35",
+  "independent_correctness": {
+   "bound_to_candidate_sha256": "639bf5df0bc21a56b33cb2872e00b4fec44c3220c5964f1183559d79b396279a",
+   "canonical_artifact": "independent_correctness_valid.json",
+   "earlier_artifact": "independent_correctness.json is INVALID: the patch was not applied (read-only baseline copy); retained for transparency, never used as a result",
+   "exit_code": 0,
+   "status": "PASSED"
+  },
+  "invalid_action_note": "sanitized: nested action types and validator reason only",
+  "job_id_suffix": "b7c33e",
+  "label": "Run 2",
+  "mutation": "NOT_RUN (skipped: decision settled by uncovered required constraints)",
+  "protocol": "patchproof-next-compat-0.8",
+  "public_tests": "verified",
+  "repair_actions": {
+   "executed_tools": 8,
+   "generations": 5,
+   "invalid": 2
+  },
+  "required_constraints": {
+   "covered": 1,
+   "total": 3,
+   "uncovered": 2
+  },
+  "specifications": {
+   "INVALID_EVIDENCE_SPAN": 0,
+   "generated": 9,
+   "grounded_for_baseline": 1,
+   "rejection_reason_counts": {
+    "EVIDENCE_NOT_CITED_BY_CONSTRAINT": 1,
+    "IMPLEMENTATION_ONLY_EVIDENCE": 1,
+    "RULE_GROUNDING_UNCERTAIN": 2,
+    "RULE_NOT_SUPPORTED_BY_EVIDENCE": 4
+   }
+  }
+ },
+ "timeline_note": "Events are listed in DELIVERY order. The audit tailer emits candidate_generated after the ECV events, so delivery order differs from occurrence order; original events are unaltered and no corrected chronology is reconstructed."
+}

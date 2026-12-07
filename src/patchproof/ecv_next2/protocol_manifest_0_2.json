@@ -1,0 +1,50 @@
+{
+ "behavioral_rule_registry": {
+  "rules": [
+   "explicit_example",
+   "length_equals",
+   "mean_all",
+   "median_even",
+   "median_odd",
+   "member_value"
+  ],
+  "sha256": "2e3172b694b80a2c84d72db66a4ce9a82a9cb7eb94d75e9ec6b7e24ea55d11eb"
+ },
+ "capability_registry_sha256": "50866cc2956a6f6a4230e10b01c74a54a5e92b0b79327b051a4123f08a66ce1d",
+ "classification": "DEVELOPMENT-ONLY; not the final prospective evaluation protocol",
+ "grounding_semantics": "span extracted by the trusted validator from the original evidence (unicode code points, half-open); model quote text is never trusted; expected value built from the registered rule; staged outcomes are independent",
+ "historical_reference": {
+  "active_protocol_file_sha256": "4933351091a7ba3d20e4dfbe8d6a7cf567cddd5a324781dca4166f929d325ceb",
+  "protocol": "ecv-protocol-1.2.1"
+ },
+ "limits": {
+  "max_collection": 128,
+  "max_depth": 8,
+  "max_int": 1000000000000,
+  "max_nodes": 64,
+  "max_span": 512,
+  "max_steps": 2000,
+  "max_string": 512
+ },
+ "parent": {
+  "manifest_sha256": "2d0df59ff3d4d6604f35857a0c6e8453aaf7901e4a5199d35ad234baa7140cdc",
+  "protocol": "ecv-next-diagnostics-0.1"
+ },
+ "protocol": "ecv-next-grounding-0.2",
+ "source_sha256": {
+  "__init__.py": "8862229e98da39e3923b17ee83e1edfe6cb7a05e15b8739f11e120c6f2512717",
+  "analyze2.py": "db5afbc44339319a57dac2f465743f0f01aa3afd4cf69d48ee1f54f34a3ff6e2",
+  "execute.py": "5c6260bee7b903869fd9c19057c992af16410b81f65c307161ce09d69f6a343f",
+  "grounding.py": "61d39ef27e64563ee82c845f69e1be7c1bc834dc5a1caa9963dd9e32eeebca0c",
+  "rules.py": "b7347af366c445abd3ecc53a7649b530be99063499edd5fbf3d73ea410ed28ca",
+  "spec2.py": "f4c7d56f5c67f3411326cf90381e08482bffd3b2472c358e0c9a99a4dffc44bb",
+  "typed.py": "0a31037403f45d5e3b033a99cb12a985d6dbf533e6651ddad3ab446ece697fb3",
+  "typed_runner.py": "90a9ea0398ec2fbd49ec2b68c65210930d5cf7140945245c9f7fbb067917cd2a"
+ },
+ "test_configuration": {
+  "inference": "none (scripted)",
+  "sandbox": "restricted Docker backend for the runner test",
+  "tests": "tests/unit/test_ecv_next2.py"
+ },
+ "typed_schema_sha256": "3bcf849bddb0ece3d3ca61e2f954cfc5ba0682503080db2e00db6019fdde0bc1"
+}

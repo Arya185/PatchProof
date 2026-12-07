@@ -1,0 +1,60 @@
+{
+ "candidate_lineage_schema": [
+  "candidate_id",
+  "attempt",
+  "parent_candidate_sha256",
+  "candidate_sha256",
+  "snapshot_digest",
+  "frozen_suite_digest",
+  "revision_trigger",
+  "public_status",
+  "decision",
+  "reason_codes",
+  "mutation",
+  "budget"
+ ],
+ "classification": "DEVELOPMENT-ONLY; explicitly selectable; adaptive to the frozen suite (feedback influences repair) so NOT an independent held-out evaluation; not the final prospective protocol",
+ "earlier": {
+  "ecv-next-diagnostics-0.1": "2d0df59ff3d4d6604f35857a0c6e8453aaf7901e4a5199d35ad234baa7140cdc",
+  "ecv-next-grounding-0.2": "b7934af19a66c3f6d5698edc9e7913b93005cfb5809f0e4459be064b5a4c9d30"
+ },
+ "feedback_schema_sha256": "156fdd2210c2f0969258586522afb1e0de97ef14637664fa6ea1919eb8be46dc",
+ "historical_reference": {
+  "active_protocol_file_sha256": "4933351091a7ba3d20e4dfbe8d6a7cf567cddd5a324781dca4166f929d325ceb",
+  "protocol": "ecv-protocol-1.2.1"
+ },
+ "limits": {
+  "ecv_generation_requests": 2,
+  "max_candidates": 3,
+  "max_revisions": 2,
+  "verifier_generation_after_freeze": 0
+ },
+ "mutation": {
+  "attempts": 4,
+  "min_eligible_mutants": 2,
+  "min_mutation_score": 0.67,
+  "operator_set": "v1.1"
+ },
+ "parent": {
+  "manifest_sha256": "3398446a9e0daaaa21bd5154da4de3559fac2f1002cea089e8053285e5458d64",
+  "protocol": "ecv-next-controller-0.3"
+ },
+ "protocol": "repair-next-0.4",
+ "repair_prompt": "unchanged RepairAgent prompts; feedback appended through the agent's existing feedback channel",
+ "revision_policy": {
+  "sha256": "c5bc1cfcff40c9c0b6ea26a0838a5c01f07c4989499d513931f41db15bf7dcf6",
+  "version": "repair-revision-policy-0.4"
+ },
+ "source_sha256": {
+  "__init__.py": "b0b5518794fab5f20a48798130f5fe6d1054552720227516ccab90f39bd19a46",
+  "feedback.py": "752ebd6be4f4d430f0cd5f49fd04a60e0cd06da03c249e5ab2cf2799372851af",
+  "orchestrator.py": "0f83063e71b28880effeb1ed8e1e8911240941281d9d8480c96f872d2f4bf396",
+  "policy.py": "c64646bdeabb9771fcead122cddcfa93d028cdbfb9b554ea6ad3815875d49654"
+ },
+ "test_configuration": {
+  "demo": "scripts/run_repair_next_demo.py",
+  "inference": "none (scripted)",
+  "tests": "tests/unit/test_repair_next.py"
+ },
+ "verifier_prompt_hash": "59f37cc395ca13d1a6f0413b101c058fd0ab7416098c6f2c2447418d90ecf143"
+}

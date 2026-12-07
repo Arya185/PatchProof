@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import ast
 import hashlib
+import re
 from dataclasses import dataclass
 
 MAX_REPRO_CHARS = 20_000
@@ -86,6 +87,41 @@ def classify(exit_code: int | None, stdout: str, stderr: str, timed_out: bool) -
     traceback_in_repro = 'File "/repro/repro.py"' in err
     if "AssertionError" in err and traceback_in_repro and exit_code == 1:
         return ReproOutcome("behavioral_failure", exit_code, "assertion in reproducer failed")
-    return ReproOutcome(
-        "other_error", exit_code, "nonzero exit without a reproducer assertion failure"
+    return _classify_exception(exit_code, err)
+
+
+# Exception types that indicate a wrong setup / API usage rather than the reported defect.
+SETUP_EXCEPTIONS = frozenset({"NameError", "UnboundLocalError", "AttributeError", "TypeError", "SyntaxError", "IndentationError", "KeyboardInterrupt"})  # fmt: skip
+_FRAME = re.compile(r'File "([^"]+)", line (\d+), in [^\n]*\n    ([^\n]*)')
+
+
+def _classify_exception(exit_code: int | None, err: str) -> ReproOutcome:
+    """Diagnostic reason codes only; NO exception ever confirms a reproduction.
+
+    Whether an exception raised inside the repository is the reported defect or the library's documented
+    rejection of invalid input cannot be decided from the traceback alone (it needs the public behavioural
+    contract, the claimed-versus-executed input and the input preconditions). Without a trusted check of
+    those, the outcome is conservatively `other_error` (an unconfirmed reproduction). Codes (stable):
+    SETUP_ERROR:<T>, EXCEPTION_IN_REPOSITORY_UNCONFIRMED:<T>, EXCEPTION_OUTSIDE_ASSERTION, NO_ASSERTION_FAILURE.
+    Only an uncaught AssertionError raised by the reproducer's own assert confirms a reproduction."""
+    lines = [ln for ln in err.strip().splitlines() if ln.strip()]
+    last = lines[-1] if lines else ""
+    etype = last.split(":", 1)[0].strip().split(".")[-1]
+    frames = _FRAME.findall(err)
+    if etype in SETUP_EXCEPTIONS:
+        return ReproOutcome("other_error", exit_code, f"SETUP_ERROR:{etype}")
+    repro_assert = any(
+        f[0] == "/repro/repro.py" and f[2].lstrip().startswith("assert") for f in frames
     )
+    inner_in_repo = bool(frames) and frames[-1][0].startswith("/workspace/")
+    if etype and repro_assert and inner_in_repo:
+        return ReproOutcome(
+            "other_error",
+            exit_code,
+            f"EXCEPTION_IN_REPOSITORY_UNCONFIRMED:{etype}: an exception is not by itself the reported defect "
+            "(it may be the documented rejection of invalid input); make the reproducer fail with an explicit "
+            "assertion about the public expected behaviour for an input consistent with the bug claim",
+        )
+    if etype:
+        return ReproOutcome("other_error", exit_code, "EXCEPTION_OUTSIDE_ASSERTION")
+    return ReproOutcome("other_error", exit_code, "NO_ASSERTION_FAILURE")

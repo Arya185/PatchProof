@@ -1,0 +1,10 @@
+{
+ "api": "api-1.3",
+ "api_1_2_1_manifest_sha256": "36fb220207dd8fb490f2a725ee6e0a44d36ba3e08408b0e8ccab4c8650bd1e35",
+ "api_1_2_manifest_sha256": "63a6cc61048d46b32e39d8093579523b64aa79b8f1628f8098e1125ad1120b91",
+ "extends": "api-1.2.1",
+ "note": "accurate capabilities; scheduler-starting entry point preserved; earlier sources and manifests unchanged",
+ "source_sha256": {
+  "app_v13.py": "8e85c436142a304f9abb60cd1618c8daad980267214f1b530784cfd6dce2444b"
+ }
+}

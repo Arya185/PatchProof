@@ -1,0 +1,41 @@
+{
+ "entries": [
+  {
+   "candidate_sha256": "8acc7e5099037d4c1aea9a12bbd2a2a86a07880efb297a04628c7af68d6e6bcf",
+   "case_id": "sympy__sympy-20590",
+   "condition": "B0",
+   "experiment": "phase3_pilot",
+   "resolved": true,
+   "run_id": "phase3-20590-b0-001",
+   "status": "resolved"
+  },
+  {
+   "candidate_sha256": "93f2ec2c8986fd576d1efb4977e4c1840fa9536afe93d74926e6e7269c3c3016",
+   "case_id": "sympy__sympy-20590",
+   "condition": "B1",
+   "experiment": "phase3_pilot",
+   "resolved": false,
+   "run_id": "phase3-20590-b1-001",
+   "status": "unresolved"
+  },
+  {
+   "candidate_sha256": "f57d125fa893cb9aa0c67f3e7971ded5f7cd4f26d25f14a0ab20a5f24956b1fb",
+   "case_id": "sympy__sympy-12419",
+   "condition": "B0",
+   "experiment": "phase4_original",
+   "resolved": false,
+   "run_id": "phase4-12419-b0-001",
+   "status": "unresolved"
+  },
+  {
+   "candidate_sha256": "cabb2de6a6e03584adcfacfac958e2fc8162d1dd6c229c431a40244ad104a07c",
+   "case_id": "sympy__sympy-12419",
+   "condition": "B1",
+   "experiment": "phase4_original",
+   "resolved": false,
+   "run_id": "phase4-12419-b1-001",
+   "status": "unresolved"
+  }
+ ],
+ "source": "recovered public-safe outcome record (existing grading records; no regrading)"
+}

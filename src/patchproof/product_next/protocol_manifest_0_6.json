@@ -1,0 +1,69 @@
+{
+ "api": "api-1.4",
+ "approval_export": "unchanged ApprovalService/export; final-candidate hash + snapshot digest + job id + decision binding; REJECT/NOT_RUN blocked; ABSTAIN needs risk acknowledgement; earlier candidates unreachable",
+ "budget": {
+  "credits": "agent hard stop reads credits reported AFTER each call (overshoot by one call possible); no prospective provider cap",
+  "max_candidates": 3,
+  "max_verifier_generation_requests": 2,
+  "output_token_cap": 15000,
+  "shared_provider_request_cap": 40,
+  "wall_clock_s": 600
+ },
+ "classification": "DEVELOPMENT-ONLY; successor engine is experimental, not live-validated; stable is the default",
+ "earlier_api_manifests": {
+  "api_manifest": "c04584775f1a37b81dce634cdc333d1775388c7e3225a21e53f2c6c5031c7790",
+  "api_manifest_1_1": "768fd2e51941ee3c7fa0cccf83a9e7384f1cf71abd46eadcdd3dad09b9704068",
+  "api_manifest_1_2": "63a6cc61048d46b32e39d8093579523b64aa79b8f1628f8098e1125ad1120b91",
+  "api_manifest_1_2_1": "36fb220207dd8fb490f2a725ee6e0a44d36ba3e08408b0e8ccab4c8650bd1e35",
+  "api_manifest_1_3": "4d1268e340624e2ad5b8d201eafc66415e8d0370c4447f8f7b39c23f54939d14"
+ },
+ "event_schema": [
+  "engine_selected",
+  "snapshot_prepared",
+  "repository_validated",
+  "sandbox_preflight_passed",
+  "indexing_completed",
+  "structural_expansion_completed",
+  "constraints_extracted",
+  "verification_correction (only if executed)",
+  "suite_frozen",
+  "candidate_generated",
+  "ecv_verification_completed",
+  "revision_requested (only if triggered)",
+  "mutation_verification_completed (only if run)",
+  "final_decision",
+  "public_tests_completed",
+  "job_completed"
+ ],
+ "lineage_endpoint": "/api/jobs/{id}/lineage (bounded, sanitized; stable jobs: unavailable)",
+ "parent": {
+  "manifest_sha256": "b020ac9219a7fffe409d271f4dbf573d900aaee7b475ad31c155c445d25e4262",
+  "protocol": "patchproof-next-0.5"
+ },
+ "protocol": "patchproof-next-product-0.6",
+ "runtime_selector": {
+  "default": "stable",
+  "options": {
+   "stable": "product-protocol-1.0",
+   "successor": "patchproof-next-0.5"
+  },
+  "persisted": "protocol_selection.json, write-once, before the job record exists",
+  "unknown_rejected": true,
+  "worker_verifies_digest_before_execution": true
+ },
+ "source_sha256": {
+  "dashboard/src/product/JobDetail.tsx": "7dbaa9c87731482426939bc19386128f7094c4249fe061bd3ae953c97a14ee4d",
+  "dashboard/src/product/Lineage.tsx": "d76051f45b2f5f8a8aee66e4d13c41f6d370dc959cf19d1c32ba03b4504fad76",
+  "dashboard/src/product/Workspace.tsx": "ce0ef92def1970d50aacdb0004d367824b65e0f6c3a9dac8a73325f5dd3fbcd3",
+  "dashboard/src/product/api.ts": "717f071d01640100be03998bbe24bcda9855be26e9fae02a9552c8fa3088a4c5",
+  "dashboard/src/product/types.ts": "262c002555ba539baa1fcc1916be9cbdaf318a9b208fbe3157003c0a4b4cb4ee",
+  "src/patchproof/api/app_v14.py": "ab01733c07bf4c1e7abafcc8d4a87ce44eecbd826d8c62d09be424f81bc4a4d1",
+  "src/patchproof/api/worker_v14.py": "523f0316ee7804cbdbfa507542635395d8e6546582304b09c3eb083411e3a1cd",
+  "src/patchproof/product_next/agent.py": "a3b7f82e1b7bd38d6c45fe0f7a6c1236669b228358c80f6c5a0eff9d576ce096",
+  "src/patchproof/product_next/job_runtime.py": "5c633f71b103d156372211ad91343d1098c06ae9e9a822030cf4a0eb7be18733",
+  "src/patchproof/product_next/selector.py": "bb303a8c427f9bde41136490122aa2c9eb88813d7a1fe8d497e1575205528493",
+  "tests/api/scripted_successor.py": "fc8ea721959ca6add64ba09764f8a7f102a67a2d6ffff9db2011db5e3f3d8b78",
+  "tests/api/test_v14.py": "8d537e2ff10ba7d833527dd735620a3559bb2559883025f25ef2a5e7666680d0"
+ },
+ "start": "python -m uvicorn patchproof.api.app_v14:default_app --factory --host 127.0.0.1 --port 8000"
+}

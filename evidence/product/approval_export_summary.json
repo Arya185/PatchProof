@@ -1,0 +1,27 @@
+{
+ "approval": {
+  "action": "download_patch",
+  "approved_at": "2026-12-07T12:15:42.371460+00:00",
+  "candidate_sha256": "b4b277ab0bee13e35684f63a512bbebb19b7f38427c2fb2ee10d395100b6c6bd",
+  "ecv_decision_bound": "ABSTAIN",
+  "expires_at": "2026-12-07T13:15:42.368109+00:00",
+  "revoked": false,
+  "risk_acknowledged": true,
+  "snapshot_sha256": "d2096dca1c5e344cc3c22957a4a2a7a4e43d0dfc8fb6c8827d4182d5d1ef5fc0"
+ },
+ "approval_changed_ecv_decision": false,
+ "audit_actions_in_order": [
+  "job_created",
+  "worker_started",
+  "approval_requested",
+  "risk_acknowledged",
+  "approval_granted",
+  "export_authorized"
+ ],
+ "downloaded_file": {
+  "byte_identical_to_frozen_candidate": true,
+  "filename": "patchproof-job_5bfd5d5ac54fdca5-b4b277ab0bee.patch",
+  "sha256_equals_frozen_candidate": true
+ },
+ "note": "authorization of an export does not prove where the browser saved the file; the approval state file is unsigned"
+}

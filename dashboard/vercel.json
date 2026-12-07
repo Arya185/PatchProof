@@ -1,0 +1,6 @@
+{
+  "framework": "vite",
+  "installCommand": "npm ci",
+  "buildCommand": "VITE_DEMO_MODE=true npm run build",
+  "outputDirectory": "dist"
+}

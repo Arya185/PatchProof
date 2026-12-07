@@ -51,7 +51,7 @@ def test_declarative_patch_gets_eligible_mutants_under_v11_and_is_accepted(tmp_p
     m = env.prepare("w1")
     assert (
         m["policy"]["decision_policy_version"] == POLICY_V11
-        and m["prompt_versions"]["specs"] == "ecv-spec-v3"
+        and m["prompt_versions"]["specs"] == "ecv-spec-v4"
     )
     assert "ORACLE FIELDS" in env.ver_llm.seen[0][0]["content"]
     rep = vr(env)

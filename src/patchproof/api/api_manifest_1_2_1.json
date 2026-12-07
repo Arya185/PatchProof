@@ -1,0 +1,9 @@
+{
+ "api": "api-1.2.1",
+ "api_1_2_manifest_sha256": "63a6cc61048d46b32e39d8093579523b64aa79b8f1628f8098e1125ad1120b91",
+ "extends": "api-1.2",
+ "note": "production entry point starts the scheduler; api-1.2 sources unchanged. Defect: app_v12.default_app left queued jobs unscheduled (found in the Phase 7.7B live validation before any paid inference)",
+ "source_sha256": {
+  "app_v121.py": "8532789507d04c641c7589adcfee648c176c7271d81796df7055340cff852234"
+ }
+}

@@ -18,7 +18,9 @@ from patchproof.evidence.extraction import VerifierEvidence
 from patchproof.verification.models import CounterexampleSpec, TestOutcome
 from patchproof.verification.oracle_validation import ORACLE_VALIDATOR_VERSION, validate_oracle
 
-SEMANTIC_VALIDATOR_VERSION = "semantic-1.1"
+SEMANTIC_VALIDATOR_VERSION = (
+    "semantic-1.1.1"  # 1.1.1: unchecked free-text preconditions are UNCERTAIN, not VALID
+)
 COMPARABLE = {
     ("number", "number"), ("number", "bool"), ("bool", "number"), ("bool", "bool"), ("string", "string"),
     ("sequence", "sequence"), ("mapping", "mapping"), ("none", "none"),
@@ -161,10 +163,14 @@ def validate_semantics(
     pstatus, preasons = check_preconditions(spec, constraint)
     o = validate_oracle(spec, constraint, evidence, case_id=case_id, base_commit=base_commit)
     reasons = [*inv, *preasons, *o.reasons]
+    if (
+        pstatus == "UNCHECKED_TEXT"
+    ):  # a declared precondition we cannot verify with trusted structured checks must not authorise ACCEPT
+        reasons.append("PRECONDITIONS_UNCHECKED_REQUIRED")
     status = "VALID"
     if inv or pstatus == "VIOLATED" or o.status == "INVALID":
         status = "INVALID"
-    elif unc or o.status == "UNCERTAIN":
+    elif unc or o.status == "UNCERTAIN" or pstatus == "UNCHECKED_TEXT":
         status = "UNCERTAIN"
     return SemanticResult(
         test_id=spec.test_id, constraint_id=spec.constraint_id, validation_status=status, reason_codes=reasons,

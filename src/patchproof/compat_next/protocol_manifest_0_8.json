@@ -1,0 +1,76 @@
+{
+ "action_schema": {
+  "inspect_batch_nested_allowed": [
+   "read_file",
+   "search",
+   "symbol_lookup"
+  ],
+  "prompt_version_reused": "product-agent-prompt-1",
+  "source": "derived from patchproof.agent.actions at runtime (no copy)",
+  "standalone_only": [
+   "list_files",
+   "retrieve_evidence",
+   "inspect_diff"
+  ]
+ },
+ "bindings": [
+  "engine_selection",
+  "budget_binding",
+  "compat_binding (new)"
+ ],
+ "classification": "DEVELOPMENT-ONLY, POST-SMOKE: informed by the observed exploratory failure of job_a50d9ab1958adb63; any rerun on the same fixture is NOT a fresh prospective experiment",
+ "evidence_grounding": {
+  "addendum_sha256": "e317a82f97387b84114d9d3d23555e7a449e578a207b0d524d986fb986e74ffe",
+  "mode": "optional exact quotation resolved by trusted host code",
+  "rules": "unique exact case-sensitive match; digest verified; both quote and numeric span rejected; failures reported with distinct codes"
+ },
+ "invalid_action_feedback": "stable adapter explain_invalid (rejected action, real reason, allowed alternatives, current allowed set) + remaining consecutive invalid-action allowance; never rewrites or executes the action; limit unchanged (5)",
+ "parent": {
+  "manifest_sha256": "bff13853b778986ad8eb8ee100f537f47fe5cf8454567fc1075db4ee6dc8b5c6",
+  "protocol": "patchproof-next-budget-0.7"
+ },
+ "preserved_budget": {
+  "candidates": 3,
+  "credit_soft_target": 15000.0,
+  "embed_cum_chars": 1500000,
+  "embed_max_chars_item": 4000,
+  "embed_max_chars_request": 140000,
+  "embed_max_items": 32,
+  "http_attempts": 60,
+  "input_overhead_tokens": 512,
+  "input_tokens": 100000,
+  "job_retries": 0,
+  "logical_generation": 20,
+  "max_retries_per_request": 2,
+  "min_output_reserve": 64,
+  "output_tokens": 12000,
+  "rerank_cum_chars": 600000,
+  "rerank_max_chars_doc": 1600,
+  "rerank_max_chars_request": 150000,
+  "rerank_max_docs": 64,
+  "revisions": 2,
+  "verifier_requests": 2,
+  "wall_s": 600.0
+ },
+ "preserved_verification": [
+  "required constraint coverage",
+  "baseline bug reproduction",
+  "regression invariants",
+  "mutation adequacy",
+  "candidate and frozen-suite integrity",
+  "no verifier generation after freeze",
+  "grounding rules and trusted expected values unchanged"
+ ],
+ "protocol": "patchproof-next-compat-0.8",
+ "source_sha256": {
+  "src/patchproof/api/app_v16.py": "a4558fb997b3868c7000aba142b94abcb07708fa7c4c827f7a0161f516decf32",
+  "src/patchproof/api/worker_v16.py": "4b69917cffd5127844443f72cff2e21c88702b14854e44d84ac91987b0535d9f",
+  "src/patchproof/compat_next/__init__.py": "328a66cb169d6b0e62a8575790dd1f1a160ecc29e1db334ce35a21508439b0a9",
+  "src/patchproof/compat_next/agent.py": "d2982f9fd2c47f4b55295f55b96dd90e4bc95213c6061ffa6a8c28009f4e4c53",
+  "src/patchproof/compat_next/quotes.py": "8c0d049a7cf046dc2c5295d4c3e045b78fe60748ae3e93fa61137130cd630b9e",
+  "src/patchproof/compat_next/runtime.py": "bcac88f61c8afe3051d0197610c473a44718e22428828e78ea9911cdc28a6081",
+  "tests/compat/test_compat.py": "3972db9f80af8b858d96401c6c4f61d74198ead24d5b8ddd8471af07200722df",
+  "tests/compat/test_integrated.py": "a32ea0db7d80c83245ee188f993e4494af3d8bab550a1b571b62d6d98df37b87"
+ },
+ "start": "python -m uvicorn patchproof.api.app_v16:default_app --factory --host 127.0.0.1 --port 8000"
+}

@@ -1,0 +1,15 @@
+{
+ "api_audit_chain_valid": true,
+ "audit_chain_caveat": "tamper-evident only; not independently anchored",
+ "audit_events": {
+  "api": 6,
+  "runtime": 45
+ },
+ "denied_operations": 0,
+ "original_repository_modified": false,
+ "policy_violations": 0,
+ "protected_files_modified": false,
+ "runtime_audit_chain_valid": true,
+ "sandbox": "no network, read-only root, non-root, capabilities dropped, job-only mounts",
+ "sandbox_preflight_recorded": true
+}

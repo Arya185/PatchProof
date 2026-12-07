@@ -1,0 +1,30 @@
+{
+ "capability_registry_sha256": "50866cc2956a6f6a4230e10b01c74a54a5e92b0b79327b051a4123f08a66ce1d",
+ "classification": "DEVELOPMENT-ONLY; not the final prospective evaluation protocol (that configuration is frozen later, before the fresh cohort)",
+ "diagnostic_schema": {
+  "id": "ecv-next-diag-1",
+  "sha256": "29cc3c1f5f6898a5dc49e98ca9d7fb377046bea0f4f751300141c3b7eff1efa6"
+ },
+ "historical_parent": {
+  "active_protocol_file_sha256": "4933351091a7ba3d20e4dfbe8d6a7cf567cddd5a324781dca4166f929d325ceb",
+  "protocol": "ecv-protocol-1.2.1",
+  "relationship": "wraps the frozen validators; no frozen file modified"
+ },
+ "prompt": {
+  "guidance_sha256": "29b1d8bb771b8c5fbb9d146a8ce0c8e700a8de198a25993bcec747a4ffa8a3fb",
+  "version": "ecv-next-prompt-0.1"
+ },
+ "protocol": "ecv-next-diagnostics-0.1",
+ "source_sha256": {
+  "__init__.py": "b353edd06661d01b1badb10f3505f6362be573b1fd49aaf82f609c29dc57300a",
+  "analysis.py": "8a4a151d5faf87a336e921d85ec632a1573d63feba5026d297c53b58cf8ff690",
+  "coverage.py": "4e8d29300d8dcd60eb5d3aed76d14b92da0632a6290f37d35689a910167cfdaf",
+  "diagnostics.py": "ba2cefc28d1ffdfb568707d5ee3dee78552cd12569288e6845e3771e63158327",
+  "feedback.py": "ee5372fde5d4ceeb82274dbe1d4be199e975606bab2702265e80c4f6fbf5aeac",
+  "prompt.py": "4fe327870dce0148c8ad9964b1878dbfac19bfb361dcb45c86709968bd9dfebd"
+ },
+ "test_configuration": {
+  "model": "scripted responses only; no inference",
+  "tests": "tests/unit/test_ecv_next.py"
+ }
+}

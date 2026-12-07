@@ -1,0 +1,27 @@
+{
+ "candidate_verification": {
+  "phase3-20590-b0-001": "ABSTAIN ADVISORY_INVARIANT_FAILED (v1.0 pilot)",
+  "phase3-20590-b1-001": "REJECT BUG_NOT_FIXED (v1.0 pilot)",
+  "phase4-12419-b0-001": "NOT RUN (no frozen suite)",
+  "phase4-12419-b1-001": "NOT RUN (no frozen suite)"
+ },
+ "note": "NOT RUN means no frozen suite existed; it is not a rejection",
+ "preparation_12419": "ABSTAIN NO_VALID_COUNTEREXAMPLE",
+ "preparation_18199_protocol_1_2_1": {
+  "funnel": {
+   "baseline_valid": 0,
+   "generated": 7,
+   "reason_counts": {
+    "semantic/oracle:DERIVATION_NOT_IN_EVIDENCE": 4,
+    "semantic/oracle:PRECONDITIONS_UNCHECKED": 7,
+    "semantic/oracle:PRECONDITIONS_UNCHECKED_REQUIRED": 7
+   },
+   "schema_and_capability_valid": 7,
+   "semantic_oracle_valid": 0,
+   "usable": 0
+  },
+  "outcome": "ABSTAIN NO_VALID_COUNTEREXAMPLE",
+  "suite_frozen": false,
+  "uncovered_required": 6
+ }
+}
