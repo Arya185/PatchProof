@@ -6,6 +6,26 @@
 
 Built for Infer-a-Thon — Track 2: Agentic Engineering.
 
+[![Interactive Demo](https://img.shields.io/badge/Interactive_Demo-PatchProof-2DD4BF?style=for-the-badge&logo=vercel&logoColor=white)](https://patch-proof-red.vercel.app/)
+[![GitHub](https://img.shields.io/badge/GitHub-Source_Code-181717?style=for-the-badge&logo=github)](https://github.com/Arya185/PatchProof)
+
+| Submission Details | Information |
+|---|---|
+| Project | PatchProof |
+| Track | Track 2 — Agentic Engineering |
+| GitHub Repository | [Source Code](https://github.com/Arya185/PatchProof) |
+| Public Interactive Demo | [Launch PatchProof](https://patch-proof-red.vercel.app/) |
+| Inference Provider | Superlinked Inference Engine |
+| Public Deployment | Vercel |
+| Backend Execution | Reproducible local installation |
+| Project Status | Functional experimental prototype |
+
+> **For judges:** Open the interactive demonstration to explore
+> recorded autonomous repair workflows, verification outcomes,
+> benchmark results, human approval and security validation.
+> Full autonomous repair functionality is available through
+> the local installation.
+
 ## 1. What is PatchProof?
 
 PatchProof is a security-conscious autonomous software repair system powered by Superlinked Inference Engine (SIE).
@@ -142,33 +162,28 @@ PatchProof separates its experimental evidence into historical repository evalua
 
 These categories are not pooled into a single success rate.
 
-### 8.1 Historical Real-Repository Evaluation
+### 8.1 Historical Case Completion
 
-PatchProof was evaluated on three historical SymPy engineering cases:
+| Engineering Case | Candidate Generation | ECV Verification | Official Grading |
+|---|---|---|---|
+| sympy__sympy-20590 | Completed | REJECT / ABSTAIN | 1 resolved, 1 unresolved |
+| sympy__sympy-18199 | No candidate generated | NOT RUN | NOT RUN |
+| sympy__sympy-12419 | Completed | NOT RUN | 2 unresolved |
 
-- sympy__sympy-20590
-- sympy__sympy-18199
-- sympy__sympy-12419
+The three historical engineering workflows reached different
+completion stages.
 
-These cases use real historical repositories exceeding 50,000 lines of code.
+The competition requirement of demonstrating three real cases
+end to end is partially satisfied. One historical case completed
+candidate generation, ECV verification and official grading,
+while the remaining cases encountered verification-preparation
+or candidate-generation limitations.
 
-| Metric | Recorded result |
-|---|---:|
-| Historical engineering cases | 3 |
-| Recorded generation attempts | 8 |
-| Generated and graded candidates | 4 |
-| Resolved candidates | 1 |
-| Unresolved candidates | 3 |
-| Attempts without candidates | 4 |
-| Candidate generation coverage | 4/8 |
-| Resolution among graded candidates | 1/4 |
-| Conservative end-to-end yield | 1/8 |
+Three successful end-to-end repairs are not claimed.
 
-Historical ECV decisions include one REJECT and one ABSTAIN, with no ACCEPT decisions.
-
-The false-acceptance rate is unavailable.
-
-The three historical workflows reached different completion stages. Three successful end-to-end repairs are not claimed.
+All recorded outcomes, including unsuccessful attempts and
+verification abstentions, are retained to support transparent
+and reproducible evaluation.
 
 ### 8.2 Recorded Live Successor Experiments
 
@@ -302,39 +317,148 @@ Input-token reservations use a conservative estimation heuristic rather than a m
 
 Provider-reported credits are not independently verified billing figures, and the credit target is not a guaranteed financial cap.
 
-## 12. Interactive Project Demonstration
+## 12. Interactive Project Demonstration & Deployment
 
-The public website provides an interactive, read-only demonstration of PatchProof's recorded engineering workflows and experimental evidence.
+### 12.1 Public Interactive Demo
 
-No new inference or arbitrary repository execution occurs in the public deployment.
+**Launch PatchProof:** https://patch-proof-red.vercel.app/
 
-### Recorded Demo
+The public website provides an interactive, read-only
+demonstration of PatchProof's recorded engineering workflows,
+experimental outcomes and security validation.
 
-Explore the recorded stable repair workflow, verification decision and human-approved patch export.
+The demonstration is deployed on Vercel and operates
+independently of the local execution backend.
 
-### Research Lab
+All displayed experimental outcomes are derived from recorded
+execution artifacts. No new inference, simulated repair
+outcomes or arbitrary repository execution occurs in the
+public deployment.
 
-Explore:
+### 12.2 Recommended Judge Walkthrough
 
-- Historical engineering cases.
-- Repository evidence and provenance.
-- Behavioral constraint extraction.
-- Verification outcomes.
-- Historical benchmark analytics.
-- Live successor experiments.
-- Controlled scripted revision.
-- Security and budget validation.
-- Final experimental evidence.
+| Step | Dashboard Section | What to Explore |
+|---|---|---|
+| 1 | Recorded Demo | Recorded autonomous repair and human-approved patch export |
+| 2 | Engineering Cases | Three historical SymPy engineering cases |
+| 3 | Evidence Explorer | Repository evidence, provenance and behavioral constraints |
+| 4 | Verification Lab | Frozen verification, rejection and abstention |
+| 5 | Benchmark Analytics | Historical repair outcomes and evaluation denominators |
+| 6 | Live Successor Experiments | Recorded live-model execution and independent correctness |
+| 7 | Final Evidence | Controlled revision and mutation-based experiments |
+| 8 | Security and Budget | Security validation and inference-budget enforcement |
+| 9 | Safety Center | Restricted operations, approval mechanisms and audit integrity |
 
-### Safety Center
+### 12.3 Recorded Repair Demonstration
 
-Explore recorded security enforcement, restricted operations, audit integrity and approval mechanisms.
+The recorded stable product workflow demonstrates:
 
-### Repair Workspace
+- Repository ingestion and immutable baseline creation.
+- Superlinked-powered evidence retrieval.
+- Autonomous candidate patch generation.
+- Public-test execution.
+- Evidence-Guided Counterexample Verification.
+- Explicit uncertainty through an ABSTAIN decision.
+- Human review and risk acknowledgement.
+- Approval-bound export of the exact candidate patch.
 
-The local installation provides repository ingestion, engine selection, autonomous repair execution and candidate inspection.
+The recorded experimental successor demonstrates a candidate
+that passed public tests and an independent correctness check
+while retaining an ABSTAIN verification decision.
 
-New repair jobs and live patch export are disabled in the public demonstration for security and resource-control reasons.
+These outcomes illustrate PatchProof's separation between
+candidate correctness evidence, verification certification
+and human authorization.
+
+### 12.4 Public Demo vs. Full Local Execution
+
+| Capability | Public Demo | Local Execution |
+|---|---|---|
+| Interactive Research Lab | Available | Available |
+| Historical Benchmark Results | Available | Available |
+| Recorded Repair Workflows | Available | Available |
+| Evidence and Provenance Analysis | Available | Available |
+| Verification Analysis | Available | Available |
+| Security and Budget Analysis | Available | Available |
+| Custom Repository Import | Disabled | Available |
+| Live Superlinked SIE Inference | Disabled | Available |
+| Autonomous Repair Execution | Disabled | Available |
+| Docker-Isolated Testing | Disabled | Available |
+| Human-Approved Patch Export | Recorded Evidence | Available |
+
+### 12.5 Full Backend Execution
+
+The complete autonomous repair system is available in the
+GitHub repository:
+
+https://github.com/Arya185/PatchProof
+
+Clone the repository:
+
+```bash
+git clone https://github.com/Arya185/PatchProof.git
+cd PatchProof
+```
+
+Complete the dependency installation, Docker configuration
+and environment setup documented in README.md and the
+reproducibility documentation.
+
+Start the FastAPI backend:
+
+```bash
+python -m uvicorn patchproof.api.app_v16:default_app \
+  --factory --host 127.0.0.1 --port 8000
+```
+
+In a separate terminal, start the full frontend:
+
+```bash
+cd dashboard
+npm ci
+npm run dev
+```
+
+The local installation enables supported repository ingestion,
+engine selection, live inference, autonomous repair execution,
+candidate inspection, verification and approval-controlled
+patch export.
+
+Live inference requires appropriately configured Superlinked
+credentials and may consume inference credits.
+
+### 12.6 Deployment Architecture
+
+| Component | Technology | Deployment |
+|---|---|---|
+| Frontend | React, TypeScript, Vite, Tailwind CSS | Vercel |
+| Backend | Python, FastAPI | Local |
+| Inference | Superlinked Inference Engine | Cloud API |
+| Execution Sandbox | Docker | Local |
+| Verification Engine | ECV and mutation-informed verification | Local |
+| Research Evidence | Curated JSON artifacts | Vercel |
+| Audit Trail | Hash-chained execution records | Local |
+
+### 12.7 Security-Conscious Deployment
+
+PatchProof executes repository code, launches isolated
+execution environments and consumes paid inference resources.
+
+The public deployment intentionally disables arbitrary
+repository ingestion, new repair jobs, live inference,
+approval operations and patch export.
+
+The full execution backend remains local because the current
+security architecture is designed for single-user operation
+rather than unrestricted multi-tenant public execution.
+
+The public frontend does not require inference credentials,
+private evaluator artifacts or access to live execution
+endpoints.
+
+This deployment strategy enables judges to inspect the
+recorded engineering evidence without exposing execution
+infrastructure or consuming additional inference resources.
 
 ## 13. Engineering Validation
 
@@ -366,15 +490,50 @@ Current limitations include:
 - Two development-informed successor runs on one small fixture.
 - No prospective evaluation establishing general repair effectiveness.
 - No demonstrated multi-tenant production security.
+- The public deployment is a recorded interactive demonstration
+  rather than a publicly accessible live repair service.
+- The competition requirement of three real engineering cases
+  end to end is partially satisfied.
 
 The system intentionally preserves uncertainty instead of overstating its verification capabilities.
 
 ## 15. Conclusion
 
-PatchProof explores a different approach to autonomous software engineering: generating a patch is only one part of the task; establishing evidence for its correctness is equally important.
+PatchProof investigates a fundamental limitation of autonomous
+software engineering: generating a plausible patch is not
+equivalent to establishing its correctness.
 
-By combining Superlinked-powered evidence retrieval, frozen behavioral verification, bounded repair revision, restricted execution and human-controlled approval, PatchProof provides a framework for investigating more trustworthy autonomous software repair.
+By combining Superlinked-powered evidence retrieval, frozen
+behavioral verification, typed counterexamples, bounded repair
+revision, restricted execution and human-controlled approval,
+PatchProof introduces an evidence-guided framework for
+investigating more trustworthy autonomous software repair.
 
-Its central principle is simple:
+The experimental evaluation demonstrates:
 
-**A passing test suite is evidence of correctness, not proof of correctness.**
+- Autonomous repair on real historical software repositories.
+- Independent correctness validation of a live successor candidate.
+- Explicit rejection and abstention when verification requirements
+  are violated or remain incomplete.
+- Verification-guided repair revision under controlled conditions.
+- Additional mutant detection beyond existing public tests in
+  a constructed experimental fixture.
+- Successful enforcement of 37/37 recorded security checks.
+- Approval-controlled candidate export and bounded inference usage.
+
+These results demonstrate the implemented capabilities and
+their limitations without claiming general repair superiority
+or universal correctness guarantees.
+
+The complete implementation, curated experimental evidence
+and interactive public demonstration are available at:
+
+- **GitHub:** https://github.com/Arya185/PatchProof
+- **Interactive Demo:** https://patch-proof-red.vercel.app/
+
+PatchProof's central principle is simple:
+
+**Green tests don't always mean correct code.**
+
+**A passing test suite is evidence of correctness,
+not proof of correctness.**
