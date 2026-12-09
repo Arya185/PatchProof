@@ -1,0 +1,111 @@
+{
+  "cases": [
+    {
+      "base_commit": "c50643a49811e9fe2f4851adff4313ad46f7325e",
+      "baseline_public_tests": {
+        "duration_s": 3.0,
+        "evaluator_data_mounted": false,
+        "exit_code": 0,
+        "passed_count": 44,
+        "public_test_module": "sympy/crypto/tests/test_crypto.py",
+        "summary_line": "================== tests finished: 44 passed, in 0.45 seconds =================="
+      },
+      "environment_compatible": true,
+      "evaluator_record_stored_outside_repository": true,
+      "git_tree": "61d840fb805fe61a7c24b6e13f076c1bcb62aed9",
+      "instance_id": "sympy__sympy-16886",
+      "snapshot_has_git_history": false,
+      "snapshot_python_lines": {
+        "meets_threshold_source": true,
+        "meets_threshold_total": true,
+        "method": "Physical lines (newline-delimited, final unterminated line counted) in regular, non-symlink files with suffix .py in the exported snapshot. 'source' excludes files under a 'tests' directory and files named test_*.py or *_tests.py. Non-Python files are not counted. Blank lines are included in 'total' and excluded in 'non_blank'.",
+        "non_blank_python_lines": 500729,
+        "python_files": 1311,
+        "source_python_lines": 429867,
+        "test_python_lines": 182348,
+        "threshold": 50000,
+        "total_python_lines": 612215
+      },
+      "snapshot_read_only": true,
+      "snapshot_sha256": "adfd13b8a5d2c873980b8559284f36c88f3eda4148de7d1da6d1a3e47dfe9a2d"
+    },
+    {
+      "base_commit": "b1cb676cf92dd1a48365b731979833375b188bf2",
+      "baseline_public_tests": {
+        "duration_s": 5.4,
+        "evaluator_data_mounted": false,
+        "exit_code": 0,
+        "passed_count": 106,
+        "public_test_module": "sympy/core/tests/test_numbers.py",
+        "summary_line": "== tests finished: 106 passed, 1 skipped, 1 expected to fail, in 3.22 seconds =="
+      },
+      "environment_compatible": true,
+      "evaluator_record_stored_outside_repository": true,
+      "git_tree": "c49c6e39e65cf6b3a5463adc3b2b1196996b01ef",
+      "instance_id": "sympy__sympy-24562",
+      "snapshot_has_git_history": false,
+      "snapshot_python_lines": {
+        "meets_threshold_source": true,
+        "meets_threshold_total": true,
+        "method": "Physical lines (newline-delimited, final unterminated line counted) in regular, non-symlink files with suffix .py in the exported snapshot. 'source' excludes files under a 'tests' directory and files named test_*.py or *_tests.py. Non-Python files are not counted. Blank lines are included in 'total' and excluded in 'non_blank'.",
+        "non_blank_python_lines": 552959,
+        "python_files": 1505,
+        "source_python_lines": 458326,
+        "test_python_lines": 227085,
+        "threshold": 50000,
+        "total_python_lines": 685411
+      },
+      "snapshot_read_only": true,
+      "snapshot_sha256": "6d3b189ce1a746de019970eb4b854a0b14eb177b1a124af3041f8fccf04ff035"
+    },
+    {
+      "base_commit": "28d913d3cead6c5646307ffa6540b21d65059dfd",
+      "baseline_public_tests": {
+        "duration_s": 7.5,
+        "evaluator_data_mounted": false,
+        "exit_code": 0,
+        "passed_count": 13,
+        "public_test_module": "sympy/functions/elementary/tests/test_miscellaneous.py",
+        "summary_line": "============ tests finished: 13 passed, 1 skipped, in 5.28 seconds ============="
+      },
+      "environment_compatible": true,
+      "evaluator_record_stored_outside_repository": true,
+      "git_tree": "18fdb4b49ee254225a9cdbb40e5b39577c9bcf46",
+      "instance_id": "sympy__sympy-15809",
+      "snapshot_has_git_history": false,
+      "snapshot_python_lines": {
+        "meets_threshold_source": true,
+        "meets_threshold_total": true,
+        "method": "Physical lines (newline-delimited, final unterminated line counted) in regular, non-symlink files with suffix .py in the exported snapshot. 'source' excludes files under a 'tests' directory and files named test_*.py or *_tests.py. Non-Python files are not counted. Blank lines are included in 'total' and excluded in 'non_blank'.",
+        "non_blank_python_lines": 488250,
+        "python_files": 1308,
+        "source_python_lines": 420915,
+        "test_python_lines": 175907,
+        "threshold": 50000,
+        "total_python_lines": 596822
+      },
+      "snapshot_read_only": true,
+      "snapshot_sha256": "4594edbfc7e811002acd1c0f2be2510966409fa4c7e126ecd84ea375c8d0db22"
+    }
+  ],
+  "disk_gib_free": {
+    "after_preparation": 28.64,
+    "before_preparation": 29.85,
+    "filesystem_use_pct": 85
+  },
+  "docker": {
+    "cleanup_performed": false,
+    "cpus": 8,
+    "images_total_gb": 11.35,
+    "memory_gib": 3.8,
+    "version": "29.9.2"
+  },
+  "env_image": "sweb.env.py.arm64.c795f4b88616b8462021ed (shared by all sympy versions, python 3.9, mpmath 1.3.0)",
+  "instance_images": {
+    "note": "SWE-bench harness builds them on demand at grading time (network clone of the repository); estimated 3-8 min per case, <1 GiB each over the shared env layer",
+    "prebuilt": false
+  },
+  "protocol_version": "prospective-eval-0.9",
+  "public_safe": true,
+  "report_version": "prospective-environment-readiness-2"
+}

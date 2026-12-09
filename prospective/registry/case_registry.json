@@ -1,0 +1,166 @@
+{
+  "cases": [
+    {
+      "base_commit": "c50643a49811e9fe2f4851adff4313ad46f7325e",
+      "baseline_python_files": 1311,
+      "baseline_python_lines": 612215,
+      "created_at": "2019-05-25",
+      "environment_image_group": "sympy-py3.9-mpmath1.3.0-flake8",
+      "environment_setup_commit": "70381f282f2d9d039da860e391fe51649df2779d",
+      "grammar_fit_rating": "HIGH",
+      "instance_id": "sympy__sympy-16886",
+      "intended_primary_relation": "equals on a call returning a str; DOCUMENTED_LITERAL oracle",
+      "issue_sha256": "8bcff84556fbb7d34383e0f16d01027922121a39bb63b881fcd3d8f5e2e74f29",
+      "issue_title": "Morse encoding for \"1\" is not correct",
+      "rank": 1,
+      "repo": "sympy/sympy",
+      "role": "PRIMARY",
+      "selection_reason": "string-literal mapping; issue states the correct value literally",
+      "status": "UNEXECUTED",
+      "swebench_sets": [
+        "verified"
+      ],
+      "version": "1.5"
+    },
+    {
+      "base_commit": "b1cb676cf92dd1a48365b731979833375b188bf2",
+      "baseline_python_files": 1505,
+      "baseline_python_lines": 685411,
+      "created_at": "2023-01-21",
+      "environment_image_group": "sympy-py3.9-mpmath1.3.0-flake8",
+      "environment_setup_commit": "c6cb7c5602fa48034ab1bd43c2347a7e8488f12e",
+      "grammar_fit_rating": "HIGH",
+      "instance_id": "sympy__sympy-24562",
+      "intended_primary_relation": "equals on str(result) via the `str` post transform",
+      "issue_sha256": "b0d650e7d0c5a65c71332089cc3c86f85c07ab1175b3847c401d8e328c520f1c",
+      "issue_title": "Rational calc value error",
+      "rank": 2,
+      "repo": "sympy/sympy",
+      "role": "PRIMARY",
+      "selection_reason": "numeric constructor from string literals; issue states the correct value 1/200",
+      "status": "UNEXECUTED",
+      "swebench_sets": [
+        "verified"
+      ],
+      "version": "1.12"
+    },
+    {
+      "base_commit": "28d913d3cead6c5646307ffa6540b21d65059dfd",
+      "baseline_python_files": 1308,
+      "baseline_python_lines": 596822,
+      "created_at": "2019-01-20",
+      "environment_image_group": "sympy-py3.9-mpmath1.3.0-flake8",
+      "environment_setup_commit": "73b3f90093754c5ed1561bd885242330e3583004",
+      "grammar_fit_rating": "HIGH",
+      "instance_id": "sympy__sympy-15809",
+      "intended_primary_relation": "equals on str(result) for Min() and Max() with no arguments",
+      "issue_sha256": "4d0982bb7d0bc25fd0f0c24f136fddb1e2e9e1571502aadcae1c84644c40bd5a",
+      "issue_title": "Zero-argument Min() and Max()",
+      "rank": 3,
+      "repo": "sympy/sympy",
+      "role": "PRIMARY",
+      "selection_reason": "zero-argument call; issue states oo and -oo literally",
+      "status": "UNEXECUTED",
+      "swebench_sets": [
+        "verified"
+      ],
+      "version": "1.4"
+    },
+    {
+      "base_commit": "a36caf5c74fe654cedc488e8a8a05fad388f8406",
+      "baseline_python_files": 1511,
+      "baseline_python_lines": 687372,
+      "created_at": "2023-02-05",
+      "environment_image_group": "sympy-py3.9-mpmath1.3.0-flake8",
+      "environment_setup_commit": "c6cb7c5602fa48034ab1bd43c2347a7e8488f12e",
+      "grammar_fit_rating": "MEDIUM",
+      "instance_id": "sympy__sympy-24661",
+      "intended_primary_relation": "equals on str(result) with a literal keyword argument",
+      "issue_sha256": "6d2fd3a85268058e45ba93bb541d2addc5f70c2995aacea9c9193cfffbb51d4f",
+      "issue_title": "The evaluate=False parameter to `parse_expr` is ignored for relationals",
+      "rank": 1,
+      "repo": "sympy/sympy",
+      "role": "RESERVE",
+      "selection_reason": "string input to parse_expr; issue states the unevaluated rendering '1 < 2'",
+      "status": "UNEXECUTED",
+      "swebench_sets": [
+        "verified"
+      ],
+      "version": "1.12"
+    },
+    {
+      "base_commit": "63f8f465d48559fecb4e4bf3c48b75bf15a3e0ef",
+      "baseline_python_files": 1411,
+      "baseline_python_lines": 685164,
+      "created_at": "2020-06-24",
+      "environment_image_group": "sympy-py3.9-mpmath1.3.0-flake8",
+      "environment_setup_commit": "cffd4e0f86fefd4802349a9f9b19ed70934ea354",
+      "grammar_fit_rating": "MEDIUM_LOW",
+      "instance_id": "sympy__sympy-19637",
+      "intended_primary_relation": "limited: no 'does not raise' relation in the grammar",
+      "issue_sha256": "684f607f31cc768c385029a235053287b43082a993b8c6f631e6e1859e49e12d",
+      "issue_title": "kernS: 'kern' referenced before assignment",
+      "rank": 2,
+      "repo": "sympy/sympy",
+      "role": "RESERVE",
+      "selection_reason": "string input; issue states only the absence of an exception, no expected value",
+      "status": "UNEXECUTED",
+      "swebench_sets": [
+        "verified"
+      ],
+      "version": "1.7"
+    },
+    {
+      "base_commit": "c807dfe7569692cad24f02a08477b70c1679a4dd",
+      "baseline_python_files": 1115,
+      "baseline_python_lines": 453069,
+      "created_at": "2017-04-03",
+      "environment_image_group": "sympy-py3.9-mpmath1.3.0-flake8",
+      "environment_setup_commit": "50b81f9f6be151014501ffac44e5dc6b2416938f",
+      "grammar_fit_rating": "MEDIUM_LOW",
+      "instance_id": "sympy__sympy-12481",
+      "intended_primary_relation": "needs then_member or str(result) with an evidence-stated literal",
+      "issue_sha256": "5be18855c5c93b9af1ad839da500cb74d1bb38ff8e1f93340baedcd8df0249cc",
+      "issue_title": "`Permutation` constructor fails with non-disjoint cycles",
+      "rank": 3,
+      "repo": "sympy/sympy",
+      "role": "RESERVE",
+      "selection_reason": "list-of-list literal input; expectation is an identity permutation object",
+      "status": "UNEXECUTED",
+      "swebench_sets": [
+        "lite",
+        "verified"
+      ],
+      "version": "1.0"
+    }
+  ],
+  "evaluator_only_fields_absent": [
+    "patch",
+    "test_patch",
+    "FAIL_TO_PASS",
+    "PASS_TO_PASS",
+    "hints_text"
+  ],
+  "excluded_after_review": [
+    {
+      "instance_id": "sympy__sympy-20154",
+      "reason": "iterator result (generator) cannot be materialised by the runner; no copy-vs-reuse relation"
+    },
+    {
+      "instance_id": "sympy__sympy-18835",
+      "reason": "defect needs mutation of an argument during iteration (global/state setup unsupported)"
+    },
+    {
+      "instance_id": "sympy__sympy-11618",
+      "reason": "needs constructing Point objects (inputs must be JSON literals)"
+    }
+  ],
+  "previously_evaluated_excluded": [
+    "sympy__sympy-20590",
+    "sympy__sympy-18199",
+    "sympy__sympy-12419"
+  ],
+  "protocol_version": "prospective-eval-0.9",
+  "public_safe": true,
+  "registry_version": "prospective-case-registry-1"
+}

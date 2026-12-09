@@ -1,0 +1,22 @@
+EXIT=0 TIMED_OUT=False
+============================= test process starts ==============================
+executable:         /usr/local/bin/python  (3.9.25-final-0) [CPython]
+architecture:       64-bit
+cache:              no
+ground types:       python 
+numpy:              None
+random seed:        78901445
+hash randomization: off
+
+
+================== tests finished: 0 passed, in 0.00 seconds ===================
+
+[stderr]
+/workspace/sympy/solvers/diophantine.py:3185: SyntaxWarning: "is" with a literal. Did you mean "=="?
+  if feasible is 1:  # it's prime and k == 2
+/workspace/sympy/plotting/plot.py:645: SyntaxWarning: "is" with a literal. Did you mean "=="?
+  if self.xscale is 'log':
+/workspace/sympy/plotting/plot.py:674: SyntaxWarning: "is" with a literal. Did you mean "=="?
+  if self.xscale is 'log':
+/workspace/sympy/plotting/plot.py:681: SyntaxWarning: "is" with a literal. Did you mean "=="?
+  if self.xscale is 'log':

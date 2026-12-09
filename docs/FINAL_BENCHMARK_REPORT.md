@@ -74,3 +74,6 @@ Final full `pytest` run (backend plus dashboard data tests, 2026-12-07): **535 p
 
 ## Reproducibility
 See [REPRODUCIBILITY](REPRODUCIBILITY.md). Frozen artifacts: candidate hashes above, suite digest, protocol manifest `ecv-protocol-1.2.1` (`768cf77d863d120543a0abc4dacb1d744bf1e21c67d24f16c4332c755777ef71`), final manifest digest `901b39571d4626b18bf220459aa9796066cf056652fffd871101352b1dd5e894`.
+
+## Prospective evaluation (separate from everything above)
+The historical results above are not pooled with the later prospective campaign (`prospective-eval-0.9`, three different SymPy cases, 16886 / 24562 / 15809). Summary, descriptive only: 3 distinct cases; 3 original attempts plus 1 exploratory rerun; candidate generation 2/3; 2 unique candidates independently graded (16886 resolved, 24562 unresolved; the identical 16886 rerun patch counted once); resolution among graded unique candidates 1/2; conservative yield 1/3; frozen suites 0/4; prospective ECV verdicts 0/4; 21 specifications generated, 20 evidence-grounded, 0 usable oracles. ECV effectiveness, sensitivity, specificity, false-acceptance rate and mutation improvement are NOT_ESTIMABLE. See [PROSPECTIVE_EVALUATION_REPORT](PROSPECTIVE_EVALUATION_REPORT.md) for amendments, the grading driver deviation, resource accounting, limitations and the claims audit.

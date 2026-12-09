@@ -1,0 +1,113 @@
+{
+ "attempts": [
+  {
+   "candidate_generated": true,
+   "candidate_sha256": "c4105fe0c78881597833bf34051b9dfa65f9c245f85a8f1dcd3b0609ed22a83c",
+   "case_id": "sympy__sympy-16886",
+   "classification": "ORIGINAL_PROSPECTIVE",
+   "constraints_extracted": 8,
+   "constraints_rejected": 0,
+   "correctness_before_grading": "UNKNOWN_GRADING_NOT_RUN",
+   "duration_s": 88.5,
+   "ecv_decision": "NOT_RUN",
+   "ecv_reason": "no frozen suite",
+   "evidence_count": 10,
+   "execution_manifest": "prospective-exec-0.9.2 (original attempt; before the infrastructure amendment)",
+   "independent_grading": "RESOLVED (via identical patch, graded once)",
+   "matched_public": {
+    "available": false,
+    "reason": "original attempt: the repository's py.test-based runner was incompatible with the pinned pytest (infrastructure failure); the matched protocol did not yet exist",
+    "recorded_outcome": "tests_not_clean",
+    "verified": false
+   },
+   "outcome_state": "RESOLVED",
+   "run_id": "p16886-r1",
+   "runner_completed": true,
+   "runner_profile": "pytest (recorded as incompatible: infrastructure failure; no frozen profile existed)",
+   "runner_status": "FINALIZED",
+   "suite": {
+    "outcome": "ABSTAIN",
+    "reason": "NO_USABLE_SPECIFICATION",
+    "suite_digest": null
+   },
+   "verifier_diagnostics_available": false
+  },
+  {
+   "candidate_generated": true,
+   "candidate_sha256": "5d13efadbc85c3e036feb939d450eeab5c37fa83d8443c73b6c81681a60c858b",
+   "case_id": "sympy__sympy-24562",
+   "classification": "ORIGINAL_PROSPECTIVE",
+   "constraints_extracted": 8,
+   "constraints_rejected": 0,
+   "correctness_before_grading": "UNKNOWN_GRADING_NOT_RUN",
+   "duration_s": 114.2,
+   "ecv_decision": "NOT_RUN",
+   "ecv_reason": "no frozen suite",
+   "evidence_count": 13,
+   "execution_manifest": "prospective-exec-0.9.4",
+   "independent_grading": "UNRESOLVED",
+   "matched_public": {
+    "available": true,
+    "baseline": {
+     "executed": 106,
+     "exit_code": 0,
+     "failed_count": 0,
+     "passed": 106
+    },
+    "candidate": {
+     "executed": 106,
+     "exit_code": 1,
+     "failed_count": 2,
+     "passed": 104
+    },
+    "candidate_classification": "test_failure",
+    "new_failures_count": 2,
+    "verified": false
+   },
+   "outcome_state": "UNRESOLVED",
+   "run_id": "p24562-r1",
+   "runner_completed": true,
+   "runner_profile": "pytest",
+   "runner_status": "FINALIZED",
+   "suite": {
+    "outcome": "ABSTAIN",
+    "reason": "NO_USABLE_SPECIFICATION",
+    "suite_digest": null
+   },
+   "verifier_diagnostics_available": true
+  },
+  {
+   "candidate_generated": false,
+   "candidate_sha256": null,
+   "case_id": "sympy__sympy-15809",
+   "classification": "ORIGINAL_PROSPECTIVE",
+   "constraints_extracted": 5,
+   "constraints_rejected": 0,
+   "correctness_before_grading": "UNKNOWN_GRADING_NOT_RUN",
+   "duration_s": 97.1,
+   "ecv_decision": "NOT_RUN",
+   "ecv_reason": "no candidate; ECV not reached",
+   "evidence_count": 13,
+   "execution_manifest": "prospective-exec-0.9.4",
+   "independent_grading": "NOT_APPLICABLE_NO_CANDIDATE",
+   "matched_public": {
+    "available": false,
+    "reason": "no candidate",
+    "verified": "NOT_RUN"
+   },
+   "outcome_state": "NO_CANDIDATE",
+   "run_id": "p15809-r1",
+   "runner_completed": false,
+   "runner_profile": "sympy_native",
+   "runner_status": "FAILED_candidate_generated",
+   "suite": {
+    "outcome": "ABSTAIN",
+    "reason": "NO_USABLE_SPECIFICATION",
+    "suite_digest": null
+   },
+   "verifier_diagnostics_available": true
+  }
+ ],
+ "evidence_class": "ORIGINAL_PROSPECTIVE",
+ "note": "first prospective attempts under the frozen protocol; 16886-r1 ran before the infrastructure amendment; kept separate from the exploratory rerun"
+}

@@ -1,0 +1,41 @@
+EXIT=1 TIMED_OUT=False
+============================= test process starts ==============================
+executable:         /usr/local/bin/python  (3.9.25-final-0) [CPython]
+architecture:       64-bit
+cache:              no
+ground types:       python 
+numpy:              None
+random seed:        26084892
+hash randomization: off
+
+sympy/crypto/tests/test_crypto.py[44] ..........................................
+..                                                                          [OK]
+sympy/crypto/tests/test_zz_mix.py[5] .FEfs                                [FAIL]
+
+________________________________________________________________________________
+_________________ sympy/crypto/tests/test_zz_mix.py:test_bad2 __________________
+Traceback (most recent call last):
+  File "/workspace/sympy/crypto/tests/test_zz_mix.py", line 8, in test_bad2
+    raise ValueError('boom')
+ValueError: boom
+
+________________________________________________________________________________
+__________________ sympy/crypto/tests/test_zz_mix.py:test_bad __________________
+Traceback (most recent call last):
+  File "/workspace/sympy/crypto/tests/test_zz_mix.py", line 6, in test_bad
+    assert 1 == 2
+AssertionError
+
+ tests finished: 45 passed, 1 failed, 1 skipped, 1 expected to fail, 
+1 exceptions, in 0.60 seconds 
+DO *NOT* COMMIT!
+
+[stderr]
+/workspace/sympy/solvers/diophantine.py:3185: SyntaxWarning: "is" with a literal. Did you mean "=="?
+  if feasible is 1:  # it's prime and k == 2
+/workspace/sympy/plotting/plot.py:645: SyntaxWarning: "is" with a literal. Did you mean "=="?
+  if self.xscale is 'log':
+/workspace/sympy/plotting/plot.py:674: SyntaxWarning: "is" with a literal. Did you mean "=="?
+  if self.xscale is 'log':
+/workspace/sympy/plotting/plot.py:681: SyntaxWarning: "is" with a literal. Did you mean "=="?
+  if self.xscale is 'log':

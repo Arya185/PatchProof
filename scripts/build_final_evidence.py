@@ -126,6 +126,12 @@ def build() -> None:
            "categories": [["A", "Historical real-repository evaluation", "HISTORICAL"], ["B", "Stable live product demonstration", "LIVE"], ["C", "Successor live exploratory experiments", "POST-SMOKE EXPLORATORY"], ["D", "Controlled scripted verification experiments", "SCRIPTED"], ["E", "Real security validation", "LIVE-LOCAL (real policy, Docker, API code; scripted candidates)"],
                           ["F", "Global inference budget validation", "SCRIPTED (limits) + LIVE (observed usage)"], ["G", "Regression and browser QA", "LOCAL"]], "historical": hist, "live": live_json, "scripted": J("evidence/successor/scripted_experiments.json"), "budget": J("evidence/budget/budget_validation.json"), "stable_demo": J("evidence/product/live_validation.json"),
            "security": {"classification": sec["classification"], "summary": ss, "layers": layers, "limitations": sec["limitations"], "not_claimed": "multi-tenant production security; resource exhaustion (limits verified by configuration only)"}}
+    prev_lab = ROOT / "dashboard/public/data/lab.json"
+    if prev_lab.exists() and "prospective" in json.loads(prev_lab.read_text()):  # Phase 8.14 block is owned by scripts/build_prospective_evidence.py; keep it (and its headline/categories) on rebuild
+        old = json.loads(prev_lab.read_text())
+        lab["prospective"] = old["prospective"]
+        lab["headline"].update({k: v for k, v in old["headline"].items() if k.startswith("prospective_")})
+        lab["categories"] += [c for c in old["categories"] if c[0] in ("H", "I", "J")]
     Path(ROOT / "dashboard/public/data/lab.json").write_text(json.dumps(lab, indent=1, sort_keys=True))
     print("derivatives:", [e["derivative"] for e in manifest], "layers:", layers, "have_before:", len(have))
 

@@ -1,0 +1,57 @@
+{
+ "attempts": [
+  {
+   "candidate_generated": true,
+   "candidate_sha256": "c4105fe0c78881597833bf34051b9dfa65f9c245f85a8f1dcd3b0609ed22a83c",
+   "case_id": "sympy__sympy-16886",
+   "classification": "EXPLORATORY_POST_INFRASTRUCTURE_FIX_RERUN",
+   "constraints_extracted": 8,
+   "constraints_rejected": 0,
+   "correctness_before_grading": "UNKNOWN_GRADING_NOT_RUN",
+   "duration_s": 77.9,
+   "ecv_decision": "NOT_RUN",
+   "ecv_reason": "no frozen suite",
+   "evidence_count": 10,
+   "execution_manifest": "prospective-exec-0.9.4",
+   "independent_grading": "RESOLVED (via identical patch, graded once)",
+   "matched_public": {
+    "available": true,
+    "baseline": {
+     "executed": 44,
+     "exit_code": 0,
+     "failed_count": 0,
+     "passed": 44
+    },
+    "candidate": {
+     "executed": 44,
+     "exit_code": 0,
+     "failed_count": 0,
+     "passed": 44
+    },
+    "candidate_classification": "pass",
+    "new_failures_count": 0,
+    "verified": true
+   },
+   "outcome_state": "RESOLVED",
+   "run_id": "p16886-r2",
+   "runner_completed": true,
+   "runner_profile": "sympy_native",
+   "runner_status": "FINALIZED",
+   "suite": {
+    "outcome": "ABSTAIN",
+    "reason": "NO_USABLE_SPECIFICATION",
+    "suite_digest": null
+   },
+   "verifier_diagnostics_available": true
+  }
+ ],
+ "evidence_class": "EXPLORATORY_RERUN",
+ "identical_patch_association": {
+  "byte_identical": true,
+  "candidate_sha256": "c4105fe0c78881597833bf34051b9dfa65f9c245f85a8f1dcd3b0609ed22a83c",
+  "exploratory_run": "p16886-r2",
+  "graded_once": true,
+  "original_run": "p16886-r1"
+ },
+ "note": "an exploratory rerun after the infrastructure fix; the candidate is byte-identical to the original attempt's, so it is the same graded candidate and is not counted twice"
+}

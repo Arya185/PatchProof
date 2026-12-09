@@ -1,3 +1,4 @@
+import "./demo"; // installs the public-demo request guard before any module can issue a request
 import React from "react";
 import { createRoot } from "react-dom/client";
 import "./index.css";

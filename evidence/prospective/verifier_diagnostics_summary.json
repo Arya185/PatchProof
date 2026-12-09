@@ -1,0 +1,130 @@
+{
+ "aggregate": {
+  "baseline_executable": 0,
+  "defect_constraints": {
+   "covered": 0,
+   "total": 7
+  },
+  "evidence_span_grounded": 20,
+  "oracle_rejections": {
+   "IMPLEMENTATION_ONLY_EVIDENCE": 1,
+   "RULE_NOT_SUPPORTED_BY_EVIDENCE": 20
+  },
+  "required_constraints": {
+   "covered": 0,
+   "total": 18
+  },
+  "schema_valid": 21,
+  "semantically_valid": 0,
+  "specifications_generated": 21,
+  "usable": 0
+ },
+ "diagnostic_enabled_runs": [
+  "p16886-r2",
+  "p24562-r1",
+  "p15809-r1"
+ ],
+ "ecv_metrics": {
+  "effectiveness": "NOT_ESTIMABLE",
+  "false_acceptance_rate": "NOT_ESTIMABLE",
+  "mutation_improvement": "NOT_ESTIMABLE",
+  "sensitivity": "NOT_ESTIMABLE",
+  "specificity": "NOT_ESTIMABLE"
+ },
+ "evidence_class": "LIVE_PROSPECTIVE_DIAGNOSTICS",
+ "interpretation": "Evidence-span grounding (is the cited evidence real and does the span exist?) is distinct from trusted oracle derivation (does the evidence support a rule the trusted derivation can turn into an oracle?). 20 of 21 specifications passed evidence and span grounding; none passed oracle derivation. The funnel's coarse 'grounding_failure' class label lumps oracle-stage rejections and must not be read as span-grounding failure.",
+ "per_run": [
+  {
+   "baseline_executable": 0,
+   "correction_requests": 1,
+   "correction_rounds": 1,
+   "defect_constraints": {
+    "covered": 0,
+    "total": 3
+   },
+   "evidence_span_grounded": 10,
+   "freeze": {
+    "reason": "NO_USABLE_SPECIFICATION",
+    "status": "ABSTAIN",
+    "suite_digest": null
+   },
+   "generation_responses": 2,
+   "oracle_rejections": {
+    "IMPLEMENTATION_ONLY_EVIDENCE": 1,
+    "RULE_NOT_SUPPORTED_BY_EVIDENCE": 10
+   },
+   "required_constraints": {
+    "covered": 0,
+    "total": 7
+   },
+   "response_level_failures": 0,
+   "run_id": "p16886-r2",
+   "schema_valid": 11,
+   "semantically_valid": 0,
+   "specifications_generated": 11,
+   "usable": 0
+  },
+  {
+   "baseline_executable": 0,
+   "correction_requests": 1,
+   "correction_rounds": 1,
+   "defect_constraints": {
+    "covered": 0,
+    "total": 2
+   },
+   "evidence_span_grounded": 6,
+   "freeze": {
+    "reason": "NO_USABLE_SPECIFICATION",
+    "status": "ABSTAIN",
+    "suite_digest": null
+   },
+   "generation_responses": 2,
+   "oracle_rejections": {
+    "RULE_NOT_SUPPORTED_BY_EVIDENCE": 6
+   },
+   "required_constraints": {
+    "covered": 0,
+    "total": 8
+   },
+   "response_level_failures": 0,
+   "run_id": "p24562-r1",
+   "schema_valid": 6,
+   "semantically_valid": 0,
+   "specifications_generated": 6,
+   "usable": 0
+  },
+  {
+   "baseline_executable": 0,
+   "correction_requests": 1,
+   "correction_rounds": 1,
+   "defect_constraints": {
+    "covered": 0,
+    "total": 2
+   },
+   "evidence_span_grounded": 4,
+   "freeze": {
+    "reason": "NO_USABLE_SPECIFICATION",
+    "status": "ABSTAIN",
+    "suite_digest": null
+   },
+   "generation_responses": 2,
+   "oracle_rejections": {
+    "RULE_NOT_SUPPORTED_BY_EVIDENCE": 4
+   },
+   "required_constraints": {
+    "covered": 0,
+    "total": 3
+   },
+   "response_level_failures": 0,
+   "run_id": "p15809-r1",
+   "schema_valid": 4,
+   "semantically_valid": 0,
+   "specifications_generated": 4,
+   "usable": 0
+  }
+ ],
+ "unavailable": {
+  "reason": "verifier diagnostics were not persisted for the original attempt (persistence contract added in the infrastructure amendment); its counts are unavailable, and its abstention is not assumed to share the cause observed in the exploratory rerun",
+  "run_id": "p16886-r1"
+ }
+}

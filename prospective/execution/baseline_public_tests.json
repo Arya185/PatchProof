@@ -1,0 +1,45 @@
+{
+  "report_version": "prospective-baseline-public-tests-1",
+  "image": "sweb.env.py.arm64.c795f4b88616b8462021ed:latest",
+  "results": [
+    {
+      "instance_id": "sympy__sympy-16886",
+      "public_test_module": "sympy/crypto/tests/test_crypto.py",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_s": 3.0,
+      "passed_count": 44,
+      "summary_line": "================== tests finished: 44 passed, in 0.45 seconds ==================",
+      "mounted": [
+        "snapshot (read-only)"
+      ],
+      "evaluator_data_mounted": false
+    },
+    {
+      "instance_id": "sympy__sympy-24562",
+      "public_test_module": "sympy/core/tests/test_numbers.py",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_s": 5.4,
+      "passed_count": 106,
+      "summary_line": "== tests finished: 106 passed, 1 skipped, 1 expected to fail, in 3.22 seconds ==",
+      "mounted": [
+        "snapshot (read-only)"
+      ],
+      "evaluator_data_mounted": false
+    },
+    {
+      "instance_id": "sympy__sympy-15809",
+      "public_test_module": "sympy/functions/elementary/tests/test_miscellaneous.py",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_s": 7.5,
+      "passed_count": 13,
+      "summary_line": "============ tests finished: 13 passed, 1 skipped, in 5.28 seconds =============",
+      "mounted": [
+        "snapshot (read-only)"
+      ],
+      "evaluator_data_mounted": false
+    }
+  ]
+}

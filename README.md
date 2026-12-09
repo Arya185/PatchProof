@@ -62,6 +62,23 @@ Two kinds of evidence, kept separate and never pooled.
 
 We make no claim of retrieval superiority, statistical significance, or that ECV improved repair success. Details: [FINAL_BENCHMARK_REPORT](docs/FINAL_BENCHMARK_REPORT.md). Curated, publication-safe evidence derivatives with a provenance manifest are in [evidence/](evidence/README.md); the full original research artifacts stay private.
 
+**Prospective evaluation (three new SymPy cases; separate from the historical results above; see [PROSPECTIVE_EVALUATION_REPORT](docs/PROSPECTIVE_EVALUATION_REPORT.md))**
+
+Frozen `prospective-eval-0.9` (execution manifest chain through `prospective-exec-0.9.4`): three distinct cases, **four executions** (three original prospective attempts plus **one exploratory rerun** of 16886 after an infrastructure fix). The four executions are not four independent cases.
+
+| Item | Result |
+|---|---|
+| Candidate generation (original attempts) | 2/3 (15809: agent abstained, no candidate; not finalized) |
+| Unique candidates independently graded (SWE-bench Verified harness, one-shot, outside the loop) | 2 (the identical 16886 patch from the original attempt and the rerun was graded once) |
+| Independent outcome | **1 resolved (16886), 1 unresolved (24562)**; 0/2 grading infrastructure failures |
+| Resolution among graded unique candidates | 1/2 (descriptive; not general repair accuracy) |
+| Conservative yield over the three original cases | 1/3 |
+| Matched public-test availability | 1/3 original attempts, 2/4 all attempts |
+| Frozen verification suites / prospective ECV verdicts | **0/4 and 0/4** (ECV abstained at preparation every time; ECV effectiveness, sensitivity, specificity, false-acceptance rate and mutation improvement are NOT_ESTIMABLE) |
+| Oracle bottleneck | 21 specifications generated, 21 schema-valid, 20 evidence-and-span grounded, **0 usable oracles**; 20 rejected `RULE_NOT_SUPPORTED_BY_EVIDENCE`, 1 `IMPLEMENTATION_ONLY_EVIDENCE`; required-constraint coverage 0/18 |
+
+Evidence grounding is distinct from trusted oracle derivation: the specifications cited real evidence, but none could become a usable verification oracle. We therefore do **not** claim that ECV improved repair accuracy or prevented an incorrect repair in the prospective campaign. Browse it in the Research Lab (**Prospective Evaluation** tab) or in `evidence/prospective/`.
+
 **Live product validation (one controlled toy fixture, not a benchmark)**
 
 Repository `https://github.com/Arya185/medianlib-demo` at commit `8db22c4dd58669318c90bbec14c590bed1f81064` (a tiny package whose `median` is wrong for even-length input). One paid repair submitted from the website and run by a real subprocess worker, job `job_5bfd5d5ac54fdca5`:
@@ -124,7 +141,7 @@ Run 2 was informed by Run 1 and is a descriptive before/after on the same fixtur
 
 **Global inference budget (`patchproof-next-budget-0.7`):** 3 candidates, 2 verifier generations (0 after freeze), 20 logical generations, 60 HTTP attempts including retries and metadata, 100,000 input-token reservations, 12,000 output-token reservations and consumption, 600 s deadline, 2 retries per request, 0 job retries, 15,000-credit soft target. The input reservation is a conservative byte-based heuristic, not exact token counting or a proven bound; credits are provider-reported usage, not verified billing, and the target is not a financial cap.
 
-**Evidence categories:** A historical real-repository evaluation · B stable live product demonstration · C successor live exploratory experiments · D controlled scripted verification experiments · E real security validation · F inference budget validation · G regression and browser QA. 839 non-live tests passed in the last recorded full run (1 paid opt-in test skipped); this is a software test count, not a repair benchmark. Browse them all in the Research Lab (Final Evidence, Live Successor Experiments, Security and Budget).
+**Evidence categories:** A historical real-repository evaluation · B stable live product demonstration · C successor live exploratory experiments · D controlled scripted verification experiments · E real security validation · F inference budget validation · G regression and browser QA · H original prospective evaluation · I exploratory prospective rerun · J independent grading. 839 non-live tests passed in the last recorded full run (1 paid opt-in test skipped); this is a software test count, not a repair benchmark. Browse them all in the Research Lab (Final Evidence, Prospective Evaluation, Live Successor Experiments, Security and Budget). The 839 count predates the prospective campaign; the latest counts, including the public-only checkout result, are in [PHASE8_15_STATUS](docs/PHASE8_15_STATUS.md).
 
 ## Why Superlinked SIE is central
 
@@ -180,7 +197,7 @@ A static build in demo mode (`VITE_DEMO_MODE=true`) needs **no backend**: it ope
 
 - Build locally: `cd dashboard && npm ci && npm run build:demo && npx vite preview` (serves `dist/`).
 - Vercel: import the repository, Framework Preset **Vite**, Root Directory `dashboard`, Install Command `npm ci`, Build Command `npm run build:demo` (equivalent to `VITE_DEMO_MODE=true npm run build`), Output Directory `dist`; optionally set the environment variable `VITE_DEMO_MODE=true`. `dashboard/vercel.json` carries the same settings; no SPA rewrite is needed (hash routing) and no backend proxy is used.
-- Repository URL: [to be added after publication] · Deployment URL: [to be added after deployment].
+- Repository: <https://github.com/Arya185/PatchProof> · Recorded demo: <https://patch-proof-red.vercel.app/>. The recorded demo is a static build of this repository's `dashboard/` directory (`VITE_DEMO_MODE=true`); the **Prospective Evaluation** tab is part of that source, and a deployment built before this commit will not show it.
 
 ## Quickstart (local, single user)
 
@@ -197,12 +214,14 @@ The Research Lab reads the committed, sanitized `dashboard/public/data/dashboard
 
 ## Reproducibility
 
-- Fresh clone: `pip install -e ".[dev]"`, `pytest tests -q --ignore=tests/live` (needs Docker for the sandbox tests; the last recorded full run was 839 passed, 1 skipped), `cd dashboard && npm ci && npm test && npm run build`.
+- Fresh clone: `pip install -e ".[dev]"`, `pytest tests -q --ignore=tests/live` (needs Docker for the sandbox tests; the Phase 8.14 research-tree run (historical, not the current release result) was 933 passed, 1 failed, 1 skipped; a clean public-equivalent checkout, validated in Phase 8.15, gave 901 passed, 17 failed, 22 skipped (80/80 of the prospective validation tests pass when their private inputs are supplied read-only, reported separately), because 17 frozen prospective-validation tests need private baseline snapshots and recorded ledgers, see [PHASE8_15_STATUS](docs/PHASE8_15_STATUS.md)), `cd dashboard && npm ci && npm test && npm run build`.
 - The Research Lab renders from committed curated data only: `dashboard/public/data/dashboard.json` (historical) and `dashboard/public/data/lab.json`, which is built from the curated `evidence/` package by `scripts/build_final_evidence.py` (source hashes are provenance references to private originals that are not published).
+- The prospective block of `lab.json` and `evidence/prospective/` are built from private originals by `scripts/build_prospective_evidence.py` (run after `scripts/build_final_evidence.py`); a fresh clone renders them from the committed files. Do not re-run the prospective campaign or its grading: the cases are graded and a rerun would not be independent evidence.
 - Live runs need your own SIE credentials and Docker; they are not required to inspect the recorded results.
 
 ## Limitations
 
+- Prospective campaign: three cases, four executions (one exploratory rerun, one patch graded once); 1 of 2 graded unique candidates resolved, which is not a repair-accuracy estimate; no frozen suite and no ECV verdict in any attempt, so ECV effectiveness is unestablished; the oracle-derivation limitation (0 usable oracles in 21 specifications), an exception-aware reproduction limitation (15809), missing verifier diagnostics for the first attempt, an infrastructure amendment after the first attempt, one incomplete case (15809) and 8 provider calls without credit reports.
 - One historical candidate resolved of four; ECV never accepted a historical candidate; the one correct historical candidate was left uncertified.
 - Counterexample preparation is limited: on several cases it produced no usable bug-reproducing test, and in the live run it again lacked one.
 - No demonstrated retrieval superiority; three cases, one run per arm; no significance claims.
@@ -217,4 +236,4 @@ The Research Lab reads the committed, sanitized `dashboard/public/data/dashboard
 
 ## Documentation
 
-[SUBMISSION](SUBMISSION.md) · [DEMO_SCRIPT](DEMO_SCRIPT.md) · [COMPETITION_COMPLIANCE](docs/COMPETITION_COMPLIANCE.md) · [FINAL_SUBMISSION_CHECKLIST](docs/FINAL_SUBMISSION_CHECKLIST.md) · [API](docs/API.md) · [PRODUCT_ARCHITECTURE](docs/PRODUCT_ARCHITECTURE.md) · [PRODUCT_THREAT_MODEL](docs/PRODUCT_THREAT_MODEL.md) · [FINAL_BENCHMARK_REPORT](docs/FINAL_BENCHMARK_REPORT.md) · [REPRODUCIBILITY](docs/REPRODUCIBILITY.md) · [PHASE7_7_STATUS](docs/PHASE7_7_STATUS.md) · [ARCHITECTURE](docs/ARCHITECTURE.md) · [THREAT_MODEL](docs/THREAT_MODEL.md) · [BENCHMARK_PROTOCOL](docs/BENCHMARK_PROTOCOL.md) · [ECV_PROTOCOL](docs/ECV_PROTOCOL.md) · [DECISIONS](docs/DECISIONS.md)
+[SUBMISSION](SUBMISSION.md) · [DEMO_SCRIPT](DEMO_SCRIPT.md) · [COMPETITION_COMPLIANCE](docs/COMPETITION_COMPLIANCE.md) · [FINAL_SUBMISSION_CHECKLIST](docs/FINAL_SUBMISSION_CHECKLIST.md) · [API](docs/API.md) · [PRODUCT_ARCHITECTURE](docs/PRODUCT_ARCHITECTURE.md) · [PRODUCT_THREAT_MODEL](docs/PRODUCT_THREAT_MODEL.md) · [FINAL_BENCHMARK_REPORT](docs/FINAL_BENCHMARK_REPORT.md) · [PROSPECTIVE_EVALUATION_REPORT](docs/PROSPECTIVE_EVALUATION_REPORT.md) · [REPRODUCIBILITY](docs/REPRODUCIBILITY.md) · [PHASE7_7_STATUS](docs/PHASE7_7_STATUS.md) · [ARCHITECTURE](docs/ARCHITECTURE.md) · [THREAT_MODEL](docs/THREAT_MODEL.md) · [BENCHMARK_PROTOCOL](docs/BENCHMARK_PROTOCOL.md) · [ECV_PROTOCOL](docs/ECV_PROTOCOL.md) · [DECISIONS](docs/DECISIONS.md)

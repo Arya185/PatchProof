@@ -1,0 +1,54 @@
+{
+  "basis": "Phase 8.4/8.4L-R2 recorded usage (R2: 13 HTTP attempts, 908 credits over 11 known calls, 2 unknown) plus Phase 4 (12,565 credits / 45 requests for 4 repair arms); estimates, not measurements",
+  "full_campaign_3_cases_x_3_conditions": {
+    "credits_expected": "20,000-60,000",
+    "grading_wall_clock_min": "20-45",
+    "http_attempts_expected": "100-270",
+    "http_attempts_hard_cap": 540,
+    "jobs": 9,
+    "repair_wall_clock_min": "20-90",
+    "usd_at_unverified_0.00001_per_credit": "0.20-0.60"
+  },
+  "local_resources": {
+    "cpus": 8,
+    "disk_use_pct": 85,
+    "docker_env_image": "sweb.env.py.arm64.c795f4b88616b8462021ed (2.29 GB, shared by all six cases)",
+    "docker_memory_gib": 3.8,
+    "free_disk_gib": 29,
+    "instance_image_build_estimate_min_per_case": "3-8",
+    "instance_images_built": 0,
+    "ram_gib": 8
+  },
+  "minimum_viable_evaluation": {
+    "recommendation": "run tier 1 first; escalate only if time and credits allow; deadline time-of-day is unknown and must be confirmed",
+    "tier_1": "3 primary cases: B1 candidate + ECV matched verification on the identical hash (6 cells, ~3 repair jobs)",
+    "tier_2": "add B0 independent runs (9 jobs total)",
+    "tier_3": "add ECV end-to-end revision runs and reserve cases only on declared infrastructure failure"
+  },
+  "paid_inference_in_phase_8_8": 0,
+  "per_job_expected": {
+    "B0": {
+      "credits": "2,000-5,000",
+      "http_attempts": "10-25"
+    },
+    "B1": {
+      "credits": "2,500-6,000",
+      "http_attempts": "12-30"
+    },
+    "ECV_end_to_end": {
+      "credits": "3,000-12,000",
+      "http_attempts": "15-45"
+    },
+    "ECV_matched_verification": {
+      "credits": "1,000-4,000",
+      "http_attempts": "5-15"
+    }
+  },
+  "per_job_hard_cap": {
+    "credits_soft_target": 15000,
+    "http_attempts": 60,
+    "wall_seconds": 600
+  },
+  "protocol_version": "prospective-eval-0.9",
+  "report_version": "prospective-feasibility-1"
+}

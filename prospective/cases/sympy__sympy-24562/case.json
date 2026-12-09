@@ -1,0 +1,10 @@
+{
+  "instance_id": "sympy__sympy-24562",
+  "repo": "sympy/sympy",
+  "base_commit": "b1cb676cf92dd1a48365b731979833375b188bf2",
+  "version": "1.12",
+  "problem_statement": "Rational calc value error\npython 3.11, sympy 1.11.1\r\nwhen calc Rational('0.5', '100'), the value is 1/100100; but Rational(0.5, 100) the value is 1/200, this value is the true value, and the version of sympy 1.8 is normal\n",
+  "datasets": [
+    "verified"
+  ]
+}

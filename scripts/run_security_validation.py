@@ -8,6 +8,7 @@ Usage: python scripts/run_security_validation.py
 
 from __future__ import annotations
 
+import argparse
 import hashlib
 import json
 import os
@@ -291,7 +292,17 @@ def api_tests(tmp: Path) -> None:
         AUDITS[f"api_{name}"] = verify_chain(p) if p.exists() else False
 
 
-def main() -> int:
+DEFAULT_OUT = ROOT / "results/phase8_1"  # historical research result path; tests must pass --out-dir and never write here
+
+
+def out_dir(arg: str | None) -> Path:
+    return Path(arg) if arg else DEFAULT_OUT
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description="Real security enforcement validation")
+    ap.add_argument("--out-dir", default=None, help="write the result artifact and manifest here instead of results/phase8_1 (regression tests use a temporary directory)")
+    args = ap.parse_args(argv)
     settings = Settings(_env_file=None)
     ok, why = docker_available()
     if not ok or not image_present(settings.sandbox_image):
@@ -314,14 +325,15 @@ def main() -> int:
            "limitations": ["Docker probes run with the real restricted backend but a tiny temporary workspace, not a real repository or the production job layout", "memory and process limits are verified by configuration inspection, not by exhausting them",
                            "API tests use scripted candidate and audit fixtures routed through the real API 1.3 code, not a live repair", "prompt injection and model behavior are not exercised here", "the local session token is a capability, not multi-user authentication",
                            "audit chains are tamper-evident only"]}  # fmt: skip
-    d = ROOT / "results/phase8_1"
+    d = out_dir(args.out_dir)
     d.mkdir(parents=True, exist_ok=True)
+    artifact_name = "results/phase8_1/security_validation.json" if args.out_dir is None else "<--out-dir>/security_validation.json"
     body = json.dumps(out, indent=1, sort_keys=True)
     (d / "security_validation.json").write_text(body)
     srcs = ["scripts/run_security_validation.py", "src/patchproof/tools/executor.py", "src/patchproof/tools/policy.py", "src/patchproof/tools/docker_backend.py", "src/patchproof/api/approval.py", "src/patchproof/api/app_v12.py", "src/patchproof/api/app_v13.py", "src/patchproof/audit.py"]
     man = {"security_validation_version": VERSION, "enforcement_components": ["ToolExecutor", "ActionPolicy", "DockerBackend (restricted container)", "API 1.3 approval and export", "AuditLog hash chain"], "source_sha256": {s: hashlib.sha256((ROOT / s).read_bytes()).hexdigest() for s in srcs},
            "test_configuration": {"sandbox_image": settings.sandbox_image, "dispatcher_workspace": "temporary directory", "docker_probe_timeout_s": 60, "api": "TestClient on create_app_v13 with a never-starting scripted runner"}, "executed_at": out["executed_at"],
-           "result_artifact": "results/phase8_1/security_validation.json", "result_artifact_sha256": hashlib.sha256(body.encode()).hexdigest(), "fixture_classification": "temporary fixtures; scripted candidates for API tests; dummy random canaries", "limitations": out["limitations"]}  # fmt: skip
+           "result_artifact": artifact_name, "result_artifact_sha256": hashlib.sha256(body.encode()).hexdigest(), "fixture_classification": "temporary fixtures; scripted candidates for API tests; dummy random canaries", "limitations": out["limitations"]}  # fmt: skip
     (d / "security_validation_manifest.json").write_text(json.dumps(man, indent=1, sort_keys=True))
     print(json.dumps(summary, indent=1))
     for r in RESULTS:

@@ -1,0 +1,162 @@
+{
+  "case_selection": {
+    "base_commits": {
+      "sympy__sympy-12481": "c807dfe7569692cad24f02a08477b70c1679a4dd",
+      "sympy__sympy-15809": "28d913d3cead6c5646307ffa6540b21d65059dfd",
+      "sympy__sympy-16886": "c50643a49811e9fe2f4851adff4313ad46f7325e",
+      "sympy__sympy-19637": "63f8f465d48559fecb4e4bf3c48b75bf15a3e0ef",
+      "sympy__sympy-24562": "b1cb676cf92dd1a48365b731979833375b188bf2",
+      "sympy__sympy-24661": "a36caf5c74fe654cedc488e8a8a05fad388f8406"
+    },
+    "criteria": [
+      "real Python repository with > 50,000 lines at the baseline commit",
+      "existing reproducible SWE-bench environment image (sympy py3.9 group already built locally)",
+      "not previously evaluated by PatchProof",
+      "defect expressible with JSON-literal inputs and the typed relation grammar",
+      "deterministic numeric / string / boundary behaviour; no symbolic-object construction, no matrices, no I/O, no nondeterminism"
+    ],
+    "dataset_pool": "SWE-bench Lite union Verified (cached, 707 instances); sympy subset reviewed by public issue text and grammar fit only",
+    "forbidden_inputs": [
+      "patch",
+      "test_patch",
+      "FAIL_TO_PASS",
+      "PASS_TO_PASS",
+      "hints_text",
+      "gold patch",
+      "held-out tests",
+      "future commits",
+      "official outcomes",
+      "observed repair success"
+    ],
+    "known_limitation": "all six cases are from one repository (sympy) because only its environment image exists locally; no cross-repository claim is possible",
+    "permitted_inputs": [
+      "instance_id",
+      "repo",
+      "base_commit",
+      "version",
+      "problem_statement",
+      "created_at",
+      "environment_setup_commit"
+    ],
+    "primary": [
+      "sympy__sympy-16886",
+      "sympy__sympy-24562",
+      "sympy__sympy-15809"
+    ],
+    "registry_sha256": "5af693f4f59acf425ea43393e551c1275d7a9029ab0927e37d28d3fca0cd0038",
+    "reserve_order": [
+      "sympy__sympy-24661",
+      "sympy__sympy-19637",
+      "sympy__sympy-12481"
+    ]
+  },
+  "change_control": "any implementation change after this freeze requires a new protocol version and written disclosure before the first prospective run",
+  "claims": "exploratory; no causal or general claims",
+  "conditions": {
+    "B0": "lexical retrieval + autonomous repair (stable engine) + existing public tests",
+    "B1": "Superlinked SIE retrieval and reranking + autonomous repair (stable engine) + existing public tests",
+    "ECV": "SIE retrieval + evidence-grounded frozen verification (successor compat-0.8) + bounded repair revision",
+    "comparisons": {
+      "C1_retrieval": "B0 vs B1: independent end-to-end runs, each with its own candidate (descriptive)",
+      "C2_verification_matched": "B1 candidate hash verified by ECV without regenerating it (matched candidate; isolates verification)",
+      "C3_successor_end_to_end": "ECV repair-revision run: independent candidates, descriptive only, NOT matched"
+    },
+    "consistency": "same model, budgets, repository snapshot and Docker image for every condition of a case; one run per cell"
+  },
+  "digest_rule": "sha256 of canonical JSON (sort_keys, compact) of this object without the digest field",
+  "exclusion_and_replacement": {
+    "procedure": "replace with the next reserve in declared order; log trigger, time and evidence; the replaced case stays in the report as EXCLUDED_INFRA",
+    "replacement_allowed_only_for": [
+      "environment image cannot be built or started",
+      "repository snapshot cannot be fetched",
+      "evaluator infrastructure error before any candidate exists",
+      "predeclared grammar-incompatibility discovered at baseline reproduction BEFORE any repair run"
+    ],
+    "replacement_forbidden_for": [
+      "model failed to repair",
+      "ECV abstained or rejected",
+      "low retrieval quality",
+      "any observed outcome"
+    ]
+  },
+  "execution_budgets": {
+    "campaign_credit_soft_cap": 60000,
+    "campaign_hard_stop": "any job reaching the budget gate halts that job; no job retries",
+    "per_case_conditions": 3,
+    "per_job": {
+      "job_retries": 0,
+      "max_candidates": 3,
+      "max_http_attempts": 60,
+      "max_input_tokens_heuristic": 100000,
+      "max_logical_generations": 20,
+      "max_output_tokens": 12000,
+      "max_retries_per_request": 2,
+      "max_verifier_generations": 2,
+      "max_wall_seconds": 600,
+      "soft_credit_target": 15000,
+      "source": "patchproof-next-budget-0.7 defaults (unchanged)"
+    }
+  },
+  "independent_grading": {
+    "authority": "SWE-bench harness via patchproof.evaluation.harness on frozen candidates only",
+    "evaluator_only_data_location": "trusted/ (outside agent workspace and sandbox)",
+    "not_performed_in_phase_8_8": true,
+    "timing": "after every candidate and ECV decision is frozen and hashed; outcomes never fed back to the agent"
+  },
+  "integrity": {
+    "evaluator_only_data_loaded": false,
+    "historical_manifests_modified": false
+  },
+  "linked_protocols": {
+    "capability_registry": "capabilities-1.0 digest 50866cc2956a6f6a (prefix)",
+    "historical_ecv": {
+      "manifest_sha256": "768cf77d863d120543a0abc4dacb1d744bf1e21c67d24f16c4332c755777ef71",
+      "version": "ecv-protocol-1.2.1"
+    },
+    "successor_budget": {
+      "manifest_sha256": "bff13853b778986ad8eb8ee100f537f47fe5cf8454567fc1075db4ee6dc8b5c6",
+      "version": "patchproof-next-budget-0.7"
+    },
+    "successor_compat": {
+      "manifest_sha256": "bfecc6cabd6464c11a439918fddff7e78a96190ddcb5ac7efdd15adf3ae9be11",
+      "version": "patchproof-next-compat-0.8"
+    }
+  },
+  "metric_rules": "unavailable/unexecuted values are NOT_RUN or UNKNOWN, never zero; ABSTAIN is never ACCEPT; all failed runs and abstentions are preserved and reported",
+  "metrics": [
+    "repository_size",
+    "candidate_generation_success",
+    "defect_reproduction_success",
+    "public_test_outcome",
+    "independent_evaluator_outcome",
+    "ecv_decision",
+    "required_constraint_coverage",
+    "grounded_spec_count",
+    "verification_rejection_reasons",
+    "mutation_outcomes",
+    "candidate_revision_count",
+    "invalid_engineering_actions",
+    "http_attempts",
+    "provider_reported_usage",
+    "execution_duration",
+    "safety_policy_violations",
+    "human_approval_and_export_status"
+  ],
+  "model_configuration": {
+    "embedding": "BAAI/bge-m3",
+    "generation": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+    "provider": "Superlinked SIE",
+    "rerank": "Qwen/Qwen3-Reranker-0.6B",
+    "seed": "unsupported by provider"
+  },
+  "phase": "8.8",
+  "protocol_version": "prospective-eval-0.9",
+  "sha256": "30b31481f97f9d216bfc01eacec6703adc04a9f382f4cbe3681e9bad4dcc3b59",
+  "status": "FROZEN_BEFORE_ANY_PROSPECTIVE_CANDIDATE",
+  "stopping_criteria": [
+    "all cells of the executed tier finished or halted by budget",
+    "campaign credit soft cap reached",
+    "competition deadline",
+    "any integrity or safety-policy failure"
+  ]
+}

@@ -1,5 +1,7 @@
 # Final publication checklist
 
+> **Phase 8.14 update (written while staging; superseded by the Phase 8.16 release).** The prospective campaign and its independent grading are complete. New curated evidence is in `evidence/prospective/` (7 files registered in `evidence/MANIFEST.json`), the Research Lab has a Prospective Evaluation tab, and README, SUBMISSION, DEMO_SCRIPT, COMPLIANCE, REPRODUCIBILITY and the benchmark report were updated; see [PHASE8_14_STATUS](PHASE8_14_STATUS.md) and [PHASE8_15_STATUS](PHASE8_15_STATUS.md) (final integrity gate: clean public-only checkout results, security test isolation, provenance exception) for validation results and the exact staging plan. The repository now has remote `origin` (https://github.com/Arya185/PatchProof), and `main` equals `origin/main`; the working branch is `feat/prospective-evaluation`. Where the older text below says no remote is configured, it is superseded. The recorded demo is a static build of `dashboard/`; a deployment built before the new tab was added will not show it.
+
 Nothing has been staged, committed or pushed by PatchProof.
 
 ## Verified

@@ -1,0 +1,101 @@
+{
+  "artifact_persistence_policy": "allowlisted sanitized JSON, atomic write-once (O_EXCL + link), no symlinks or traversal, no absolute paths or credentials, no raw model output or model-derived excerpt, size-capped; a persistence failure fails the stage; digests bound to the run ledger and summary",
+  "budget_configuration": {
+    "candidates": 3,
+    "credit_soft_target": 15000.0,
+    "embed_cum_chars": 1500000,
+    "embed_max_chars_item": 4000,
+    "embed_max_chars_request": 140000,
+    "embed_max_items": 32,
+    "http_attempts": 60,
+    "input_overhead_tokens": 512,
+    "input_tokens": 100000,
+    "job_retries": 0,
+    "logical_generation": 20,
+    "max_retries_per_request": 2,
+    "min_output_reserve": 64,
+    "output_tokens": 12000,
+    "rerank_cum_chars": 600000,
+    "rerank_max_chars_doc": 1600,
+    "rerank_max_chars_request": 150000,
+    "rerank_max_docs": 64,
+    "revisions": 2,
+    "verifier_requests": 2,
+    "wall_s": 600.0
+  },
+  "grading_in_phase": 0,
+  "implementation_files_sha256": {
+    "scripts/run_prospective_case_v2.py": "f66a936521541c1cf61585c8bbbec575f0972d8b46fae54a9c145b2181b63563",
+    "scripts/validate_prospective_testrunner.py": "f6f516f59d96304de62acc094e38aeb026d36d4c01863c8ea607826cc6495860",
+    "src/patchproof/prospective_exec/__init__.py": "5a04b6306c29800659ecd3ab50603b314d92722716a634a819e8b5c89b571c38",
+    "src/patchproof/prospective_exec/agent.py": "451155e83df675dff2ba468cf14a5a7167a0fc5aa9df15a145be392666fd4f8f",
+    "src/patchproof/prospective_exec/diagnostics.py": "1fe0f0885db13b5508ea5a222623f5af78edb728e04a30c1a3e37f545619a3f8",
+    "src/patchproof/prospective_exec/testrunner.py": "fdcbffe694c44464a62fa3fe8642d40198d936036644403ac684079a28cd0a49"
+  },
+  "known_limitations": [
+    "ProductionParts-derived v2 stages have not been executed live end to end",
+    "pytest -q output does not name files so targets_seen is unknown for the pytest profile",
+    "native-runner failure ids come from section headers",
+    "agent-chosen public targets are validated generically and recorded, not pre-frozen",
+    "one pre-existing protocol-0.6 test failure remains from Phase 8.7",
+    "excerpts of repository output are sanitized but may contain repository text"
+  ],
+  "manifest_version": "prospective-exec-0.9.3",
+  "paid_inference_in_phase": 0,
+  "parent_execution_manifest": {
+    "sha256": "2fe198e04f887a1901c9e5cdbf084120b38e80b98619ad0594f0bbf5bac43a25",
+    "version": "prospective-exec-0.9.2"
+  },
+  "parent_runner_files_sha256_unchanged": {
+    "scripts/grade_prospective_campaign.py": "ae6c087f251f18da9f42fbcb077015161e9864836b57d9ca8d8a7450679c54ce",
+    "scripts/run_prospective_case.py": "dd2fc1ce8ae5be8effc6fe3e10c3f1b4d7654c66cd0a3e8b713d8bf2989262c7",
+    "src/patchproof/prospective_exec/__init__.py": "5a04b6306c29800659ecd3ab50603b314d92722716a634a819e8b5c89b571c38"
+  },
+  "prospective_agent_runs_in_phase": 0,
+  "regression_validation_evidence": {
+    "baseline_validation": "16886 native 44 passed, 15809 native 13 passed, 24562 pytest 106 passed; all equal the Phase 8.9 reference counts",
+    "full_non_paid_suite": "911 passed, 1 skipped, 1 failed (pre-existing: tests/api/test_v14.py::test_protocol6_manifest, caused by the Phase 8.7 edit of dashboard/src/product/api.ts which protocol 0.6 covers; unrelated to this phase)",
+    "new_tests": "39 passed in 4.37s",
+    "prospective_and_budget_tests": "56 passed in 20.17s",
+    "testrunner_validation_artifact_sha256": "eaf44da8702e23013271dd061f329c6a9e7a3e0c93567cfa0bf5626986f76ee6"
+  },
+  "rerun_policy": "a rerun of sympy__sympy-16886 is EXPLORATORY_POST_INFRASTRUCTURE_FIX_RERUN with a distinct run id and --exploratory-rerun-authorized; p16886-r1 remains the original prospective attempt; the other primary cases have not been attempted",
+  "runner_selection_policy": "profile chosen once from the immutable baseline: native SymPy runner only if (a) a bounded pytest --collect-only probe on the baseline fails with exit 2 and the py.test incompatibility signature AND (b) bin/test and sympy/utilities/runtests.py are regular non-symlink files with a recognised native entry point; otherwise pytest. Frozen before repair generation; identical for baseline and candidate; never switched after a failure; entry-point and runtests hashes re-verified before every run",
+  "safety_configuration": "unchanged: network none, non-root, read-only root and mounts, dropped capabilities, existing resource limits and policy gate",
+  "sandbox_image": {
+    "image_id": "sha256:2f2cbc0dfb85268b1d1d71f89710af8995ae7cf773e3eeae048b19892d71c8bd",
+    "name": "patchproof-sandbox:py39",
+    "network": "none",
+    "pytest": "7.4.4",
+    "rebuilt": false
+  },
+  "sha256": "d83c903411aa6b272c9b9b7a9c03ce211880b544ca2f9bcac0ca40d019d123ed",
+  "status": "FROZEN_BEFORE_ANY_POST_FIX_LIVE_RUN",
+  "supersedes_for_new_runs": "prospective-exec-0.9.2 (preserved unchanged)",
+  "unchanged_by_this_manifest": [
+    "verifier prompts",
+    "repair prompts",
+    "evidence retrieval and ranking",
+    "constraint extraction",
+    "trusted derivation rules",
+    "semantic validation",
+    "required-constraint coverage rules",
+    "counterexample eligibility",
+    "mutation criteria",
+    "ECV decision thresholds",
+    "repair revision strategy",
+    "inference budgets",
+    "safety policy"
+  ],
+  "unchanged_methodology": {
+    "budget_0_7": "bff13853b778986ad8eb8ee100f537f47fe5cf8454567fc1075db4ee6dc8b5c6",
+    "case_registry": "5af693f4f59acf425ea43393e551c1275d7a9029ab0927e37d28d3fca0cd0038",
+    "prospective-eval-0.9": "30b31481f97f9d216bfc01eacec6703adc04a9f382f4cbe3681e9bad4dcc3b59",
+    "prospective-exec-0.9.1": "a3634151e98b2a37647ab7a64ed4a474c909705a7eb8669c194f3ee3fc8a6ad9",
+    "successor_compat_0_8": "bfecc6cabd6464c11a439918fddff7e78a96190ddcb5ac7efdd15adf3ae9be11"
+  },
+  "versions": {
+    "diagnostic_schema": "prospective-diagnostics-1",
+    "test_runner_adapter": "prospective-testrunner-1"
+  }
+}

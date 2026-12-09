@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { LayoutDashboard, Briefcase, Search, Microscope, Lock, BarChart3 } from "lucide-react";
 import { FinalOverview, LiveExperiments, SecurityBudget, Tag, useLab } from "./FinalEvidence";
+import Prospective from "./Prospective";
 import { CartesianGrid, BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Cell } from "recharts";
 import { ShieldCheck, FlaskConical, GitCommit, AlertTriangle, CircleSlash, CheckCircle2, XCircle, MinusCircle } from "lucide-react";
 
@@ -37,7 +38,7 @@ const Section = ({ icon, title, children }: { icon: React.ReactNode; title: stri
   <section className="mt-10"><h2 className="flex items-center gap-2 text-lg font-semibold mb-3">{icon}{title}</h2>{children}</section>;
 
 
-const TABS = [["Final Evidence", LayoutDashboard], ["Overview", LayoutDashboard], ["Live Successor Experiments", Microscope], ["Security and Budget", Lock], ["Engineering Cases", Briefcase], ["Evidence Explorer", Search], ["Verification Lab", Microscope], ["Safety Center", ShieldCheck], ["Benchmark Analytics", BarChart3]] as const;
+const TABS = [["Final Evidence", LayoutDashboard], ["Prospective Evaluation", FlaskConical], ["Overview", LayoutDashboard], ["Live Successor Experiments", Microscope], ["Security and Budget", Lock], ["Engineering Cases", Briefcase], ["Evidence Explorer", Search], ["Verification Lab", Microscope], ["Safety Center", ShieldCheck], ["Benchmark Analytics", BarChart3]] as const;
 
 export default function ResearchLab() {
   const [d, setD] = useState<Data | null>(null);
@@ -59,14 +60,15 @@ export default function ResearchLab() {
       <nav aria-label="Research pages" className="flex flex-wrap gap-2 mb-5">{TABS.map(([t, Icon]) => (
         <button key={t} onClick={() => go(t)} aria-current={tab === t ? "page" : undefined} className="neu-button flex items-center gap-2 px-3 py-2 text-sm whitespace-nowrap"><Icon size={15} />{t}</button>))}</nav>
       <div className="neu-inset px-3 py-2 text-xs text-slate-300 mb-4 flex items-center gap-2">{integrityOk ? <CheckCircle2 size={14} className="text-[var(--success)]" /> : <XCircle size={14} className="text-[var(--danger)]" />}
-        <span><b>Historical research results (recorded).</b> {integrityOk ? "Data digests verified at build time." : "Digest check failed."} Product jobs are separate and are never counted here.</span></div>
+        <span>{tab === "Prospective Evaluation" ? <><b>Prospective evaluation results (recorded, curated static data).</b> Kept separate from the historical benchmark, scripted experiments and product jobs; never pooled into one success rate.</> : <><b>Historical research results (recorded).</b> {integrityOk ? "Data digests verified at build time." : "Digest check failed."} Product jobs are separate and are never counted here.</>}</span></div>
       <main className="min-w-0">
       <header>
         <h2 className="text-[26px] font-bold leading-tight">{tab}</h2>
-        <p className="text-slate-400 mt-1">Evidence-Guided Adversarial Verification: historical benchmark and synthetic experiments.</p>
-        <div className="mt-3 flex flex-wrap gap-2">{d.labels.map(l => <span key={l} className="badge text-slate-300">{l}</span>)}</div>
+        <p className="text-slate-400 mt-1">{tab === "Prospective Evaluation" ? "Evidence-Guided Adversarial Verification: prospective evaluation, independent grading and oracle diagnostics." : "Evidence-Guided Adversarial Verification: historical benchmark and synthetic experiments."}</p>
+        <div className="mt-3 flex flex-wrap gap-2">{(tab === "Prospective Evaluation" ? ["Original prospective attempts", "Exploratory rerun (separate)", "Independent grading", "ECV metrics NOT ESTIMABLE"] : d.labels).map((l: string) => <span key={l} className="badge text-slate-300">{l}</span>)}</div>
       </header>
       {tab === "Final Evidence" && <div className="mt-8">{lab ? <FinalOverview lab={lab} /> : <p className="text-slate-400" role="status">{labErr ? `Final evidence unavailable: ${labErr}` : "Loading final evidence…"}</p>}</div>}
+      {tab === "Prospective Evaluation" && <div className="mt-8">{lab ? <Prospective lab={lab} /> : <p className="text-slate-400" role="status">{labErr ? `Prospective evidence unavailable: ${labErr}` : "Loading prospective evidence…"}</p>}</div>}
       {tab === "Live Successor Experiments" && <div className="mt-8">{lab ? <LiveExperiments lab={lab} /> : <p className="text-slate-400" role="status">Loading…</p>}</div>}
       {tab === "Security and Budget" && <div className="mt-8">{lab ? <SecurityBudget lab={lab} /> : <p className="text-slate-400" role="status">Loading…</p>}</div>}
       {tab === "Overview" && <>

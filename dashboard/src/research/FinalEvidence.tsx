@@ -3,7 +3,7 @@ import { Card, Kv, Mono, NA } from "../product/ui";
 
 // Curated evidence only (public/data/lab.json is built from evidence/). Every block carries an evidence classification label.
 type Obj = Record<string, any>; // eslint-disable-line @typescript-eslint/no-explicit-any
-export type Lab = { headline: Obj; categories: string[][]; historical: Obj; live: Obj; scripted: Obj; budget: Obj; stable_demo: Obj; security: Obj };
+export type Lab = { headline: Obj; categories: string[][]; historical: Obj; live: Obj; scripted: Obj; budget: Obj; stable_demo: Obj; security: Obj; prospective?: Obj };
 
 export function useLab() {
   const [lab, setLab] = useState<Lab | null>(null);

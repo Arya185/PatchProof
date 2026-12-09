@@ -1,0 +1,31 @@
+EXIT=1 TIMED_OUT=False
+============================= test process starts ==============================
+executable:         /usr/local/bin/python  (3.9.25-final-0) [CPython]
+architecture:       64-bit
+cache:              no
+ground types:       python 
+numpy:              None
+random seed:        88646902
+hash randomization: off
+
+sympy/crypto/tests/test_zz_coll.py[?]   Failed to import                  [FAIL]
+
+________________________________________________________________________________
+________________ /workspace/sympy/crypto/tests/test_zz_coll.py _________________
+Traceback (most recent call last):
+  File "/workspace/sympy/crypto/tests/test_zz_coll.py", line 1, in <module>
+    import module_that_does_not_exist_zz
+ModuleNotFoundError: No module named 'module_that_does_not_exist_zz'
+
+=========== tests finished: 0 passed, 1 exceptions, in 0.00 seconds ============
+DO *NOT* COMMIT!
+
+[stderr]
+/workspace/sympy/solvers/diophantine.py:3185: SyntaxWarning: "is" with a literal. Did you mean "=="?
+  if feasible is 1:  # it's prime and k == 2
+/workspace/sympy/plotting/plot.py:645: SyntaxWarning: "is" with a literal. Did you mean "=="?
+  if self.xscale is 'log':
+/workspace/sympy/plotting/plot.py:674: SyntaxWarning: "is" with a literal. Did you mean "=="?
+  if self.xscale is 'log':
+/workspace/sympy/plotting/plot.py:681: SyntaxWarning: "is" with a literal. Did you mean "=="?
+  if self.xscale is 'log':

@@ -1,0 +1,114 @@
+{
+ "amendments": [
+  {
+   "detail": "On the first original attempt (16886-r1) the repository's runner was incompatible with the pinned pytest, so matched public verification was unavailable (infrastructure failure, not a candidate result).",
+   "id": "A1",
+   "title": "Original pytest compatibility failure"
+  },
+  {
+   "detail": "A repository-aware runner profile (pytest or native `bin/test`) is selected once from the immutable baseline, frozen before repair and never switched; identical for baseline, candidate and ECV.",
+   "id": "A2",
+   "title": "Frozen native SymPy runner"
+  },
+  {
+   "detail": "Sanitized, allowlisted, write-once diagnostics now persist the verifier funnel and public-test execution; 16886-r1 predates this, so its funnel is unavailable.",
+   "id": "A3",
+   "title": "Diagnostic persistence"
+  },
+  {
+   "detail": "prospective-exec-0.9.3 and 0.9.4 were frozen before further runs (0.9.4 is the active manifest). The protocol, registry and snapshots were not changed.",
+   "id": "A4",
+   "title": "Execution manifest amendment"
+  },
+  {
+   "detail": "16886-r2 is an EXPLORATORY_POST_INFRASTRUCTURE_FIX_RERUN with its own run id; 16886-r1 remains the original prospective attempt. 24562 and 15809 were first attempts under the amended infrastructure.",
+   "id": "A5",
+   "title": "Exploratory rerun classification"
+  }
+ ],
+ "claims_not_made": [
+  "general repair accuracy",
+  "ECV effectiveness or false-acceptance rate",
+  "that ECV improved repair accuracy or prevented incorrect repairs",
+  "retrieval superiority",
+  "that four attempts are four independent cases"
+ ],
+ "conclusion": "PatchProof demonstrated autonomous repair on real software repositories, including an independently resolved SWE-bench Verified candidate. Its controlled experiments validated the mechanics of frozen counterexample verification and mutation-informed testing. However, prospective evaluation exposed a substantial oracle-derivation coverage limitation: none of the generated specifications became usable verification oracles. Consequently, prospective ECV effectiveness remains unestablished.",
+ "evidence_class": "PROSPECTIVE_CAMPAIGN",
+ "execution_manifest_chain_head": "prospective-exec-0.9.4",
+ "execution_manifest_sha256": "765193a80144d5f3ef8e25b5a7ec59b2ecbdd0cb2ac0fdeae4dc0befb127206e",
+ "headline": "One of two uniquely graded candidates was independently resolved (descriptive). No prospective ECV verdicts exist.",
+ "manifest_binding": {
+  "grading_input_manifest_sha256": "1a3e661dc44899c6c0a2110469495216968ac1fb6417c163e4036659f946949d"
+ },
+ "metrics": {
+  "candidate_generation_coverage": {
+   "denominator": 3,
+   "label": "Candidate generation coverage (original attempts)",
+   "numerator": 2,
+   "value": "2/3"
+  },
+  "conservative_resolution_yield": {
+   "denominator": 3,
+   "label": "Conservative resolution yield (original cases)",
+   "note": "15809 counted as not resolved",
+   "numerator": 1,
+   "value": "1/3"
+  },
+  "distinct_cases": 3,
+  "ecv_evaluation_coverage": {
+   "denominator": 4,
+   "label": "Prospective ECV evaluation coverage (all attempts)",
+   "numerator": 0,
+   "value": "0/4"
+  },
+  "exploratory_attempts": 1,
+  "frozen_suite_coverage": {
+   "denominator": 4,
+   "label": "Frozen-suite coverage (all attempts)",
+   "numerator": 0,
+   "value": "0/4"
+  },
+  "grading_infrastructure_failures": {
+   "denominator": 2,
+   "label": "Grading infrastructure failures",
+   "numerator": 0,
+   "value": "0/2"
+  },
+  "matched_public_availability_all": {
+   "denominator": 4,
+   "label": "Matched public-test availability (all attempts)",
+   "numerator": 2,
+   "value": "2/4"
+  },
+  "matched_public_availability_original": {
+   "denominator": 3,
+   "label": "Matched public-test availability (original attempts)",
+   "numerator": 1,
+   "value": "1/3"
+  },
+  "no_candidate_cases": 1,
+  "original_attempts": 3,
+  "resolution_among_graded_unique": {
+   "denominator": 2,
+   "label": "Resolution among graded unique candidates",
+   "note": "descriptive only; not a general repair accuracy",
+   "numerator": 1,
+   "value": "1/2"
+  },
+  "resolved": 1,
+  "total_executions": 4,
+  "unique_candidates_graded": 2,
+  "unresolved": 1
+ },
+ "not_estimable": {
+  "ecv_effectiveness": "NOT_ESTIMABLE",
+  "ecv_false_acceptance_rate": "NOT_ESTIMABLE",
+  "ecv_mutation_improvement": "NOT_ESTIMABLE",
+  "ecv_sensitivity": "NOT_ESTIMABLE",
+  "ecv_specificity": "NOT_ESTIMABLE"
+ },
+ "not_estimable_reason": "no prospective attempt produced a frozen suite, so ECV never evaluated a candidate; a matched ECV comparison was impossible",
+ "protocol": "prospective-eval-0.9",
+ "title": "Prospective evaluation (prospective-eval-0.9, execution manifest prospective-exec-0.9.4)"
+}

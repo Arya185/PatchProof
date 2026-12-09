@@ -1,0 +1,84 @@
+{
+  "report_version": "prospective-testrunner-validation-1",
+  "adapter": "prospective-testrunner-1",
+  "image": "patchproof-sandbox:py39",
+  "label": "INFRASTRUCTURE_VALIDATION_BASELINE_ONLY_NO_CANDIDATE_NO_INFERENCE",
+  "cases": [
+    {
+      "instance_id": "sympy__sympy-16886",
+      "target": "sympy/crypto/tests/test_crypto.py",
+      "runner": "sympy_native",
+      "expected_runner": "sympy_native",
+      "profile_sha256": "2da2631573be147ba5d2d71188d8ff588b790cde13f2a58379e7ee153e89e184",
+      "probe": {
+        "exit_code": 2,
+        "py_test_signature": true,
+        "native_marker": true
+      },
+      "outcome": "passed",
+      "executed": 44,
+      "passed": 44,
+      "skipped": 0,
+      "expected_failures": 0,
+      "targets_seen": [
+        "sympy/crypto/tests/test_crypto.py"
+      ],
+      "phase8_9_reference": {
+        "passed_count": 44,
+        "summary_line": "================== tests finished: 44 passed, in 0.45 seconds =================="
+      },
+      "passed_matches_reference": true,
+      "duration_s": 2.56
+    },
+    {
+      "instance_id": "sympy__sympy-24562",
+      "target": "sympy/core/tests/test_numbers.py",
+      "runner": "pytest",
+      "expected_runner": "pytest",
+      "profile_sha256": "52536547c0067e7116ce1d54725387132559ea847d776c302a1a61911a0999bb",
+      "probe": {
+        "exit_code": 0,
+        "py_test_signature": false,
+        "native_marker": true
+      },
+      "outcome": "passed",
+      "executed": 106,
+      "passed": 106,
+      "skipped": 1,
+      "expected_failures": 1,
+      "targets_seen": null,
+      "phase8_9_reference": {
+        "passed_count": 106,
+        "summary_line": "== tests finished: 106 passed, 1 skipped, 1 expected to fail, in 3.22 seconds =="
+      },
+      "passed_matches_reference": true,
+      "duration_s": 5.11
+    },
+    {
+      "instance_id": "sympy__sympy-15809",
+      "target": "sympy/functions/elementary/tests/test_miscellaneous.py",
+      "runner": "sympy_native",
+      "expected_runner": "sympy_native",
+      "profile_sha256": "c913ba0cb0bd11a0597b0ac6ce49e9cb9f67b9157cf55a6a3abf8c32a7d0be3a",
+      "probe": {
+        "exit_code": 2,
+        "py_test_signature": true,
+        "native_marker": true
+      },
+      "outcome": "passed",
+      "executed": 13,
+      "passed": 13,
+      "skipped": 1,
+      "expected_failures": 0,
+      "targets_seen": [
+        "sympy/functions/elementary/tests/test_miscellaneous.py"
+      ],
+      "phase8_9_reference": {
+        "passed_count": 13,
+        "summary_line": "============ tests finished: 13 passed, 1 skipped, in 5.28 seconds ============="
+      },
+      "passed_matches_reference": true,
+      "duration_s": 8.02
+    }
+  ]
+}

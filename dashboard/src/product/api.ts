@@ -1,5 +1,4 @@
 // Typed client for the local PatchProof API. The session token lives in memory only (never localStorage, never in URLs).
-import { DEMO } from "../demo";
 import { classifyStatus, ERR_TEXT, type ErrKind } from "./logic";
 import type { ApprovalStatus, Audit, Candidate, Capabilities, EngineInfo, Evidence, Health, JobList, JobMeta, JobSummary, Lineage, Repo, Usage, Verification } from "./types";
 
@@ -15,7 +14,6 @@ export class ApiError extends Error {
 }
 
 async function raw(path: string, init: RequestInit, timeoutMs = 15000): Promise<Response> {
-  if (DEMO) throw new ApiError("network", 0, "DEMO_MODE_NO_BACKEND"); // public recorded demo: no backend request is ever made
   const ctl = new AbortController();
   const timer = setTimeout(() => ctl.abort(), timeoutMs);
   try {
@@ -37,7 +35,6 @@ async function parse<T>(r: Response): Promise<T> {
 }
 
 export async function ensureSession(force = false): Promise<void> {
-  if (DEMO) return;
   if (token && !force) return;
   const j = await parse<{ token: string }>(await raw("/api/session", { method: "GET" }));
   token = j.token;

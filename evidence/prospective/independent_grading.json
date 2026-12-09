@@ -1,0 +1,91 @@
+{
+ "deviation": "The standard campaign grading script requires all three cases to be finalized and would have written into the original run directories. A separate driver used the same SWEBenchAdapter and settings to grade the two eligible candidates while preserving the original artifacts.",
+ "evidence_class": "INDEPENDENT_GRADING",
+ "graded": [
+  {
+   "aggregate_test_counts": {
+    "FAIL_TO_PASS": {
+     "failed": 0,
+     "passed": 1
+    },
+    "PASS_TO_PASS": {
+     "failed": 0,
+     "passed": 42
+    }
+   },
+   "associated_attempts": [
+    "p16886-r1",
+    "p16886-r2"
+   ],
+   "candidate_sha256": "c4105fe0c78881597833bf34051b9dfa65f9c245f85a8f1dcd3b0609ed22a83c",
+   "case_id": "sympy__sympy-16886",
+   "counted_as_unique_graded_candidates": 1,
+   "deduplication": "patch bytes identical, SHA-256 equal, same base commit and snapshot, single evaluation configuration; graded once",
+   "duration_s": 118.7,
+   "environment": {
+    "dataset": "SWE-bench/SWE-bench_Verified",
+    "harness": "swebench",
+    "namespace": "(default)",
+    "platform": "Darwin arm64",
+    "version": "3.0.17"
+   },
+   "evaluation_status": "resolved",
+   "grading_artifact_sha256": "36ac6127175113c0667e4502eda3ceceba6b40c9fcb517ea9facd9d87e957beb",
+   "infrastructure_failure": false,
+   "patch_applied": true,
+   "resolved": true
+  },
+  {
+   "aggregate_test_counts": {
+    "FAIL_TO_PASS": {
+     "failed": 1,
+     "passed": 0
+    },
+    "PASS_TO_PASS": {
+     "failed": 2,
+     "passed": 103
+    }
+   },
+   "associated_attempts": [
+    "p24562-r1"
+   ],
+   "candidate_sha256": "5d13efadbc85c3e036feb939d450eeab5c37fa83d8443c73b6c81681a60c858b",
+   "case_id": "sympy__sympy-24562",
+   "duration_s": 126.4,
+   "environment": {
+    "dataset": "SWE-bench/SWE-bench_Verified",
+    "harness": "swebench",
+    "namespace": "(default)",
+    "platform": "Darwin arm64",
+    "version": "3.0.17"
+   },
+   "evaluation_status": "unresolved",
+   "grading_artifact_sha256": "d502f841d57e1426dce7d35a069c9baf03309a96e73bd5a8aa42a16d67383e3d",
+   "infrastructure_failure": false,
+   "matched_public_failures_recorded_before_grading": "2 new failures (counts only)",
+   "patch_applied": true,
+   "resolved": false
+  }
+ ],
+ "grading_infrastructure_failures": {
+  "denominator": 2,
+  "label": "Grading infrastructure failures",
+  "numerator": 0,
+  "value": "0/2"
+ },
+ "harness": "SWE-bench Verified official harness (swebench 3.0.17); one held-out evaluation per unique frozen candidate; no retries",
+ "isolation": "held-out test names, official patches and detailed harness output stay in a separate evaluator directory; only allowlisted counts are published; nothing was fed back to the repair agent or verifier",
+ "manifest_binding": {
+  "grading_input_manifest_sha256": "1a3e661dc44899c6c0a2110469495216968ac1fb6417c163e4036659f946949d"
+ },
+ "no_candidate": {
+  "candidate_generated": false,
+  "case_id": "sympy__sympy-15809",
+  "finalized": false,
+  "independent_grading": "NOT_APPLICABLE_NO_CANDIDATE",
+  "note": "preserved as an incomplete execution; not retroactively finalized or relabelled",
+  "original_execution_status": "FAILED_candidate_generated",
+  "reproduction_status": "not_reproduced:other_error",
+  "run_id": "p15809-r1"
+ }
+}

@@ -354,6 +354,276 @@
     }
    ],
    "sources_inspected_in_this_phase": true
+  },
+  {
+   "derivative": "evidence/prospective/independent_grading.json",
+   "derivative_sha256": "35d68506d43494ee59f0ffd9e7718f78be464f6962abc51a06b2bf11170e253f",
+   "excluded_categories": "held-out test names, official patches, reference solutions, raw evaluator records, unrestricted model responses, credentials, absolute host paths, private evaluator locations, raw repository snapshots, candidate patch bytes, public-test failure identifiers",
+   "fields_retained": "case ids, candidate hashes, statuses, aggregate counts, durations, digests",
+   "note": "source hashes are provenance references to originals that are not published; they are not independent public verification of the originals' contents",
+   "sources": [
+    {
+     "path": "results/prospective_grading/grading_input_manifest.json",
+     "sha256": "1a3e661dc44899c6c0a2110469495216968ac1fb6417c163e4036659f946949d",
+     "source_remains_private_or_unpublished": true
+    },
+    {
+     "path": "results/prospective_grading/sympy__sympy-15809.no_candidate.json",
+     "sha256": "ce09881d94afc76d3fbe3b2aa4b5fa6f45e579a780e9c65344824dfed5e77c34",
+     "source_remains_private_or_unpublished": true
+    },
+    {
+     "path": "results/prospective_grading/sympy__sympy-16886.association.json",
+     "sha256": "d526ab3beb7956c7f99ce562ad41e0d28a015827e7f669d58875fd7e74af002d",
+     "source_remains_private_or_unpublished": true
+    },
+    {
+     "path": "results/prospective_grading/sympy__sympy-16886.grading.json",
+     "sha256": "75e0d34646c0950555fb658866f0aaf491a601dd75b1f497f30eb311aa543e38",
+     "source_remains_private_or_unpublished": true
+    },
+    {
+     "path": "results/prospective_grading/sympy__sympy-24562.grading.json",
+     "sha256": "1930642ae0ba5955bd5331015dc434a5fd9085b41dc71587cc5e5010b290d626",
+     "source_remains_private_or_unpublished": true
+    }
+   ],
+   "sources_inspected_in_this_phase": true
+  },
+  {
+   "derivative": "evidence/prospective/verifier_diagnostics_summary.json",
+   "derivative_sha256": "631b80fa2c558beec07e7590c37179aff5f75d825ed8919e0734b2e4cf0b0b36",
+   "excluded_categories": "held-out test names, official patches, reference solutions, raw evaluator records, unrestricted model responses, credentials, absolute host paths, private evaluator locations, raw repository snapshots, candidate patch bytes, public-test failure identifiers",
+   "fields_retained": "counts, rejection codes, constraint coverage, freeze outcome",
+   "note": "source hashes are provenance references to originals that are not published; they are not independent public verification of the originals' contents",
+   "sources": [
+    {
+     "path": "results/prospective/sympy__sympy-15809/p15809-r1/diagnostics/verifier_diagnostics.json",
+     "sha256": "d64a113a516e860dba848686f0f5015f2bdd58955c3eb9d4d27c6cc11a2a09ef",
+     "source_remains_private_or_unpublished": true
+    },
+    {
+     "path": "results/prospective/sympy__sympy-16886/p16886-r2/diagnostics/verifier_diagnostics.json",
+     "sha256": "b4e5f0501da9d751faff179a4bd9cc7b8f8b5af50f994c1dc6e44e11c849709e",
+     "source_remains_private_or_unpublished": true
+    },
+    {
+     "path": "results/prospective/sympy__sympy-24562/p24562-r1/diagnostics/verifier_diagnostics.json",
+     "sha256": "95023e1590064c9099cf61c3d146819592a4a28f95f223a348fe2665d3c7826f",
+     "source_remains_private_or_unpublished": true
+    }
+   ],
+   "sources_inspected_in_this_phase": true
+  },
+  {
+   "derivative": "evidence/prospective/resource_usage.json",
+   "derivative_sha256": "357563ba9221c2d813d1808bfbcc9f0f1729076f1c7b839e08b6c9f7dff91028",
+   "excluded_categories": "held-out test names, official patches, reference solutions, raw evaluator records, unrestricted model responses, credentials, absolute host paths, private evaluator locations, raw repository snapshots, candidate patch bytes, public-test failure identifiers",
+   "fields_retained": "request, token, credit and duration totals",
+   "note": "source hashes are provenance references to originals that are not published; they are not independent public verification of the originals' contents",
+   "sources": [
+    {
+     "path": "results/prospective/sympy__sympy-15809/p15809-r1/run_summary.json",
+     "sha256": "97e75564378ea1328769597dbab58b3d5863bcbf5c4a73dcc43d6d72b8f9682e",
+     "source_remains_private_or_unpublished": true
+    },
+    {
+     "path": "results/prospective/sympy__sympy-16886/p16886-r1/run_summary.json",
+     "sha256": "abc8d13bfdbfac7bd9da33fb94c6a6de1b0d25e70e124cbd96b727780dd36bac",
+     "source_remains_private_or_unpublished": true
+    },
+    {
+     "path": "results/prospective/sympy__sympy-16886/p16886-r2/run_summary.json",
+     "sha256": "86b81bb02024ea90a28f21eccc543f3b4cef717617170b612c1656650c732461",
+     "source_remains_private_or_unpublished": true
+    },
+    {
+     "path": "results/prospective/sympy__sympy-24562/p24562-r1/run_summary.json",
+     "sha256": "c2f112f398e491e89c76e132d1a81b9cf398b6d16890b214b368aa7449e99842",
+     "source_remains_private_or_unpublished": true
+    },
+    {
+     "path": "results/prospective_grading/sympy__sympy-16886.grading.json",
+     "sha256": "75e0d34646c0950555fb658866f0aaf491a601dd75b1f497f30eb311aa543e38",
+     "source_remains_private_or_unpublished": true
+    },
+    {
+     "path": "results/prospective_grading/sympy__sympy-24562.grading.json",
+     "sha256": "1930642ae0ba5955bd5331015dc434a5fd9085b41dc71587cc5e5010b290d626",
+     "source_remains_private_or_unpublished": true
+    }
+   ],
+   "sources_inspected_in_this_phase": true
+  },
+  {
+   "derivative": "evidence/prospective/original_attempts.json",
+   "derivative_sha256": "a938c833a7764b0fa82c70150fdaafb833f50c4647197dd500e56c14b7e10612",
+   "excluded_categories": "held-out test names, official patches, reference solutions, raw evaluator records, unrestricted model responses, credentials, absolute host paths, private evaluator locations, raw repository snapshots, candidate patch bytes, public-test failure identifiers",
+   "fields_retained": "statuses, hashes, counts, classifications",
+   "note": "source hashes are provenance references to originals that are not published; they are not independent public verification of the originals' contents",
+   "sources": [
+    {
+     "path": "results/prospective/sympy__sympy-15809/p15809-r1/run_summary.json",
+     "sha256": "97e75564378ea1328769597dbab58b3d5863bcbf5c4a73dcc43d6d72b8f9682e",
+     "source_remains_private_or_unpublished": true
+    },
+    {
+     "path": "results/prospective/sympy__sympy-16886/p16886-r1/run_summary.json",
+     "sha256": "abc8d13bfdbfac7bd9da33fb94c6a6de1b0d25e70e124cbd96b727780dd36bac",
+     "source_remains_private_or_unpublished": true
+    },
+    {
+     "path": "results/prospective/sympy__sympy-16886/p16886-r2/diagnostics/matched_public_evaluation_result.json",
+     "sha256": "1f4cf46e47f148a330ff7694fcf1932a448848753b13eb477360ba21ec787718",
+     "source_remains_private_or_unpublished": true
+    },
+    {
+     "path": "results/prospective/sympy__sympy-16886/p16886-r2/run_summary.json",
+     "sha256": "86b81bb02024ea90a28f21eccc543f3b4cef717617170b612c1656650c732461",
+     "source_remains_private_or_unpublished": true
+    },
+    {
+     "path": "results/prospective/sympy__sympy-24562/p24562-r1/diagnostics/matched_public_evaluation_result.json",
+     "sha256": "03c3c660b21d9ea73600261d8f051bf7aa0c6a7d2ec47b8e8f0d05dcb4f36369",
+     "source_remains_private_or_unpublished": true
+    },
+    {
+     "path": "results/prospective/sympy__sympy-24562/p24562-r1/run_summary.json",
+     "sha256": "c2f112f398e491e89c76e132d1a81b9cf398b6d16890b214b368aa7449e99842",
+     "source_remains_private_or_unpublished": true
+    }
+   ],
+   "sources_inspected_in_this_phase": true
+  },
+  {
+   "derivative": "evidence/prospective/exploratory_attempts.json",
+   "derivative_sha256": "f2a0b83fab63b4e925842cb0a38ed7eb61ac964f2668c69dc2ba7784cdaade01",
+   "excluded_categories": "held-out test names, official patches, reference solutions, raw evaluator records, unrestricted model responses, credentials, absolute host paths, private evaluator locations, raw repository snapshots, candidate patch bytes, public-test failure identifiers",
+   "fields_retained": "statuses, hashes, counts, classifications",
+   "note": "source hashes are provenance references to originals that are not published; they are not independent public verification of the originals' contents",
+   "sources": [
+    {
+     "path": "results/prospective/sympy__sympy-15809/p15809-r1/run_summary.json",
+     "sha256": "97e75564378ea1328769597dbab58b3d5863bcbf5c4a73dcc43d6d72b8f9682e",
+     "source_remains_private_or_unpublished": true
+    },
+    {
+     "path": "results/prospective/sympy__sympy-16886/p16886-r1/run_summary.json",
+     "sha256": "abc8d13bfdbfac7bd9da33fb94c6a6de1b0d25e70e124cbd96b727780dd36bac",
+     "source_remains_private_or_unpublished": true
+    },
+    {
+     "path": "results/prospective/sympy__sympy-16886/p16886-r2/diagnostics/matched_public_evaluation_result.json",
+     "sha256": "1f4cf46e47f148a330ff7694fcf1932a448848753b13eb477360ba21ec787718",
+     "source_remains_private_or_unpublished": true
+    },
+    {
+     "path": "results/prospective/sympy__sympy-16886/p16886-r2/run_summary.json",
+     "sha256": "86b81bb02024ea90a28f21eccc543f3b4cef717617170b612c1656650c732461",
+     "source_remains_private_or_unpublished": true
+    },
+    {
+     "path": "results/prospective/sympy__sympy-24562/p24562-r1/diagnostics/matched_public_evaluation_result.json",
+     "sha256": "03c3c660b21d9ea73600261d8f051bf7aa0c6a7d2ec47b8e8f0d05dcb4f36369",
+     "source_remains_private_or_unpublished": true
+    },
+    {
+     "path": "results/prospective/sympy__sympy-24562/p24562-r1/run_summary.json",
+     "sha256": "c2f112f398e491e89c76e132d1a81b9cf398b6d16890b214b368aa7449e99842",
+     "source_remains_private_or_unpublished": true
+    }
+   ],
+   "sources_inspected_in_this_phase": true
+  },
+  {
+   "derivative": "evidence/prospective/campaign_summary.json",
+   "derivative_sha256": "3f522a956e0583ea607e0767ed783a20b9e2f523189d9289236f89b4dde747fd",
+   "excluded_categories": "held-out test names, official patches, reference solutions, raw evaluator records, unrestricted model responses, credentials, absolute host paths, private evaluator locations, raw repository snapshots, candidate patch bytes, public-test failure identifiers",
+   "fields_retained": "counts, ratios, statuses, labels",
+   "note": "source hashes are provenance references to originals that are not published; they are not independent public verification of the originals' contents",
+   "sources": [
+    {
+     "path": "results/prospective/sympy__sympy-15809/p15809-r1/run_summary.json",
+     "sha256": "97e75564378ea1328769597dbab58b3d5863bcbf5c4a73dcc43d6d72b8f9682e",
+     "source_remains_private_or_unpublished": true
+    },
+    {
+     "path": "results/prospective/sympy__sympy-16886/p16886-r1/run_summary.json",
+     "sha256": "abc8d13bfdbfac7bd9da33fb94c6a6de1b0d25e70e124cbd96b727780dd36bac",
+     "source_remains_private_or_unpublished": true
+    },
+    {
+     "path": "results/prospective/sympy__sympy-16886/p16886-r2/run_summary.json",
+     "sha256": "86b81bb02024ea90a28f21eccc543f3b4cef717617170b612c1656650c732461",
+     "source_remains_private_or_unpublished": true
+    },
+    {
+     "path": "results/prospective/sympy__sympy-24562/p24562-r1/run_summary.json",
+     "sha256": "c2f112f398e491e89c76e132d1a81b9cf398b6d16890b214b368aa7449e99842",
+     "source_remains_private_or_unpublished": true
+    },
+    {
+     "path": "results/prospective_grading/grading_input_manifest.json",
+     "sha256": "1a3e661dc44899c6c0a2110469495216968ac1fb6417c163e4036659f946949d",
+     "source_remains_private_or_unpublished": true
+    },
+    {
+     "path": "results/prospective_grading/sympy__sympy-15809.no_candidate.json",
+     "sha256": "ce09881d94afc76d3fbe3b2aa4b5fa6f45e579a780e9c65344824dfed5e77c34",
+     "source_remains_private_or_unpublished": true
+    },
+    {
+     "path": "results/prospective_grading/sympy__sympy-16886.association.json",
+     "sha256": "d526ab3beb7956c7f99ce562ad41e0d28a015827e7f669d58875fd7e74af002d",
+     "source_remains_private_or_unpublished": true
+    },
+    {
+     "path": "results/prospective_grading/sympy__sympy-16886.grading.json",
+     "sha256": "75e0d34646c0950555fb658866f0aaf491a601dd75b1f497f30eb311aa543e38",
+     "source_remains_private_or_unpublished": true
+    },
+    {
+     "path": "results/prospective_grading/sympy__sympy-24562.grading.json",
+     "sha256": "1930642ae0ba5955bd5331015dc434a5fd9085b41dc71587cc5e5010b290d626",
+     "source_remains_private_or_unpublished": true
+    }
+   ],
+   "sources_inspected_in_this_phase": true
+  },
+  {
+   "derivative": "evidence/prospective/limitations.json",
+   "derivative_sha256": "4f017f8b2abc10bf10a81063e0eee1182f673ee5ede60cee1f24fca3296a1b6a",
+   "excluded_categories": "held-out test names, official patches, reference solutions, raw evaluator records, unrestricted model responses, credentials, absolute host paths, private evaluator locations, raw repository snapshots, candidate patch bytes, public-test failure identifiers",
+   "fields_retained": "limitation statements only",
+   "note": "source hashes are provenance references to originals that are not published; they are not independent public verification of the originals' contents",
+   "sources": [
+    {
+     "path": "results/prospective_grading/sympy__sympy-16886.grading.json",
+     "sha256": "75e0d34646c0950555fb658866f0aaf491a601dd75b1f497f30eb311aa543e38",
+     "source_remains_private_or_unpublished": true
+    }
+   ],
+   "sources_inspected_in_this_phase": true
+  },
+  {
+   "derivative": "evidence/provenance_exceptions.json",
+   "derivative_sha256": "32d0c363b5ec6658b1d7e7282bceb021036f98918a7d4dc7de12aa7ef68f521a",
+   "excluded_categories": "raw artifacts, host paths, credentials",
+   "fields_retained": "digests, statuses, timestamps and counts only",
+   "note": "provenance exception record; observation of current local state, not a replacement for any historical digest",
+   "sources": [
+    {
+     "path": "results/phase8_1/security_validation.json",
+     "sha256": "67f093bf7ae33f64e917e784b5f3e3ed0592fe1e5fb2dc03da94770f9e9316ba",
+     "source_remains_private_or_unpublished": true
+    },
+    {
+     "path": "results/phase8_1/security_validation_manifest.json",
+     "sha256": "082a1c04dd7fc0ce3e8a5e5927707dadfdbe4ace38e85bb5a50d50eb8aee6718",
+     "source_remains_private_or_unpublished": true
+    }
+   ],
+   "sources_inspected_in_this_phase": true
   }
  ],
  "package": "PatchProof public evidence"

@@ -1,0 +1,65 @@
+{
+ "evidence_class": "LIMITATIONS",
+ "items": [
+  {
+   "detail": "Three distinct cases, four executions; one of two graded unique candidates resolved. No statistical or general repair-accuracy claim.",
+   "id": "L1",
+   "title": "Small sample"
+  },
+  {
+   "detail": "One generation model, one embedding and one rerank model, one temperature.",
+   "id": "L2",
+   "title": "Single model and configuration"
+  },
+  {
+   "detail": "16886-r1 ran before the native-runner and diagnostic-persistence amendments; 24562 and 15809 ran after.",
+   "id": "L3",
+   "title": "Infrastructure amendment after the first original attempt"
+  },
+  {
+   "detail": "Kept separate; the identical patch is graded once and counted once.",
+   "id": "L4",
+   "title": "Exploratory rerun of 16886"
+  },
+  {
+   "detail": "16886-r1 has no persisted verifier funnel; its abstention cause is not inferred from r2.",
+   "id": "L5",
+   "title": "Missing original verifier diagnostics"
+  },
+  {
+   "detail": "No generated specification became a usable oracle (20 of 21 rejected for RULE_NOT_SUPPORTED_BY_EVIDENCE, 1 for IMPLEMENTATION_ONLY_EVIDENCE); required-constraint coverage 0/18, defect-constraint coverage 0/7.",
+   "id": "L6",
+   "title": "Oracle-rule expressivity limitation"
+  },
+  {
+   "detail": "On 15809 the reproducer raised the issue's own exception but the frozen classifier labelled it other_error and the agent abstained. The causal link is a hypothesis, unresolved.",
+   "id": "L7",
+   "title": "Exception-aware reproduction limitation"
+  },
+  {
+   "detail": "15809 ended FAILED_candidate_generated with no candidate; it was not finalized or relabelled.",
+   "id": "L8",
+   "title": "Incomplete 15809 finalization"
+  },
+  {
+   "detail": "ECV evaluated no candidate in any attempt; effectiveness, sensitivity, specificity, false-acceptance rate and mutation improvement are NOT_ESTIMABLE.",
+   "id": "L9",
+   "title": "No prospective ECV verdicts"
+  },
+  {
+   "detail": "8 calls reported no credits; totals are provider-reported lower bounds, not verified charges.",
+   "id": "L10",
+   "title": "Incomplete provider credit reporting"
+  },
+  {
+   "detail": "A separate driver (same adapter and settings) graded the two eligible candidates because the campaign script needed all three cases finalized and would have modified original run directories. Grading is a single local evaluation per candidate with no retries.",
+   "id": "L11",
+   "title": "Grading infrastructure and driver deviation"
+  },
+  {
+   "detail": "HEAD is a merge commit dated 2026-12-07, before the campaign, whose tree equals its first parent's; it changed no frozen artifact. The session-start status snapshot showed an earlier commit, which the reflog does not explain; unresolved and not attributed.",
+   "id": "L12",
+   "title": "Git history discrepancy"
+  }
+ ]
+}

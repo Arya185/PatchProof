@@ -1,0 +1,120 @@
+{
+  "cases": [
+    {
+      "base_commit": "c50643a49811e9fe2f4851adff4313ad46f7325e",
+      "evaluator_record": {
+        "fields_present": [
+          "patch",
+          "test_patch",
+          "FAIL_TO_PASS",
+          "PASS_TO_PASS",
+          "environment_setup_commit",
+          "version",
+          "base_commit",
+          "instance_id"
+        ],
+        "file_mode_octal": "0o600",
+        "record_sha256": "4e4b7d21fa9db3e621451c8c51b6fba653fbec70a2c0a65ec4e23e38244568b8",
+        "stored_outside_repository": true,
+        "values_printed": false
+      },
+      "git_tree": "61d840fb805fe61a7c24b6e13f076c1bcb62aed9",
+      "instance_id": "sympy__sympy-16886",
+      "private_text_hits_in_public_artifacts": 0,
+      "snapshot_files": 1665,
+      "snapshot_has_git_history": false,
+      "snapshot_python_lines": {
+        "meets_threshold_source": true,
+        "meets_threshold_total": true,
+        "method": "Physical lines (newline-delimited, final unterminated line counted) in regular, non-symlink files with suffix .py in the exported snapshot. 'source' excludes files under a 'tests' directory and files named test_*.py or *_tests.py. Non-Python files are not counted. Blank lines are included in 'total' and excluded in 'non_blank'.",
+        "non_blank_python_lines": 500729,
+        "python_files": 1311,
+        "source_python_lines": 429867,
+        "test_python_lines": 182348,
+        "threshold": 50000,
+        "total_python_lines": 612215
+      },
+      "snapshot_read_only": true,
+      "snapshot_sha256": "adfd13b8a5d2c873980b8559284f36c88f3eda4148de7d1da6d1a3e47dfe9a2d"
+    },
+    {
+      "base_commit": "b1cb676cf92dd1a48365b731979833375b188bf2",
+      "evaluator_record": {
+        "fields_present": [
+          "patch",
+          "test_patch",
+          "FAIL_TO_PASS",
+          "PASS_TO_PASS",
+          "environment_setup_commit",
+          "version",
+          "base_commit",
+          "instance_id"
+        ],
+        "file_mode_octal": "0o600",
+        "record_sha256": "8ee1e68ce72d954ced20c340c0961188c5d38a4b942e364cfd2b2101f422a299",
+        "stored_outside_repository": true,
+        "values_printed": false
+      },
+      "git_tree": "c49c6e39e65cf6b3a5463adc3b2b1196996b01ef",
+      "instance_id": "sympy__sympy-24562",
+      "private_text_hits_in_public_artifacts": 0,
+      "snapshot_files": 1944,
+      "snapshot_has_git_history": false,
+      "snapshot_python_lines": {
+        "meets_threshold_source": true,
+        "meets_threshold_total": true,
+        "method": "Physical lines (newline-delimited, final unterminated line counted) in regular, non-symlink files with suffix .py in the exported snapshot. 'source' excludes files under a 'tests' directory and files named test_*.py or *_tests.py. Non-Python files are not counted. Blank lines are included in 'total' and excluded in 'non_blank'.",
+        "non_blank_python_lines": 552959,
+        "python_files": 1505,
+        "source_python_lines": 458326,
+        "test_python_lines": 227085,
+        "threshold": 50000,
+        "total_python_lines": 685411
+      },
+      "snapshot_read_only": true,
+      "snapshot_sha256": "6d3b189ce1a746de019970eb4b854a0b14eb177b1a124af3041f8fccf04ff035"
+    },
+    {
+      "base_commit": "28d913d3cead6c5646307ffa6540b21d65059dfd",
+      "evaluator_record": {
+        "fields_present": [
+          "patch",
+          "test_patch",
+          "FAIL_TO_PASS",
+          "PASS_TO_PASS",
+          "environment_setup_commit",
+          "version",
+          "base_commit",
+          "instance_id"
+        ],
+        "file_mode_octal": "0o600",
+        "record_sha256": "f5ac9fb57903fcc29bbb7eb949020cda2d65fde6fe3657bea0bb9327c28be2b5",
+        "stored_outside_repository": true,
+        "values_printed": false
+      },
+      "git_tree": "18fdb4b49ee254225a9cdbb40e5b39577c9bcf46",
+      "instance_id": "sympy__sympy-15809",
+      "private_text_hits_in_public_artifacts": 0,
+      "snapshot_files": 1657,
+      "snapshot_has_git_history": false,
+      "snapshot_python_lines": {
+        "meets_threshold_source": true,
+        "meets_threshold_total": true,
+        "method": "Physical lines (newline-delimited, final unterminated line counted) in regular, non-symlink files with suffix .py in the exported snapshot. 'source' excludes files under a 'tests' directory and files named test_*.py or *_tests.py. Non-Python files are not counted. Blank lines are included in 'total' and excluded in 'non_blank'.",
+        "non_blank_python_lines": 488250,
+        "python_files": 1308,
+        "source_python_lines": 420915,
+        "test_python_lines": 175907,
+        "threshold": 50000,
+        "total_python_lines": 596822
+      },
+      "snapshot_read_only": true,
+      "snapshot_sha256": "4594edbfc7e811002acd1c0f2be2510966409fa4c7e126ecd84ea375c8d0db22"
+    }
+  ],
+  "disk_free_gib_after": 28.64,
+  "disk_free_gib_before": 29.85,
+  "protocol_version": "prospective-eval-0.9",
+  "public_safe": true,
+  "report_version": "prospective-environment-readiness-1"
+}
