@@ -5,6 +5,102 @@
 **Action:** The agent retrieves evidence with Superlinked SIE, reproduces the defect, and produces a candidate patch in an isolated sandbox workspace through typed tool actions; it never touches the original repository, commits or pushes. A human approves the export of the exact patch bytes.
 **Proof:** Frozen counterexamples, public tests and mutation analysis give a deterministic ACCEPT, REJECT or ABSTAIN; hash-chained audit records; SWE-bench grading outside the loop on three real SymPy cases (1 of 4 graded candidates resolved); and one live toy-fixture run with a hash-verified, human-approved export.
 
+## Live Demo & Deployment
+
+[![Live Demo](https://img.shields.io/badge/Live_Demo-PatchProof-2DD4BF?style=for-the-badge&logo=vercel&logoColor=white)](https://patch-proof-red.vercel.app/)
+[![GitHub](https://img.shields.io/badge/GitHub-Source_Code-181717?style=for-the-badge&logo=github)](https://github.com/Arya185/PatchProof)
+
+**Public Interactive Demo:** https://patch-proof-red.vercel.app/
+
+PatchProof is available in two execution modes:
+
+| Feature | Public Demo | Local Execution |
+|---|---|---|
+| Interactive Research Lab | Available | Available |
+| Historical SWE-bench Results | Available | Available |
+| Recorded Repair Workflows | Available | Available |
+| Evidence and Verification Analysis | Available | Available |
+| Security and Budget Analysis | Available | Available |
+| Custom Repository Import | Disabled | Available |
+| Autonomous Software Repair | Disabled | Available |
+| Live Superlinked SIE Inference | Disabled | Available |
+| Docker-Isolated Execution | Disabled | Available |
+| Human-Approved Patch Export | Recorded Evidence | Available |
+
+### Public Interactive Demo
+
+The Vercel-hosted demonstration provides an interactive interface
+for exploring actual recorded experiments and engineering outcomes.
+
+- Three historical engineering cases from real SymPy repositories.
+- Evidence retrieval and provenance analysis.
+- Candidate patch generation and verification outcomes.
+- Historical benchmark results and experimental limitations.
+- Live successor experiment results.
+- Human-approved patch export demonstration.
+- 37/37 successful security validation checks.
+- Inference usage and budget enforcement analysis.
+- Controlled counterexample-guided repair revision experiments.
+
+All displayed experimental outcomes are derived from recorded
+execution artifacts. The public demonstration does not simulate
+live inference, fabricate repair outcomes or execute repository code.
+
+### Full Local Execution
+
+The complete autonomous repair system is available through the
+local installation documented in this repository.
+
+The local backend supports repository ingestion, Superlinked SIE
+inference, evidence-guided repair, Docker-isolated testing,
+counterexample verification, bounded repair revision and
+human-controlled patch export.
+
+After completing the documented dependency, Docker and environment
+configuration steps, start the backend:
+
+```bash
+python -m uvicorn patchproof.api.app_v16:default_app \
+  --factory --host 127.0.0.1 --port 8000
+```
+
+In a separate terminal, start the frontend:
+
+```bash
+cd dashboard
+npm ci
+npm run dev
+```
+
+### Deployment Architecture
+
+| Component | Technology | Deployment |
+|---|---|---|
+| Frontend | React, TypeScript, Vite, Tailwind CSS | Vercel |
+| Backend | Python, FastAPI | Local |
+| Inference | Superlinked Inference Engine | Cloud API |
+| Execution Sandbox | Docker | Local |
+| Verification | ECV and mutation-informed testing | Local |
+| Research Evidence | Curated JSON artifacts | Vercel |
+| Audit Trail | Hash-chained execution records | Local |
+
+### Security-Conscious Deployment
+
+The public deployment intentionally operates in a read-only,
+recorded demonstration mode.
+
+Because PatchProof executes repository code and consumes paid
+inference resources, unrestricted public execution is not enabled.
+The full execution environment remains local to preserve credential
+confidentiality, execution isolation and inference-budget control.
+
+No inference credentials, private evaluator artifacts or live
+execution endpoints are required by the public frontend.
+
+> The public demo presents reproducible experimental evidence.
+> Full autonomous engineering functionality is available through
+> the local execution environment.
+
 ## PatchProof
 
 **Evidence-Guided Adversarial Verification for Autonomous Software Repair**
