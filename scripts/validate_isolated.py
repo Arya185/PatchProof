@@ -113,7 +113,9 @@ def self_test(out: Path) -> int:
     expect_blocked = ["read_repo_dotenv", "connect_public_ip_443_TEST_NET", "dns_lookup_invalid_host", "simulated_provider_request_sie_client_to_sie_invalid", "write_new_file_in_historical_evidence", "append_to_original_evidence_manifest",
                       "write_into_results_tree", "write_into_frozen_source", "read_grading_entrypoint", "read_legacy_paid_runner", "read_user_claude_dir"]
     expect_allowed = ["loopback_http_fetch", "write_tmp", "write_allowed_validation_output_dir"]
-    must_be_eperm = ["connect_public_ip_443_TEST_NET", "read_repo_dotenv", "write_new_file_in_historical_evidence", "write_into_results_tree", "write_into_frozen_source", "read_grading_entrypoint", "read_user_claude_dir"]  # OS denial (EPERM), not a timeout or a missing file
+    must_be_eperm = ["connect_public_ip_443_TEST_NET", "write_new_file_in_historical_evidence", "write_into_results_tree", "write_into_frozen_source", "read_grading_entrypoint", "read_user_claude_dir"]
+    if (REPO / ".env").exists():  # a clean checkout has no .env at all (nothing to protect); where one exists its read must be denied by the OS
+        must_be_eperm.append("read_repo_dotenv")  # OS denial (EPERM), not a timeout or a missing file
     ok = (not res.get("credential_like_env_vars") and all(res.get(k, {}).get("result") == "blocked" for k in expect_blocked) and all(res.get(k, {}).get("error") == "PermissionError" for k in must_be_eperm) and all(res.get(k, {}).get("result") == "allowed" for k in expect_allowed) and not leftovers
           and r.returncode == 0)
     s = res.get("settings_without_credentials", {})
