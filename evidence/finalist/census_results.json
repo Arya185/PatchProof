@@ -1,0 +1,152 @@
+{
+ "census_version": "ecv-next4-census-1",
+ "common_denominator": {
+  "denominator": 121824,
+  "legacy_prose_matching_lines": 0,
+  "legacy_prose_matching_sentences": 0,
+  "new_parser_accepted_examples": 390,
+  "note": "A legacy prose match consumes one line; an accepted example consumes at least two (prompt + output). The two counts are over different candidate units and are shown against one shared line denominator only for scale; they are not an efficiency or coverage ratio.",
+  "unit": "non-blank docstring lines in non-test modules"
+ },
+ "counts": {
+  "doc_file_examples": {
+   "accepted_by_parser": 33,
+   "accepted_callable_defined_in_same_module": 0,
+   "accepted_rate_of_examples": 0.006927,
+   "eligible_single_call_plain_name": 434,
+   "examples": 4764,
+   "grammar_compatible_arguments": 49,
+   "reject_codes": {
+    "DOC_EXAMPLE_ATTRIBUTE_OR_DYNAMIC_CALLABLE": 280,
+    "DOC_EXAMPLE_COMMENT_OR_DIRECTIVE": 105,
+    "DOC_EXAMPLE_ELLIPSIS_OUTPUT": 1,
+    "DOC_EXAMPLE_KEYWORD_ARGUMENTS_UNSUPPORTED": 50,
+    "DOC_EXAMPLE_MULTILINE_OR_EXTRA_TEXT": 753,
+    "DOC_EXAMPLE_NOT_A_CALL": 501,
+    "DOC_EXAMPLE_NOT_A_SINGLE_EXPRESSION": 66,
+    "DOC_EXAMPLE_NO_EXPLICIT_OUTPUT": 2463,
+    "DOC_EXAMPLE_OVERSIZED": 6,
+    "DOC_EXAMPLE_STARRED_ARGUMENT_UNSUPPORTED": 1,
+    "DOC_EXAMPLE_TOO_MANY_ARGUMENTS": 2,
+    "DOC_EXAMPLE_UNSUPPORTED_ARGUMENT": 385,
+    "DOC_EXAMPLE_UNSUPPORTED_CALLABLE": 103,
+    "DOC_EXAMPLE_UNSUPPORTED_OUTPUT_REPRESENTATION": 2,
+    "DOC_EXAMPLE_UNSUPPORTED_OUTPUT_TYPE": 13
+   },
+   "reject_stage": {
+    "arguments": 385,
+    "call": 937,
+    "expression": 66,
+    "output": 16,
+    "structure": 3327
+   },
+   "single_expression": 1371,
+   "structure_ok_one_prompt_one_output_line": 1437,
+   "with_expected_output": 2203
+  },
+  "doc_file_raw": {
+   "doc_files_scanned": 297,
+   "raw_prompt_lines": 4898,
+   "unparsable_files": 0
+  },
+  "py_docstrings_with_unsplittable_doctest": [],
+  "py_files_excluded_as_tests": 649,
+  "py_files_unparsable": [],
+  "python_docstring_examples": {
+   "accepted_by_parser": 390,
+   "accepted_callable_defined_in_same_module": 332,
+   "accepted_rate_of_examples": 0.013451,
+   "eligible_single_call_plain_name": 3972,
+   "examples": 28994,
+   "grammar_compatible_arguments": 621,
+   "reject_codes": {
+    "DOC_EXAMPLE_ATTRIBUTE_OR_DYNAMIC_CALLABLE": 2790,
+    "DOC_EXAMPLE_COMMENT_OR_DIRECTIVE": 320,
+    "DOC_EXAMPLE_KEYWORD_ARGUMENTS_UNSUPPORTED": 489,
+    "DOC_EXAMPLE_MULTILINE_OR_EXTRA_TEXT": 1476,
+    "DOC_EXAMPLE_NOT_A_CALL": 2797,
+    "DOC_EXAMPLE_NOT_A_SINGLE_EXPRESSION": 189,
+    "DOC_EXAMPLE_NO_EXPLICIT_OUTPUT": 16456,
+    "DOC_EXAMPLE_OVERSIZED": 23,
+    "DOC_EXAMPLE_STARRED_ARGUMENT_UNSUPPORTED": 14,
+    "DOC_EXAMPLE_TOO_MANY_ARGUMENTS": 64,
+    "DOC_EXAMPLE_UNSTABLE_REPRESENTATION": 3,
+    "DOC_EXAMPLE_UNSUPPORTED_ARGUMENT": 3351,
+    "DOC_EXAMPLE_UNSUPPORTED_CALLABLE": 404,
+    "DOC_EXAMPLE_UNSUPPORTED_OUTPUT_REPRESENTATION": 11,
+    "DOC_EXAMPLE_UNSUPPORTED_OUTPUT_TYPE": 217
+   },
+   "reject_stage": {
+    "arguments": 3351,
+    "call": 6558,
+    "expression": 189,
+    "output": 231,
+    "structure": 18275
+   },
+   "single_expression": 10530,
+   "structure_ok_one_prompt_one_output_line": 10719,
+   "with_expected_output": 12241
+  },
+  "raw": {
+   "py_docstring_nonblank_lines": 121824,
+   "py_docstrings": 9255,
+   "py_modules_scanned": 856,
+   "py_modules_with_doctests": 491,
+   "py_source_lines": 455256,
+   "raw_prompt_lines_in_docstrings": 29024,
+   "raw_prompt_lines_in_files": 29105
+  },
+  "snapshot_py_files_total": 1505
+ },
+ "grammar": {
+  "denylist_size": 36,
+  "max_args": 4,
+  "max_depth": 2,
+  "max_int": 1000000000000,
+  "max_list_items": 8,
+  "max_output_chars": 200,
+  "max_source_chars": 256,
+  "max_str": 128
+ },
+ "legacy_prose_rules": {
+  "line": {
+   "candidates": 75336,
+   "form_matched_but_guarded_uncertain": 5,
+   "supported_by_any_rule": 0,
+   "supported_by_rule": {}
+  },
+  "sentence": {
+   "candidates": 46969,
+   "form_matched_but_guarded_uncertain": 6,
+   "supported_by_any_rule": 0,
+   "supported_by_rule": {}
+  },
+  "units": "single spans tested against the six frozen rule matchers (`ecv_next2.rules.RULES`): `line` = stripped non-doctest docstring lines; `sentence` = sentences of re-joined non-doctest paragraphs"
+ },
+ "limitations": [
+  "Static grammar compatibility only: no example was executed, no baseline was run, no output was compared; nothing here shows a documented example is correct, current, applicable to a constraint, or relevant to any defect.",
+  "Accepted does not mean usable: the approved symbol must still resolve in the evidence's module, the constraint must name the symbol, and the baseline must agree (disagreement is quarantined, never a defect oracle).",
+  "`accepted_callable_defined_in_same_module` is a lexical check (top-level public def/class in the same file); it does not prove importability or that the name is the callable the example intends.",
+  "Single snapshot (SymPy 24562) whose documentation is doctest-heavy and symbolic; do not extrapolate to other repositories.",
+  "Whether the retrieval pipeline would select a given example as evidence for a constraint is not measured.",
+  "Earlier preliminary figures (801 modules, 29,133 prompt lines, 823 compilable, 43 prose matches) came from an ad-hoc scan with different unit definitions and file selection; this census supersedes them. Its counts differ (see `counts`), and the 43 prose matches were NOT reproduced: the authoritative frozen matchers accept 0 single lines and 0 sentences here."
+ ],
+ "model_calls": 0,
+ "no_execution": true,
+ "parser_version": "doc-example-parser-1",
+ "result_digest_sha256": "058e9835cdf5082dfd4e6ae64d74ee5b9cdc066e17924dd53cc708b359685ea2",
+ "runtime_seconds": 6.9,
+ "selection_rules": {
+  "docstrings": "module, class, function and async-function docstrings via ast (never imported)",
+  "documentation_files": "*.rst and *.md files (examples split by doctest.DocTestParser)",
+  "example_unit": "complete doctest example = prompt (with continuation lines) + expected output, as split by doctest.DocTestParser",
+  "python_modules": "all *.py under the snapshot except any path with a tests/test/testing directory component, a test_*.py / *_test.py name, or conftest.py (and .git/node_modules/__pycache__)"
+ },
+ "snapshot": {
+  "digest_verified_against": "6d3b189ce1a746de019970eb4b854a0b14eb177b1a124af3041f8fccf04ff035",
+  "file_count": 1944,
+  "path": "workspaces/prospective_0_9/sympy__sympy-24562/snapshot",
+  "sha256": "6d3b189ce1a746de019970eb4b854a0b14eb177b1a124af3041f8fccf04ff035"
+ },
+ "verifier_version": "ecv-next-expressibility-0.4"
+}

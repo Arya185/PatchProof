@@ -1,0 +1,17 @@
+{
+ "files": {
+  "IMPLEMENTATION_SUMMARY.md": "ec61baf776e534860a652036872158b6c6df8b71cc09d1d80d403e0e649a2797",
+  "LIMITATIONS.md": "3fbebcb2ee777e63a844f9b6dcf509a5079a7fe01fd5aad70fe71811c7ee0bab",
+  "ORACLE_GRAMMAR_AND_CAPABILITIES.md": "526d5aed63769ea00354fe1c7e893456475422741cd6f173bb366c17da81c91a",
+  "census_results.json": "4d68988de98661c2d0ce17e9752f60d22dc4418ba44447631b6b64e070e36bcc",
+  "census_summary.md": "4d2c27e8db771e6dca38085b3cd9c83be66ca5950f421964ae3eca4a9edbadbc",
+  "targeted_validation.log": "2aa983532a730a21fe12d85d2f46defa2a9c65ecafeeabd502eaced7bca57d18",
+  "version_manifest_0_4.json": "45cbb17b2f9b973a56091c9e8dd1d39b25ea971fd553699699a71a2f0f81cadf",
+  "version_manifest_0_4.sha256": "5551da3d107e8ed2aa1ce2b11a76afe7c687a210188d3644eb5edb8ee816e7ce"
+ },
+ "manifest": "patchproof-finalist-evidence-1",
+ "note": "separate from evidence/MANIFEST.json (original, untouched)",
+ "original_manifest_sha256": "b66c00236231fca0e2ac57567609d0ffa1d426d54914ab413725d3274fe238d5",
+ "status_doc_sha256": "22e655cb4cc360ca8d0982c94862bc904bfc9204a7222080713d8938c3e8eaca",
+ "version_manifest_sha256": "45cbb17b2f9b973a56091c9e8dd1d39b25ea971fd553699699a71a2f0f81cadf"
+}

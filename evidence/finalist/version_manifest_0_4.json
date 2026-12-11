@@ -1,0 +1,134 @@
+{
+ "budgets": {
+  "correction_rounds": 1,
+  "exec_timeout_s": 60,
+  "max_generation_requests": 2,
+  "mutation_attempts": 4
+ },
+ "capabilities": [
+  "grammar-aware prompt generated from the rule registry",
+  "structured correction feedback covering rule-stage codes (diagnostic only)",
+  "doc_example rule: one literal doctest call + one literal output line from documentation evidence, strict type-exact value comparison in the restricted sandbox",
+  "documentation-example baseline classification: regression coverage only; a baseline divergence is quarantined, never a defect oracle"
+ ],
+ "classification": "DEVELOPMENT-ONLY; explicitly selectable (no default); NOT used in the Phase 8 prospective campaign",
+ "design_provenance": "Design informed by the Phase 8 diagnostic failures (20 of 21 spec rejections at the rule stage); any rerun on the already graded cases is exploratory, not prospective.",
+ "doc_example_parser": {
+  "denylist": [
+   "__import__",
+   "breakpoint",
+   "choice",
+   "compile",
+   "delattr",
+   "dir",
+   "eval",
+   "exec",
+   "exit",
+   "getattr",
+   "globals",
+   "hash",
+   "help",
+   "id",
+   "input",
+   "locals",
+   "now",
+   "open",
+   "popen",
+   "print",
+   "quit",
+   "rand",
+   "randint",
+   "random",
+   "randrange",
+   "sample",
+   "setattr",
+   "shuffle",
+   "sleep",
+   "system",
+   "time",
+   "today",
+   "uuid",
+   "uuid1",
+   "uuid4",
+   "vars"
+  ],
+  "max_args": 4,
+  "max_depth": 2,
+  "max_int": 1000000000000,
+  "max_list_items": 8,
+  "max_output_chars": 200,
+  "max_source_chars": 256,
+  "max_str": 128,
+  "version": "doc-example-parser-1"
+ },
+ "frozen_parent_file_sha256": {
+  "src/patchproof/ecv_next/coverage.py": "4e8d29300d8dcd60eb5d3aed76d14b92da0632a6290f37d35689a910167cfdaf",
+  "src/patchproof/ecv_next/diagnostics.py": "ba2cefc28d1ffdfb568707d5ee3dee78552cd12569288e6845e3771e63158327",
+  "src/patchproof/ecv_next/feedback.py": "ee5372fde5d4ceeb82274dbe1d4be199e975606bab2702265e80c4f6fbf5aeac",
+  "src/patchproof/ecv_next2/analyze2.py": "db5afbc44339319a57dac2f465743f0f01aa3afd4cf69d48ee1f54f34a3ff6e2",
+  "src/patchproof/ecv_next2/execute.py": "5c6260bee7b903869fd9c19057c992af16410b81f65c307161ce09d69f6a343f",
+  "src/patchproof/ecv_next2/grounding.py": "61d39ef27e64563ee82c845f69e1be7c1bc834dc5a1caa9963dd9e32eeebca0c",
+  "src/patchproof/ecv_next2/rules.py": "b7347af366c445abd3ecc53a7649b530be99063499edd5fbf3d73ea410ed28ca",
+  "src/patchproof/ecv_next2/spec2.py": "f4c7d56f5c67f3411326cf90381e08482bffd3b2472c358e0c9a99a4dffc44bb",
+  "src/patchproof/ecv_next2/typed.py": "0a31037403f45d5e3b033a99cb12a985d6dbf533e6651ddad3ab446ece697fb3",
+  "src/patchproof/ecv_next2/typed_runner.py": "90a9ea0398ec2fbd49ec2b68c65210930d5cf7140945245c9f7fbb067917cd2a",
+  "src/patchproof/ecv_next3/controller3.py": "10a8cf7a226125b6b99ceb99a509660d9fc0c674f4dcc99d91b2294850795a84",
+  "src/patchproof/ecv_next3/decision3.py": "eeb60f3fa5e67ee88994a446a24d914833a30c8bd603cc7b014be2be4e258159",
+  "src/patchproof/ecv_next3/fixtures.py": "050e719b0513e09a6b86973ddeb94b70cc1b4ffa78839d14202f52d47be20837",
+  "src/patchproof/ecv_next3/prompt3.py": "8fa10bbaaf72564e6dea7ba6a85c1a4a06c61cd9f07fb757f01355eed444a35b"
+ },
+ "parent_version": "ecv-next-controller-0.3",
+ "parents": {
+  "ecv-next-controller-0.3": "3398446a9e0daaaa21bd5154da4de3559fac2f1002cea089e8053285e5458d64",
+  "ecv-next-diagnostics-0.1": "2d0df59ff3d4d6604f35857a0c6e8453aaf7901e4a5199d35ad234baa7140cdc",
+  "ecv-next-grounding-0.2": "b7934af19a66c3f6d5698edc9e7913b93005cfb5809f0e4459be064b5a4c9d30"
+ },
+ "prompt_hash": "14a831b7b138e29ae46ad5c34852939bab544539a7e18b59deb341d8b05d5792",
+ "prompt_version": "ecv-next-prompt4-0.4",
+ "protocol": "ecv-next-expressibility-0.4",
+ "rule_registry": {
+  "consistency_errors": [],
+  "digest": "98d0fa420592548911c90036759d9e32fa388c49a70cda314b010bc742db7ac1",
+  "rule_ids": [
+   "median_even",
+   "median_odd",
+   "mean_all",
+   "explicit_example",
+   "member_value",
+   "length_equals",
+   "doc_example"
+  ]
+ },
+ "source_sha256": {
+  "__init__.py": "ee534b03028e1af205519a264aad51298a57b9b58246bdc52c67f2fe676bc883",
+  "analyze4.py": "71636ad1beabe017241fd9effa4dbbf5597185065e3210b53e0106e50287f232",
+  "census.py": "9df8573597f5d45a54b3a6b344856740af0c368755dd9d6fa14aee66e56f3678",
+  "controller4.py": "44abb0ddb3a5fd6bc70651811ab625db4c8ebadec68887f65881df8e678c04e1",
+  "docexample.py": "f1d9072514d73339f91d5e91f2e676173b8fb0a3e9b1d640f29e743bb49a544a",
+  "execute4.py": "27f46dea8cd486717317a144a7bd52b1def5c61904a680911e2fa0cd4a54b6dc",
+  "feedback4.py": "b77f0434a6fc12fb6456c55665bef3cb01c961c640b22d1fb91a194ea814bed7",
+  "grounding4.py": "1c68690a701fc95e531fe93eda40ab1788fac67813ff42adba96b0b0d2f29a3f",
+  "prompt4.py": "adb7b2ecf00318acef32d66a24c7250244662b88e9263fc75415187da21d5eef",
+  "registry4.py": "c683ed1c6c39fb827c4ac034649a13ea1bcdb62f61e657f52b25a8d4e1e29868",
+  "typed_runner4.py": "46d01911e36abcac3118080f07dc31bd1677f49fe4397287db32c7c52f65c8b2"
+ },
+ "test_configuration": {
+  "fixtures": "newly constructed benign scripted fixtures; real restricted Docker; never live",
+  "inference": "none",
+  "tests": [
+   "tests/unit/test_ecv_next4.py",
+   "tests/unit/test_ecv_next4_doc.py",
+   "tests/unit/test_ecv_next4_census.py"
+  ]
+ },
+ "unchanged_protections": [
+  "no generation after freeze",
+  "candidate never shown to generator",
+  "frozen suite hash and runner hash checked before candidate evaluation",
+  "NOT_RUN separate from ABSTAIN",
+  "missing mutation evidence prevents ACCEPT",
+  "legacy rules validated by the frozen validate_spec2",
+  "at most one correction round, two generation requests",
+  "no extra model calls in feedback"
+ ]
+}

@@ -1,0 +1,32 @@
+$ ruff check src/patchproof/ecv_next4 tests/unit/test_ecv_next4.py tests/unit/test_ecv_next4_doc.py tests/unit/test_ecv_next4_census.py scripts/census_oracle_expressibility.py
+All checks passed!
+exit=0
+
+$ python -m pytest tests/unit/test_ecv_next4.py tests/unit/test_ecv_next4_doc.py tests/unit/test_ecv_next4_census.py -p no:cacheprovider -q
+........................................................................ [ 58%]
+....................................................                     [100%]
+124 passed in 12.66s
+exit=0
+
+$ python -m pytest tests/unit/test_ecv_next.py tests/unit/test_ecv_next2.py tests/unit/test_ecv_next3.py tests/unit/test_prospective_diagnostics.py -p no:cacheprovider -q
+......................................................................   [100%]
+70 passed in 25.76s
+exit=0
+
+$ python -c from patchproof.ecv_next2 import protocol2; from patchproof.ecv_next3 import protocol3; from patchproof.ecv_next4 import protocol4; import sys; r=[protocol2.verify()['ok'], protocol3.verify()['ok'], protocol4.verify()['ok']]; print(r); sys.exit(0 if all(r) else 1)
+[True, True, True]
+exit=0
+
+protected-artifact comparison: compared 33 entries; differing: [] ; missing: []
+OK  src/patchproof/budget_next/protocol_manifest_0_7.json
+OK  src/patchproof/compat_next/protocol_manifest_0_8.json
+OK  src/patchproof/ecv_next/protocol_manifest_0_1.json
+OK  src/patchproof/ecv_next2/protocol_manifest_0_2.json
+OK  src/patchproof/ecv_next3/protocol_manifest_0_3.json
+OK  src/patchproof/ecv_next4/protocol_manifest_0_4.json
+OK  src/patchproof/product_next/protocol_manifest_0_5.json
+OK  src/patchproof/product_next/protocol_manifest_0_6.json
+OK  src/patchproof/repair_next/protocol_manifest_0_4.json
+exit=0
+$ python scripts/run_prospective_case_v2.py verify-manifest
+exit=0
