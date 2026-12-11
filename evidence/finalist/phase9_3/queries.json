@@ -1,0 +1,769 @@
+{
+ "construction_stats": {
+  "corpus_chunks": 1269,
+  "excluded": {
+   "A:ambiguous_target_sentence_in_multiple_chunks": 3,
+   "A:duplicate_query": 2,
+   "A:length_or_code": 44,
+   "A:over_masked": 16,
+   "B:ambiguous_target_sentence_in_multiple_chunks": 1,
+   "B:no_behavior_sentence": 53,
+   "B:too_short_or_context_dependent": 1,
+   "no_prose_docstring": 148,
+   "not_public_or_split_or_duplicate_or_test": 383
+  },
+  "function_or_method_chunks": 859
+ },
+ "eligible_counts": {
+  "A": 263,
+  "B": 10
+ },
+ "exclusion_rules": [
+  "target must be a public function/method chunk (name not starting with underscore, not a #part split, no folded duplicates, non-test path)",
+  "target docstring must yield a query sentence of 6..240 characters-limited words that contains no doctest prompt, rst directive or code markup",
+  "query text (masked, normalized) must be unique across the query set",
+  "ambiguous target: the normalized query sentence (unmasked) must occur in exactly one corpus chunk",
+  "category B sentence must have >= 8 words, contain a behavior keyword and not start with a pronoun (context-free)",
+  "over-masking: at most 2 masked spans and at least 6 remaining words",
+  "identifier leakage: after masking, no token of the target's full symbol path (name, Class.name, module stem, file path) may remain",
+  "one query per target symbol; category A and B use disjoint targets",
+  "target chunk must exist in the corpus (it is selected from it)"
+ ],
+ "main": [
+  {
+   "category": "A",
+   "label_justification": "the AST definition whose docstring sentence produced the query (exact-target label); no broader semantic relevance is labelled",
+   "qid": "Q01",
+   "query": "Return the standardised (right) coset table of self in H as a list of lists.",
+   "rank_key": "00b50e154f71",
+   "relevant_chunk_ids": [
+    "ch_12ed5337001947c2"
+   ],
+   "relevant_file": "sympy/combinatorics/perm_groups.py",
+   "relevant_span": [
+    887,
+    929
+   ],
+   "target_symbol": "PermutationGroup.coset_table",
+   "unmasked_source_sentence": "Return the standardised (right) coset table of self in H as a list of lists."
+  },
+  {
+   "category": "B",
+   "label_justification": "the AST definition whose docstring sentence produced the query (exact-target label); no broader semantic relevance is labelled",
+   "qid": "Q02",
+   "query": "If symmetric is False a positive integer will be returned, else \\|f\\| will be less than or equal to the LCM of the moduli, and thus f may be negative.",
+   "rank_key": "09b1918d61ce",
+   "relevant_chunk_ids": [
+    "ch_fb4040cf419a3087"
+   ],
+   "relevant_file": "sympy/ntheory/modular.py",
+   "relevant_span": [
+    25,
+    100
+   ],
+   "target_symbol": "crt",
+   "unmasked_source_sentence": "If ``symmetric`` is False a positive integer will be returned, else \\|f\\| will be less than or equal to the LCM of the moduli, and thus f may be negative."
+  },
+  {
+   "category": "A",
+   "label_justification": "the AST definition whose docstring sentence produced the query (exact-target label); no broader semantic relevance is labelled",
+   "qid": "Q03",
+   "query": "The <MASKED> of a permutation is the sum of all subscripts j such that p[j] is greater than p[j+1].",
+   "rank_key": "01707a89df84",
+   "relevant_chunk_ids": [
+    "ch_0390c45fcc1a27f6"
+   ],
+   "relevant_file": "sympy/combinatorics/permutations.py",
+   "relevant_span": [
+    2409,
+    2426
+   ],
+   "target_symbol": "Permutation.index",
+   "unmasked_source_sentence": "The index of a permutation is the sum of all subscripts j such that p[j] is greater than p[j+1]."
+  },
+  {
+   "category": "B",
+   "label_justification": "the AST definition whose docstring sentence produced the query (exact-target label); no broader semantic relevance is labelled",
+   "qid": "Q04",
+   "query": "Returns False if n is definitely composite, and True if n is a \"extra strong\" Lucas probable prime.",
+   "rank_key": "362fe3b4fedd",
+   "relevant_chunk_ids": [
+    "ch_b5b9fe01b369505d"
+   ],
+   "relevant_file": "sympy/ntheory/primetest.py",
+   "relevant_span": [
+    426,
+    496
+   ],
+   "target_symbol": "is_extra_strong_lucas_prp",
+   "unmasked_source_sentence": "Returns False if n is definitely composite, and True if n is a \"extra strong\" Lucas probable prime."
+  },
+  {
+   "category": "A",
+   "label_justification": "the AST definition whose docstring sentence produced the query (exact-target label); no broader semantic relevance is labelled",
+   "qid": "Q05",
+   "query": "Scalar multiplication of a point in Montgomery form using Montgomery Ladder Algorithm.",
+   "rank_key": "0186d0b87e49",
+   "relevant_chunk_ids": [
+    "ch_3fd187ef8f4a23d8"
+   ],
+   "relevant_file": "sympy/ntheory/ecm.py",
+   "relevant_span": [
+    119,
+    151
+   ],
+   "target_symbol": "Point.mont_ladder",
+   "unmasked_source_sentence": "Scalar multiplication of a point in Montgomery form using Montgomery Ladder Algorithm."
+  },
+  {
+   "category": "B",
+   "label_justification": "the AST definition whose docstring sentence produced the query (exact-target label); no broader semantic relevance is labelled",
+   "qid": "Q06",
+   "query": "If generator is True an unordered generator is returned.",
+   "rank_key": "578736a1766c",
+   "relevant_chunk_ids": [
+    "ch_793eb3f3af958654"
+   ],
+   "relevant_file": "sympy/ntheory/factor_.py",
+   "relevant_span": [
+    1830,
+    1865
+   ],
+   "target_symbol": "antidivisors",
+   "unmasked_source_sentence": "If generator is True an unordered generator is returned."
+  },
+  {
+   "category": "A",
+   "label_justification": "the AST definition whose docstring sentence produced the query (exact-target label); no broader semantic relevance is labelled",
+   "qid": "Q07",
+   "query": "Return the subgroup of the domain that is the inverse image of the subgroup H of the homomorphism image",
+   "rank_key": "01e803c5cebd",
+   "relevant_chunk_ids": [
+    "ch_48c229abe6647c22"
+   ],
+   "relevant_file": "sympy/combinatorics/homomorphisms.py",
+   "relevant_span": [
+    248,
+    267
+   ],
+   "target_symbol": "GroupHomomorphism.invert_subgroup",
+   "unmasked_source_sentence": "Return the subgroup of the domain that is the inverse image of the subgroup ``H`` of the homomorphism image"
+  },
+  {
+   "category": "B",
+   "label_justification": "the AST definition whose docstring sentence produced the query (exact-target label); no broader semantic relevance is labelled",
+   "qid": "Q08",
+   "query": "<MASKED> is the inverse operation of coset_rank if 0 <= rank < order; otherwise it returns None.",
+   "rank_key": "5ab77875ff05",
+   "relevant_chunk_ids": [
+    "ch_d34f3fae96cdd0c9"
+   ],
+   "relevant_file": "sympy/combinatorics/perm_groups.py",
+   "relevant_span": [
+    1312,
+    1334
+   ],
+   "target_symbol": "PermutationGroup.coset_unrank",
+   "unmasked_source_sentence": "coset_unrank is the inverse operation of coset_rank if 0 <= rank < order; otherwise it returns None."
+  },
+  {
+   "category": "A",
+   "label_justification": "the AST definition whose docstring sentence produced the query (exact-target label); no broader semantic relevance is labelled",
+   "qid": "Q09",
+   "query": "Checks if the elements are commuting.",
+   "rank_key": "02f5103b7988",
+   "relevant_chunk_ids": [
+    "ch_2287791d9f658c20"
+   ],
+   "relevant_file": "sympy/combinatorics/permutations.py",
+   "relevant_span": [
+    1381,
+    1399
+   ],
+   "target_symbol": "Permutation.commutes_with",
+   "unmasked_source_sentence": "Checks if the elements are commuting."
+  },
+  {
+   "category": "B",
+   "label_justification": "the AST definition whose docstring sentence produced the query (exact-target label); no broader semantic relevance is labelled",
+   "qid": "Q10",
+   "query": "If base, gens is a minimal BSGS return it; else return a minimal BSGS if it fails in finding one, it returns None",
+   "rank_key": "65beb24fd2f0",
+   "relevant_chunk_ids": [
+    "ch_1888dfc43d715bc5"
+   ],
+   "relevant_file": "sympy/combinatorics/tensor_can.py",
+   "relevant_span": [
+    1007,
+    1032
+   ],
+   "target_symbol": "get_minimal_bsgs",
+   "unmasked_source_sentence": "If base, gens is a minimal BSGS return it; else return a minimal BSGS if it fails in finding one, it returns None"
+  },
+  {
+   "category": "A",
+   "label_justification": "the AST definition whose docstring sentence produced the query (exact-target label); no broader semantic relevance is labelled",
+   "qid": "Q11",
+   "query": "Compute the value of the sieve polynomial at point x.",
+   "rank_key": "049602ac679e",
+   "relevant_chunk_ids": [
+    "ch_63f019f6523251c8"
+   ],
+   "relevant_file": "sympy/ntheory/qs.py",
+   "relevant_span": [
+    33,
+    46
+   ],
+   "target_symbol": "SievePolynomial.eval",
+   "unmasked_source_sentence": "Compute the value of the sieve polynomial at point x."
+  },
+  {
+   "category": "B",
+   "label_justification": "the AST definition whose docstring sentence produced the query (exact-target label); no broader semantic relevance is labelled",
+   "qid": "Q12",
+   "query": "According to the structure theorem for finite abelian groups ([1]), every finite abelian group can be written as the direct product of finitely many cyclic groups.",
+   "rank_key": "a3cd1334b425",
+   "relevant_chunk_ids": [
+    "ch_1e03e94221a65be5"
+   ],
+   "relevant_file": "sympy/combinatorics/named_groups.py",
+   "relevant_span": [
+    8,
+    53
+   ],
+   "target_symbol": "AbelianGroup",
+   "unmasked_source_sentence": "According to the structure theorem for finite abelian groups ([1]), every finite abelian group can be written as the direct product of finitely many cyclic groups."
+  },
+  {
+   "category": "A",
+   "label_justification": "the AST definition whose docstring sentence produced the query (exact-target label); no broader semantic relevance is labelled",
+   "qid": "Q13",
+   "query": "Return the number of possible trees of this Prufer object.",
+   "rank_key": "04a60120181a",
+   "relevant_chunk_ids": [
+    "ch_5b5f4bccd71736d7"
+   ],
+   "relevant_file": "sympy/combinatorics/prufer.py",
+   "relevant_span": [
+    124,
+    141
+   ],
+   "target_symbol": "Prufer.size",
+   "unmasked_source_sentence": "Return the number of possible trees of this Prufer object."
+  },
+  {
+   "category": "B",
+   "label_justification": "the AST definition whose docstring sentence produced the query (exact-target label); no broader semantic relevance is labelled",
+   "qid": "Q14",
+   "query": "G is normal in gr if for each g2 in G, g1 in gr, g = g1g2g1-1 belongs to G It is sufficient to check this for each g1 in gr.generators and g2 in G.generators.",
+   "rank_key": "d38c6ef1e2d7",
+   "relevant_chunk_ids": [
+    "ch_53df66f465ebaabd"
+   ],
+   "relevant_file": "sympy/combinatorics/perm_groups.py",
+   "relevant_span": [
+    2086,
+    2130
+   ],
+   "target_symbol": "PermutationGroup.is_normal",
+   "unmasked_source_sentence": "G is normal in gr if for each g2 in G, g1 in gr, ``g = g1*g2*g1**-1`` belongs to G It is sufficient to check this for each g1 in gr.generators and g2 in G.generators."
+  },
+  {
+   "category": "A",
+   "label_justification": "the AST definition whose docstring sentence produced the query (exact-target label); no broader semantic relevance is labelled",
+   "qid": "Q15",
+   "query": "Direct products of the generators gens1 and gens2.",
+   "rank_key": "04c585260790",
+   "relevant_chunk_ids": [
+    "ch_72239c3fd71299c4"
+   ],
+   "relevant_file": "sympy/combinatorics/tensor_can.py",
+   "relevant_span": [
+    858,
+    892
+   ],
+   "target_symbol": "perm_af_direct_product",
+   "unmasked_source_sentence": "Direct products of the generators gens1 and gens2."
+  },
+  {
+   "category": "B",
+   "label_justification": "the AST definition whose docstring sentence produced the query (exact-target label); no broader semantic relevance is labelled",
+   "qid": "Q16",
+   "query": "When the permutation is raised to the power of its <MASKED> it equals the identity permutation.",
+   "rank_key": "d849226312cd",
+   "relevant_chunk_ids": [
+    "ch_5036561081029ef1"
+   ],
+   "relevant_file": "sympy/combinatorics/permutations.py",
+   "relevant_span": [
+    2311,
+    2336
+   ],
+   "target_symbol": "Permutation.order",
+   "unmasked_source_sentence": "When the permutation is raised to the power of its order it equals the identity permutation."
+  },
+  {
+   "category": "A",
+   "label_justification": "the AST definition whose docstring sentence produced the query (exact-target label); no broader semantic relevance is labelled",
+   "qid": "Q17",
+   "query": "Return the <MASKED> generated by gens using the Reidemeister-Schreier algorithm homomorphism -- When set to True, return a dictionary containing the images of the presentation generators in the original group.",
+   "rank_key": "07b4abf8b782",
+   "relevant_chunk_ids": [
+    "ch_ad77b1f5b2241e1f"
+   ],
+   "relevant_file": "sympy/combinatorics/fp_groups.py",
+   "relevant_span": [
+    123,
+    159
+   ],
+   "target_symbol": "FpGroup.subgroup",
+   "unmasked_source_sentence": "Return the subgroup generated by `gens` using the Reidemeister-Schreier algorithm homomorphism -- When set to True, return a dictionary containing the images of the presentation generators in the original group."
+  },
+  {
+   "category": "B",
+   "label_justification": "the AST definition whose docstring sentence produced the query (exact-target label); no broader semantic relevance is labelled",
+   "qid": "Q18",
+   "query": "If the codomain is an FpGroup, the inverse for equal elements might not always be the same unless the FpGroup's rewriting system is confluent.",
+   "rank_key": "d90247f99c74",
+   "relevant_chunk_ids": [
+    "ch_d67ae1eff6b92cc6"
+   ],
+   "relevant_file": "sympy/combinatorics/homomorphisms.py",
+   "relevant_span": [
+    63,
+    107
+   ],
+   "target_symbol": "GroupHomomorphism.invert",
+   "unmasked_source_sentence": "If the codomain is an FpGroup, the inverse for equal elements might not always be the same unless the FpGroup's rewriting system is confluent."
+  },
+  {
+   "category": "A",
+   "label_justification": "the AST definition whose docstring sentence produced the query (exact-target label); no broader semantic relevance is labelled",
+   "qid": "Q19",
+   "query": "Gives the <MASKED> of the permutation needed to place the elements of the permutation in canonical order.",
+   "rank_key": "088984124e88",
+   "relevant_chunk_ids": [
+    "ch_3764e1c5cdf5efc7"
+   ],
+   "relevant_file": "sympy/combinatorics/permutations.py",
+   "relevant_span": [
+    2280,
+    2309
+   ],
+   "target_symbol": "Permutation.signature",
+   "unmasked_source_sentence": "Gives the signature of the permutation needed to place the elements of the permutation in canonical order."
+  },
+  {
+   "category": "A",
+   "label_justification": "the AST definition whose docstring sentence produced the query (exact-target label); no broader semantic relevance is labelled",
+   "qid": "Q20",
+   "query": "Return the exponent vector for induced pcgs.",
+   "rank_key": "08a6a74b8691",
+   "relevant_chunk_ids": [
+    "ch_0ec35f03240eb67b"
+   ],
+   "relevant_file": "sympy/combinatorics/pc_groups.py",
+   "relevant_span": [
+    693,
+    709
+   ],
+   "target_symbol": "Collector.constructive_membership_test",
+   "unmasked_source_sentence": "Return the exponent vector for induced pcgs."
+  },
+  {
+   "category": "A",
+   "label_justification": "the AST definition whose docstring sentence produced the query (exact-target label); no broader semantic relevance is labelled",
+   "qid": "Q21",
+   "query": "Gives the unranked restricted growth string for a given superset size.",
+   "rank_key": "09b0d8927822",
+   "relevant_chunk_ids": [
+    "ch_336ac6c52a9c39f5"
+   ],
+   "relevant_file": "sympy/combinatorics/partitions.py",
+   "relevant_span": [
+    690,
+    722
+   ],
+   "target_symbol": "RGS_unrank",
+   "unmasked_source_sentence": "Gives the unranked restricted growth string for a given superset size."
+  },
+  {
+   "category": "A",
+   "label_justification": "the AST definition whose docstring sentence produced the query (exact-target label); no broader semantic relevance is labelled",
+   "qid": "Q22",
+   "query": "Replace each subword from the dictionary words by words[subword].",
+   "rank_key": "0a47330167b4",
+   "relevant_chunk_ids": [
+    "ch_0fc058943e9e0b24"
+   ],
+   "relevant_file": "sympy/combinatorics/free_groups.py",
+   "relevant_span": [
+    598,
+    622
+   ],
+   "target_symbol": "FreeGroupElement.eliminate_words",
+   "unmasked_source_sentence": "Replace each subword from the dictionary `words` by words[subword]."
+  },
+  {
+   "category": "A",
+   "label_justification": "the AST definition whose docstring sentence produced the query (exact-target label); no broader semantic relevance is labelled",
+   "qid": "Q23",
+   "query": "Removes the non-live cosets from the coset table, described on pg. 167 [1].",
+   "rank_key": "0a640bfb6d72",
+   "relevant_chunk_ids": [
+    "ch_65a18b05b015c49f"
+   ],
+   "relevant_file": "sympy/combinatorics/coset_table.py",
+   "relevant_span": [
+    801,
+    827
+   ],
+   "target_symbol": "CosetTable.compress",
+   "unmasked_source_sentence": "Removes the non-live cosets from the coset table, described on pg. 167 [1]."
+  },
+  {
+   "category": "A",
+   "label_justification": "the AST definition whose docstring sentence produced the query (exact-target label); no broader semantic relevance is labelled",
+   "qid": "Q24",
+   "query": "Return <MASKED> as a sorted list of lists.",
+   "rank_key": "0bd57be66754",
+   "relevant_chunk_ids": [
+    "ch_c2a0619e739ee7f1"
+   ],
+   "relevant_file": "sympy/combinatorics/partitions.py",
+   "relevant_span": [
+    120,
+    134
+   ],
+   "target_symbol": "Partition.partition",
+   "unmasked_source_sentence": "Return partition as a sorted list of lists."
+  },
+  {
+   "category": "A",
+   "label_justification": "the AST definition whose docstring sentence produced the query (exact-target label); no broader semantic relevance is labelled",
+   "qid": "Q25",
+   "query": "Solves the problem of trying out each individual possibility for \\alpha^x.",
+   "rank_key": "0bf87b25ad72",
+   "relevant_chunk_ids": [
+    "ch_0958e909a79bfadb"
+   ],
+   "relevant_file": "sympy/combinatorics/fp_groups.py",
+   "relevant_span": [
+    805,
+    825
+   ],
+   "target_symbol": "try_descendant",
+   "unmasked_source_sentence": "Solves the problem of trying out each individual possibility for `\\alpha^x."
+  },
+  {
+   "category": "A",
+   "label_justification": "the AST definition whose docstring sentence produced the query (exact-target label); no broader semantic relevance is labelled",
+   "qid": "Q26",
+   "query": "Return a chain of stabilizers relative to a base and strong generating set.",
+   "rank_key": "0c09417a302f",
+   "relevant_chunk_ids": [
+    "ch_504673b2fd947585"
+   ],
+   "relevant_file": "sympy/combinatorics/perm_groups.py",
+   "relevant_span": [
+    641,
+    688
+   ],
+   "target_symbol": "PermutationGroup.basic_stabilizers",
+   "unmasked_source_sentence": "Return a chain of stabilizers relative to a base and strong generating set."
+  },
+  {
+   "category": "A",
+   "label_justification": "the AST definition whose docstring sentence produced the query (exact-target label); no broader semantic relevance is labelled",
+   "qid": "Q27",
+   "query": "other~self, self and other have _array_form",
+   "rank_key": "0c6bab9c8526",
+   "relevant_chunk_ids": [
+    "ch_e3a913fc299282ec"
+   ],
+   "relevant_file": "sympy/combinatorics/permutations.py",
+   "relevant_span": [
+    1303,
+    1309
+   ],
+   "target_symbol": "Permutation.mul_inv",
+   "unmasked_source_sentence": "other*~self, self and other have _array_form"
+  },
+  {
+   "category": "A",
+   "label_justification": "the AST definition whose docstring sentence produced the query (exact-target label); no broader semantic relevance is labelled",
+   "qid": "Q28",
+   "query": "Return the cycle structure of the permutation as a dictionary indicating the multiplicity of each cycle length.",
+   "rank_key": "0c7b78e98f08",
+   "relevant_chunk_ids": [
+    "ch_75440432035cdeb4"
+   ],
+   "relevant_file": "sympy/combinatorics/permutations.py",
+   "relevant_span": [
+    2359,
+    2384
+   ],
+   "target_symbol": "Permutation.cycle_structure",
+   "unmasked_source_sentence": "Return the cycle structure of the permutation as a dictionary indicating the multiplicity of each cycle length."
+  },
+  {
+   "category": "A",
+   "label_justification": "the AST definition whose docstring sentence produced the query (exact-target label); no broader semantic relevance is labelled",
+   "qid": "Q29",
+   "query": "Generates the <MASKED> group of order 2n, Dn.",
+   "rank_key": "0d9ebd18215f",
+   "relevant_chunk_ids": [
+    "ch_05f3de00e60987a8"
+   ],
+   "relevant_file": "sympy/combinatorics/generators.py",
+   "relevant_span": [
+    62,
+    95
+   ],
+   "target_symbol": "dihedral",
+   "unmasked_source_sentence": "Generates the dihedral group of order 2n, Dn."
+  },
+  {
+   "category": "A",
+   "label_justification": "the AST definition whose docstring sentence produced the query (exact-target label); no broader semantic relevance is labelled",
+   "qid": "Q30",
+   "query": "Return the exponent vector of length equal to the length of polycyclic generating sequence.",
+   "rank_key": "0fcacb0002ae",
+   "relevant_chunk_ids": [
+    "ch_bd1cec13b1fbd9d8"
+   ],
+   "relevant_file": "sympy/combinatorics/pc_groups.py",
+   "relevant_span": [
+    507,
+    574
+   ],
+   "target_symbol": "Collector.exponent_vector",
+   "unmasked_source_sentence": "Return the exponent vector of length equal to the length of polycyclic generating sequence."
+  },
+  {
+   "category": "A",
+   "label_justification": "the AST definition whose docstring sentence produced the query (exact-target label); no broader semantic relevance is labelled",
+   "qid": "Q31",
+   "query": "Compute the coset representative of a given coset.",
+   "rank_key": "10fe797b2fdc",
+   "relevant_chunk_ids": [
+    "ch_1d155a055d2498e8"
+   ],
+   "relevant_file": "sympy/combinatorics/coset_table.py",
+   "relevant_span": [
+    842,
+    870
+   ],
+   "target_symbol": "CosetTable.coset_representative",
+   "unmasked_source_sentence": "Compute the coset representative of a given coset."
+  },
+  {
+   "category": "A",
+   "label_justification": "the AST definition whose docstring sentence produced the query (exact-target label); no broader semantic relevance is labelled",
+   "qid": "Q32",
+   "query": "Please see the docstring for factorint for detailed explanations and examples of the following keywords:",
+   "rank_key": "119ca3e8ab2a",
+   "relevant_chunk_ids": [
+    "ch_8fa1536f224863cc"
+   ],
+   "relevant_file": "sympy/ntheory/factor_.py",
+   "relevant_span": [
+    1459,
+    1517
+   ],
+   "target_symbol": "factorrat",
+   "unmasked_source_sentence": "Please see the docstring for ``factorint`` for detailed explanations and examples of the following keywords:"
+  },
+  {
+   "category": "A",
+   "label_justification": "the AST definition whose docstring sentence produced the query (exact-target label); no broader semantic relevance is labelled",
+   "qid": "Q33",
+   "query": "Return the <MASKED> of self, ordered according to lowest element in each orbit.",
+   "rank_key": "1295fa28fcc6",
+   "relevant_chunk_ids": [
+    "ch_bc9c71e21eabd35b"
+   ],
+   "relevant_file": "sympy/combinatorics/perm_groups.py",
+   "relevant_span": [
+    2930,
+    2944
+   ],
+   "target_symbol": "PermutationGroup.orbits",
+   "unmasked_source_sentence": "Return the orbits of ``self``, ordered according to lowest element in each orbit."
+  },
+  {
+   "category": "A",
+   "label_justification": "the AST definition whose docstring sentence produced the query (exact-target label); no broader semantic relevance is labelled",
+   "qid": "Q34",
+   "query": "Introduce a new set of symbols y \\in Y that correspond to the generators of the subgroup.",
+   "rank_key": "14a385dfedf5",
+   "relevant_chunk_ids": [
+    "ch_4bb5c13a6bc4f773"
+   ],
+   "relevant_file": "sympy/combinatorics/coset_table.py",
+   "relevant_span": [
+    1162,
+    1195
+   ],
+   "target_symbol": "modified_coset_enumeration_r",
+   "unmasked_source_sentence": "Introduce a new set of symbols y \\in Y that correspond to the generators of the subgroup."
+  },
+  {
+   "category": "A",
+   "label_justification": "the AST definition whose docstring sentence produced the query (exact-target label); no broader semantic relevance is labelled",
+   "qid": "Q35",
+   "query": "<MASKED> computes the total number of restricted growth strings possible for a superset of size m.",
+   "rank_key": "16574ae0f95b",
+   "relevant_chunk_ids": [
+    "ch_98a5aa073d761a28"
+   ],
+   "relevant_file": "sympy/combinatorics/partitions.py",
+   "relevant_span": [
+    653,
+    687
+   ],
+   "target_symbol": "RGS_enum",
+   "unmasked_source_sentence": "RGS_enum computes the total number of restricted growth strings possible for a superset of size m."
+  },
+  {
+   "category": "A",
+   "label_justification": "the AST definition whose docstring sentence produced the query (exact-target label); no broader semantic relevance is labelled",
+   "qid": "Q36",
+   "query": "<MASKED> two points self and Q where diff = self - Q.",
+   "rank_key": "16a9edc282dd",
+   "relevant_chunk_ids": [
+    "ch_d2f45fd68ca940d0"
+   ],
+   "relevant_file": "sympy/ntheory/ecm.py",
+   "relevant_span": [
+    59,
+    94
+   ],
+   "target_symbol": "Point.add",
+   "unmasked_source_sentence": "Add two points self and Q where diff = self - Q."
+  },
+  {
+   "category": "A",
+   "label_justification": "the AST definition whose docstring sentence produced the query (exact-target label); no broader semantic relevance is labelled",
+   "qid": "Q37",
+   "query": "This technique eliminates one generator at a time.",
+   "rank_key": "16f0498ecddc",
+   "relevant_chunk_ids": [
+    "ch_4c645afab033cc91"
+   ],
+   "relevant_file": "sympy/combinatorics/fp_groups.py",
+   "relevant_span": [
+    1245,
+    1283
+   ],
+   "target_symbol": "elimination_technique_2",
+   "unmasked_source_sentence": "This technique eliminates one generator at a time."
+  },
+  {
+   "category": "A",
+   "label_justification": "the AST definition whose docstring sentence produced the query (exact-target label); no broader semantic relevance is labelled",
+   "qid": "Q38",
+   "query": "Instantiate a state object and stores it in the 'states' dictionary.",
+   "rank_key": "171201dc6079",
+   "relevant_chunk_ids": [
+    "ch_57c8aa0d935bd00c"
+   ],
+   "relevant_file": "sympy/combinatorics/rewritingsystem_fsm.py",
+   "relevant_span": [
+    46,
+    57
+   ],
+   "target_symbol": "StateMachine.add_state",
+   "unmasked_source_sentence": "Instantiate a state object and stores it in the 'states' dictionary."
+  },
+  {
+   "category": "A",
+   "label_justification": "the AST definition whose docstring sentence produced the query (exact-target label); no broader semantic relevance is labelled",
+   "qid": "Q39",
+   "query": "Processes the deductions that have been pushed onto deduction_stack, described on Pg. 166 [1] and is used in coset-table based enumeration.",
+   "rank_key": "171518dceeea",
+   "relevant_chunk_ids": [
+    "ch_f9d749d4ab39a3bb"
+   ],
+   "relevant_file": "sympy/combinatorics/coset_table.py",
+   "relevant_span": [
+    673,
+    703
+   ],
+   "target_symbol": "CosetTable.process_deductions",
+   "unmasked_source_sentence": "Processes the deductions that have been pushed onto ``deduction_stack``, described on Pg. 166 [1] and is used in coset-table based enumeration."
+  },
+  {
+   "category": "A",
+   "label_justification": "the AST definition whose docstring sentence produced the query (exact-target label); no broader semantic relevance is labelled",
+   "qid": "Q40",
+   "query": "Calculate <MASKED> (n, t) = core_t(n) of a positive integer n",
+   "rank_key": "1861a1495fce",
+   "relevant_chunk_ids": [
+    "ch_f556d7970c1d26dc"
+   ],
+   "relevant_file": "sympy/ntheory/factor_.py",
+   "relevant_span": [
+    2132,
+    2196
+   ],
+   "target_symbol": "core",
+   "unmasked_source_sentence": "Calculate core(n, t) = `core_t(n)` of a positive integer n"
+  }
+ ],
+ "ordering": "main set interleaves category A and B (A,B,A,B,...) in seeded hash order; the first N queries form the nested subsets 8 < 16 < 24 < 40; pilot queries are the last two A and last B in hash order and are excluded from main",
+ "pilot": [
+  {
+   "category": "A",
+   "label_justification": "the AST definition whose docstring sentence produced the query (exact-target label); no broader semantic relevance is labelled",
+   "qid": "P1",
+   "query": "The minimum element moved by the permutation.",
+   "rank_key": "fff217df2e35",
+   "relevant_chunk_ids": [
+    "ch_9fbdcc0d393c73eb"
+   ],
+   "relevant_file": "sympy/combinatorics/permutations.py",
+   "relevant_span": [
+    2147,
+    2169
+   ],
+   "target_symbol": "Permutation.min",
+   "unmasked_source_sentence": "The minimum element moved by the permutation."
+  },
+  {
+   "category": "A",
+   "label_justification": "the AST definition whose docstring sentence produced the query (exact-target label); no broader semantic relevance is labelled",
+   "qid": "P2",
+   "query": "The maximum element moved by the permutation.",
+   "rank_key": "ffa3be1dbd63",
+   "relevant_chunk_ids": [
+    "ch_d86785e5e9f96654"
+   ],
+   "relevant_file": "sympy/combinatorics/permutations.py",
+   "relevant_span": [
+    2123,
+    2145
+   ],
+   "target_symbol": "Permutation.max",
+   "unmasked_source_sentence": "The maximum element moved by the permutation."
+  },
+  {
+   "category": "B",
+   "label_justification": "the AST definition whose docstring sentence produced the query (exact-target label); no broader semantic relevance is labelled",
+   "qid": "P3",
+   "query": "If g does not belong to the group it returns None.",
+   "rank_key": "de872392fa83",
+   "relevant_chunk_ids": [
+    "ch_1303ce4f9112ff25"
+   ],
+   "relevant_file": "sympy/combinatorics/perm_groups.py",
+   "relevant_span": [
+    1265,
+    1310
+   ],
+   "target_symbol": "PermutationGroup.coset_rank",
+   "unmasked_source_sentence": "If ``g`` does not belong to the group it returns None."
+  }
+ ],
+ "seed": 93
+}

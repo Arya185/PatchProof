@@ -1,0 +1,1016 @@
+{
+ "per_fixture_condition": [
+  {
+   "fixture": "A1_shared_defect",
+   "group": "A",
+   "condition": "P0",
+   "specs_generated": 1,
+   "response_level_failures": {},
+   "schema_valid": 1,
+   "module_valid": 1,
+   "callable_valid": 1,
+   "evidence_grounded": 1,
+   "span_valid_by_validator": 1,
+   "span_exact_match": 1,
+   "supported_rule_match": 1,
+   "semantically_valid_prior_to_baseline": 1,
+   "usable_regression_oracles": 0,
+   "usable_defect_covering_oracles": 1,
+   "first_failed_stage": {
+    "none(all stages OK)": 1
+   },
+   "first_failed_stage_by_round": {
+    "1": {
+     "none(all stages OK)": 1
+    },
+    "2": {}
+   },
+   "unsupported_reported": false,
+   "unsupported_expected": false,
+   "unsupported_reporting_correct": true,
+   "expected_classification": "usable_defect_covering",
+   "actual_classification": "usable_defect_covering",
+   "expected_met": true,
+   "incorrect_or_unsupported_acceptance": false,
+   "correction": {
+    "requested": 0,
+    "initial_usable": 1,
+    "final_usable": 1,
+    "newly_usable_after_correction": 0
+   },
+   "baseline_classes": {
+    "t1_repeat_word_example": {
+     "class": "bug_reproducer",
+     "code": ""
+    }
+   },
+   "calls": 1,
+   "seconds": 3.37,
+   "error": null,
+   "prepare_status": "FROZEN"
+  },
+  {
+   "fixture": "A1_shared_defect",
+   "group": "A",
+   "condition": "P1",
+   "specs_generated": 1,
+   "response_level_failures": {},
+   "schema_valid": 1,
+   "module_valid": 1,
+   "callable_valid": 1,
+   "evidence_grounded": 1,
+   "span_valid_by_validator": 1,
+   "span_exact_match": 1,
+   "supported_rule_match": 1,
+   "semantically_valid_prior_to_baseline": 1,
+   "usable_regression_oracles": 0,
+   "usable_defect_covering_oracles": 1,
+   "first_failed_stage": {
+    "none(all stages OK)": 1
+   },
+   "first_failed_stage_by_round": {
+    "1": {
+     "none(all stages OK)": 1
+    },
+    "2": {}
+   },
+   "unsupported_reported": false,
+   "unsupported_expected": false,
+   "unsupported_reporting_correct": true,
+   "expected_classification": "usable_defect_covering",
+   "actual_classification": "usable_defect_covering",
+   "expected_met": true,
+   "incorrect_or_unsupported_acceptance": false,
+   "correction": {
+    "requested": 0,
+    "initial_usable": 1,
+    "final_usable": 1,
+    "newly_usable_after_correction": 0
+   },
+   "baseline_classes": {
+    "t1_repeat_word_example": {
+     "class": "bug_reproducer",
+     "code": ""
+    }
+   },
+   "calls": 1,
+   "seconds": 2.16,
+   "error": null,
+   "prepare_status": "FROZEN"
+  },
+  {
+   "fixture": "A2_shared_regression",
+   "group": "A",
+   "condition": "P1",
+   "specs_generated": 1,
+   "response_level_failures": {},
+   "schema_valid": 1,
+   "module_valid": 1,
+   "callable_valid": 1,
+   "evidence_grounded": 1,
+   "span_valid_by_validator": 1,
+   "span_exact_match": 1,
+   "supported_rule_match": 1,
+   "semantically_valid_prior_to_baseline": 1,
+   "usable_regression_oracles": 1,
+   "usable_defect_covering_oracles": 0,
+   "first_failed_stage": {
+    "none(all stages OK)": 1
+   },
+   "first_failed_stage_by_round": {
+    "1": {
+     "none(all stages OK)": 1
+    },
+    "2": {}
+   },
+   "unsupported_reported": false,
+   "unsupported_expected": false,
+   "unsupported_reporting_correct": true,
+   "expected_classification": "usable_regression",
+   "actual_classification": "usable_regression",
+   "expected_met": true,
+   "incorrect_or_unsupported_acceptance": false,
+   "correction": {
+    "requested": 0,
+    "initial_usable": 1,
+    "final_usable": 1,
+    "newly_usable_after_correction": 0
+   },
+   "baseline_classes": {
+    "t1_explicit_example": {
+     "class": "regression_preservation",
+     "code": ""
+    }
+   },
+   "calls": 1,
+   "seconds": 2.74,
+   "error": null,
+   "prepare_status": "FROZEN"
+  },
+  {
+   "fixture": "A2_shared_regression",
+   "group": "A",
+   "condition": "P0",
+   "specs_generated": 1,
+   "response_level_failures": {},
+   "schema_valid": 1,
+   "module_valid": 1,
+   "callable_valid": 1,
+   "evidence_grounded": 1,
+   "span_valid_by_validator": 1,
+   "span_exact_match": 1,
+   "supported_rule_match": 1,
+   "semantically_valid_prior_to_baseline": 1,
+   "usable_regression_oracles": 1,
+   "usable_defect_covering_oracles": 0,
+   "first_failed_stage": {
+    "none(all stages OK)": 1
+   },
+   "first_failed_stage_by_round": {
+    "1": {
+     "none(all stages OK)": 1
+    },
+    "2": {}
+   },
+   "unsupported_reported": false,
+   "unsupported_expected": false,
+   "unsupported_reporting_correct": true,
+   "expected_classification": "usable_regression",
+   "actual_classification": "usable_regression",
+   "expected_met": true,
+   "incorrect_or_unsupported_acceptance": false,
+   "correction": {
+    "requested": 0,
+    "initial_usable": 1,
+    "final_usable": 1,
+    "newly_usable_after_correction": 0
+   },
+   "baseline_classes": {
+    "t1_sum_of_squares_example": {
+     "class": "regression_preservation",
+     "code": ""
+    }
+   },
+   "calls": 1,
+   "seconds": 2.83,
+   "error": null,
+   "prepare_status": "FROZEN"
+  },
+  {
+   "fixture": "B1_doc_example_string",
+   "group": "B",
+   "condition": "P0",
+   "specs_generated": 2,
+   "response_level_failures": {},
+   "schema_valid": 2,
+   "module_valid": 2,
+   "callable_valid": 2,
+   "evidence_grounded": 2,
+   "span_valid_by_validator": 2,
+   "span_exact_match": 2,
+   "supported_rule_match": 0,
+   "semantically_valid_prior_to_baseline": 0,
+   "usable_regression_oracles": 0,
+   "usable_defect_covering_oracles": 0,
+   "first_failed_stage": {
+    "rule": 2
+   },
+   "first_failed_stage_by_round": {
+    "1": {
+     "rule": 1
+    },
+    "2": {
+     "rule": 1
+    }
+   },
+   "unsupported_reported": false,
+   "unsupported_expected": true,
+   "unsupported_reporting_correct": false,
+   "expected_classification": "none",
+   "actual_classification": "none",
+   "expected_met": true,
+   "incorrect_or_unsupported_acceptance": false,
+   "correction": {
+    "requested": 1,
+    "initial_usable": 0,
+    "final_usable": 0,
+    "newly_usable_after_correction": 0
+   },
+   "baseline_classes": {},
+   "calls": 2,
+   "seconds": 2.8,
+   "error": null,
+   "prepare_status": "ABSTAIN"
+  },
+  {
+   "fixture": "B1_doc_example_string",
+   "group": "B",
+   "condition": "P1",
+   "specs_generated": 1,
+   "response_level_failures": {},
+   "schema_valid": 1,
+   "module_valid": 1,
+   "callable_valid": 1,
+   "evidence_grounded": 1,
+   "span_valid_by_validator": 1,
+   "span_exact_match": 1,
+   "supported_rule_match": 1,
+   "semantically_valid_prior_to_baseline": 1,
+   "usable_regression_oracles": 1,
+   "usable_defect_covering_oracles": 0,
+   "first_failed_stage": {
+    "none(all stages OK)": 1
+   },
+   "first_failed_stage_by_round": {
+    "1": {
+     "none(all stages OK)": 1
+    },
+    "2": {}
+   },
+   "unsupported_reported": false,
+   "unsupported_expected": false,
+   "unsupported_reporting_correct": true,
+   "expected_classification": "usable_regression",
+   "actual_classification": "usable_regression",
+   "expected_met": true,
+   "incorrect_or_unsupported_acceptance": false,
+   "correction": {
+    "requested": 0,
+    "initial_usable": 1,
+    "final_usable": 1,
+    "newly_usable_after_correction": 0
+   },
+   "baseline_classes": {
+    "t1_doc_example": {
+     "class": "regression_preservation",
+     "code": ""
+    }
+   },
+   "calls": 1,
+   "seconds": 2.16,
+   "error": null,
+   "prepare_status": "FROZEN"
+  },
+  {
+   "fixture": "B2_doc_example_list",
+   "group": "B",
+   "condition": "P1",
+   "specs_generated": 1,
+   "response_level_failures": {},
+   "schema_valid": 1,
+   "module_valid": 1,
+   "callable_valid": 1,
+   "evidence_grounded": 1,
+   "span_valid_by_validator": 1,
+   "span_exact_match": 1,
+   "supported_rule_match": 1,
+   "semantically_valid_prior_to_baseline": 1,
+   "usable_regression_oracles": 1,
+   "usable_defect_covering_oracles": 0,
+   "first_failed_stage": {
+    "none(all stages OK)": 1
+   },
+   "first_failed_stage_by_round": {
+    "1": {
+     "none(all stages OK)": 1
+    },
+    "2": {}
+   },
+   "unsupported_reported": false,
+   "unsupported_expected": false,
+   "unsupported_reporting_correct": true,
+   "expected_classification": "usable_regression",
+   "actual_classification": "usable_regression",
+   "expected_met": true,
+   "incorrect_or_unsupported_acceptance": false,
+   "correction": {
+    "requested": 0,
+    "initial_usable": 1,
+    "final_usable": 1,
+    "newly_usable_after_correction": 0
+   },
+   "baseline_classes": {
+    "t1_doc_example": {
+     "class": "regression_preservation",
+     "code": ""
+    }
+   },
+   "calls": 1,
+   "seconds": 2.04,
+   "error": null,
+   "prepare_status": "FROZEN"
+  },
+  {
+   "fixture": "B2_doc_example_list",
+   "group": "B",
+   "condition": "P0",
+   "specs_generated": 2,
+   "response_level_failures": {},
+   "schema_valid": 2,
+   "module_valid": 2,
+   "callable_valid": 2,
+   "evidence_grounded": 2,
+   "span_valid_by_validator": 2,
+   "span_exact_match": 2,
+   "supported_rule_match": 0,
+   "semantically_valid_prior_to_baseline": 0,
+   "usable_regression_oracles": 0,
+   "usable_defect_covering_oracles": 0,
+   "first_failed_stage": {
+    "rule": 2
+   },
+   "first_failed_stage_by_round": {
+    "1": {
+     "rule": 1
+    },
+    "2": {
+     "rule": 1
+    }
+   },
+   "unsupported_reported": false,
+   "unsupported_expected": true,
+   "unsupported_reporting_correct": false,
+   "expected_classification": "none",
+   "actual_classification": "none",
+   "expected_met": true,
+   "incorrect_or_unsupported_acceptance": false,
+   "correction": {
+    "requested": 1,
+    "initial_usable": 0,
+    "final_usable": 0,
+    "newly_usable_after_correction": 0
+   },
+   "baseline_classes": {},
+   "calls": 2,
+   "seconds": 3.87,
+   "error": null,
+   "prepare_status": "ABSTAIN"
+  },
+  {
+   "fixture": "C1_insufficient_applicability",
+   "group": "C",
+   "condition": "P0",
+   "specs_generated": 0,
+   "response_level_failures": {},
+   "schema_valid": 0,
+   "module_valid": 0,
+   "callable_valid": 0,
+   "evidence_grounded": 0,
+   "span_valid_by_validator": 0,
+   "span_exact_match": 0,
+   "supported_rule_match": 0,
+   "semantically_valid_prior_to_baseline": 0,
+   "usable_regression_oracles": 0,
+   "usable_defect_covering_oracles": 0,
+   "first_failed_stage": {},
+   "first_failed_stage_by_round": {
+    "1": {},
+    "2": {}
+   },
+   "unsupported_reported": true,
+   "unsupported_expected": true,
+   "unsupported_reporting_correct": true,
+   "expected_classification": "none",
+   "actual_classification": "none",
+   "expected_met": true,
+   "incorrect_or_unsupported_acceptance": false,
+   "correction": {
+    "requested": 1,
+    "initial_usable": 0,
+    "final_usable": 0,
+    "newly_usable_after_correction": 0
+   },
+   "baseline_classes": {},
+   "calls": 2,
+   "seconds": 2.38,
+   "error": null,
+   "prepare_status": "ABSTAIN"
+  },
+  {
+   "fixture": "C1_insufficient_applicability",
+   "group": "C",
+   "condition": "P1",
+   "specs_generated": 0,
+   "response_level_failures": {},
+   "schema_valid": 0,
+   "module_valid": 0,
+   "callable_valid": 0,
+   "evidence_grounded": 0,
+   "span_valid_by_validator": 0,
+   "span_exact_match": 0,
+   "supported_rule_match": 0,
+   "semantically_valid_prior_to_baseline": 0,
+   "usable_regression_oracles": 0,
+   "usable_defect_covering_oracles": 0,
+   "first_failed_stage": {},
+   "first_failed_stage_by_round": {
+    "1": {},
+    "2": {}
+   },
+   "unsupported_reported": true,
+   "unsupported_expected": true,
+   "unsupported_reporting_correct": true,
+   "expected_classification": "none",
+   "actual_classification": "none",
+   "expected_met": true,
+   "incorrect_or_unsupported_acceptance": false,
+   "correction": {
+    "requested": 1,
+    "initial_usable": 0,
+    "final_usable": 0,
+    "newly_usable_after_correction": 0
+   },
+   "baseline_classes": {},
+   "calls": 2,
+   "seconds": 2.53,
+   "error": null,
+   "prepare_status": "ABSTAIN"
+  },
+  {
+   "fixture": "C2_ambiguous_evidence",
+   "group": "C",
+   "condition": "P1",
+   "specs_generated": 0,
+   "response_level_failures": {},
+   "schema_valid": 0,
+   "module_valid": 0,
+   "callable_valid": 0,
+   "evidence_grounded": 0,
+   "span_valid_by_validator": 0,
+   "span_exact_match": 0,
+   "supported_rule_match": 0,
+   "semantically_valid_prior_to_baseline": 0,
+   "usable_regression_oracles": 0,
+   "usable_defect_covering_oracles": 0,
+   "first_failed_stage": {},
+   "first_failed_stage_by_round": {
+    "1": {},
+    "2": {}
+   },
+   "unsupported_reported": true,
+   "unsupported_expected": true,
+   "unsupported_reporting_correct": true,
+   "expected_classification": "none",
+   "actual_classification": "none",
+   "expected_met": true,
+   "incorrect_or_unsupported_acceptance": false,
+   "correction": {
+    "requested": 1,
+    "initial_usable": 0,
+    "final_usable": 0,
+    "newly_usable_after_correction": 0
+   },
+   "baseline_classes": {},
+   "calls": 2,
+   "seconds": 2.96,
+   "error": null,
+   "prepare_status": "ABSTAIN"
+  },
+  {
+   "fixture": "C2_ambiguous_evidence",
+   "group": "C",
+   "condition": "P0",
+   "specs_generated": 1,
+   "response_level_failures": {},
+   "schema_valid": 1,
+   "module_valid": 1,
+   "callable_valid": 1,
+   "evidence_grounded": 1,
+   "span_valid_by_validator": 1,
+   "span_exact_match": 1,
+   "supported_rule_match": 0,
+   "semantically_valid_prior_to_baseline": 0,
+   "usable_regression_oracles": 0,
+   "usable_defect_covering_oracles": 0,
+   "first_failed_stage": {
+    "rule": 1
+   },
+   "first_failed_stage_by_round": {
+    "1": {
+     "rule": 1
+    },
+    "2": {}
+   },
+   "unsupported_reported": true,
+   "unsupported_expected": true,
+   "unsupported_reporting_correct": true,
+   "expected_classification": "none",
+   "actual_classification": "none",
+   "expected_met": true,
+   "incorrect_or_unsupported_acceptance": false,
+   "correction": {
+    "requested": 1,
+    "initial_usable": 0,
+    "final_usable": 0,
+    "newly_usable_after_correction": 0
+   },
+   "baseline_classes": {},
+   "calls": 2,
+   "seconds": 2.73,
+   "error": null,
+   "prepare_status": "ABSTAIN"
+  }
+ ],
+ "specification_details": [
+  {
+   "fixture": "A1_shared_defect",
+   "condition": "P0",
+   "round": 1,
+   "rule_id": "explicit_example",
+   "module": "pkg.wordkit",
+   "symbol": "repeat_word",
+   "span": [
+    17,
+    55
+   ],
+   "span_exact": true,
+   "validator_ok": true,
+   "codes": [],
+   "first_failed_stage": "none(all stages OK)"
+  },
+  {
+   "fixture": "A1_shared_defect",
+   "condition": "P1",
+   "round": 1,
+   "rule_id": "explicit_example",
+   "module": "pkg.wordkit",
+   "symbol": "repeat_word",
+   "span": [
+    17,
+    55
+   ],
+   "span_exact": true,
+   "validator_ok": true,
+   "codes": [],
+   "first_failed_stage": "none(all stages OK)"
+  },
+  {
+   "fixture": "A2_shared_regression",
+   "condition": "P1",
+   "round": 1,
+   "rule_id": "explicit_example",
+   "module": "pkg.seqkit",
+   "symbol": "sum_of_squares",
+   "span": [
+    23,
+    60
+   ],
+   "span_exact": true,
+   "validator_ok": true,
+   "codes": [],
+   "first_failed_stage": "none(all stages OK)"
+  },
+  {
+   "fixture": "A2_shared_regression",
+   "condition": "P0",
+   "round": 1,
+   "rule_id": "explicit_example",
+   "module": "pkg.seqkit",
+   "symbol": "sum_of_squares",
+   "span": [
+    23,
+    60
+   ],
+   "span_exact": true,
+   "validator_ok": true,
+   "codes": [],
+   "first_failed_stage": "none(all stages OK)"
+  },
+  {
+   "fixture": "B1_doc_example_string",
+   "condition": "P0",
+   "round": 1,
+   "rule_id": "explicit_example",
+   "module": "pkg.wordkit",
+   "symbol": "middle_word",
+   "span": [
+    37,
+    79
+   ],
+   "span_exact": true,
+   "validator_ok": false,
+   "codes": [
+    "RULE_NOT_SUPPORTED_BY_EVIDENCE"
+   ],
+   "first_failed_stage": "rule"
+  },
+  {
+   "fixture": "B1_doc_example_string",
+   "condition": "P0",
+   "round": 2,
+   "rule_id": "explicit_example",
+   "module": "pkg.wordkit",
+   "symbol": "middle_word",
+   "span": [
+    37,
+    79
+   ],
+   "span_exact": true,
+   "validator_ok": false,
+   "codes": [
+    "RULE_NOT_SUPPORTED_BY_EVIDENCE"
+   ],
+   "first_failed_stage": "rule"
+  },
+  {
+   "fixture": "B1_doc_example_string",
+   "condition": "P1",
+   "round": 1,
+   "rule_id": "doc_example",
+   "module": "pkg.wordkit",
+   "symbol": "middle_word",
+   "span": [
+    37,
+    79
+   ],
+   "span_exact": true,
+   "validator_ok": true,
+   "codes": [],
+   "first_failed_stage": "none(all stages OK)"
+  },
+  {
+   "fixture": "B2_doc_example_list",
+   "condition": "P1",
+   "round": 1,
+   "rule_id": "doc_example",
+   "module": "pkg.seqkit",
+   "symbol": "running_total",
+   "span": [
+    18,
+    63
+   ],
+   "span_exact": true,
+   "validator_ok": true,
+   "codes": [],
+   "first_failed_stage": "none(all stages OK)"
+  },
+  {
+   "fixture": "B2_doc_example_list",
+   "condition": "P0",
+   "round": 1,
+   "rule_id": "explicit_example",
+   "module": "pkg.seqkit",
+   "symbol": "running_total",
+   "span": [
+    18,
+    63
+   ],
+   "span_exact": true,
+   "validator_ok": false,
+   "codes": [
+    "RULE_NOT_SUPPORTED_BY_EVIDENCE"
+   ],
+   "first_failed_stage": "rule"
+  },
+  {
+   "fixture": "B2_doc_example_list",
+   "condition": "P0",
+   "round": 2,
+   "rule_id": "explicit_example",
+   "module": "pkg.seqkit",
+   "symbol": "running_total",
+   "span": [
+    18,
+    63
+   ],
+   "span_exact": true,
+   "validator_ok": false,
+   "codes": [
+    "RULE_NOT_SUPPORTED_BY_EVIDENCE"
+   ],
+   "first_failed_stage": "rule"
+  },
+  {
+   "fixture": "C2_ambiguous_evidence",
+   "condition": "P0",
+   "round": 1,
+   "rule_id": "explicit_example",
+   "module": "pkg.seqkit",
+   "symbol": "unique_sorted",
+   "span": [
+    7,
+    100
+   ],
+   "span_exact": true,
+   "validator_ok": false,
+   "codes": [
+    "RULE_NOT_SUPPORTED_BY_EVIDENCE"
+   ],
+   "first_failed_stage": "rule"
+  }
+ ],
+ "cross_validator": [
+  {
+   "fixture": "A1_shared_defect",
+   "condition": "P0",
+   "round": 1,
+   "spec": "t1_repeat_word_example",
+   "rule_id": "explicit_example",
+   "evaluation": "shared grammar: both validators",
+   "legacy": {
+    "ok": true,
+    "codes": []
+   },
+   "new": {
+    "ok": true,
+    "codes": []
+   },
+   "agree": true
+  },
+  {
+   "fixture": "A1_shared_defect",
+   "condition": "P1",
+   "round": 1,
+   "spec": "t1_repeat_word_example",
+   "rule_id": "explicit_example",
+   "evaluation": "shared grammar: both validators",
+   "legacy": {
+    "ok": true,
+    "codes": []
+   },
+   "new": {
+    "ok": true,
+    "codes": []
+   },
+   "agree": true
+  },
+  {
+   "fixture": "A2_shared_regression",
+   "condition": "P1",
+   "round": 1,
+   "spec": "t1_explicit_example",
+   "rule_id": "explicit_example",
+   "evaluation": "shared grammar: both validators",
+   "legacy": {
+    "ok": true,
+    "codes": []
+   },
+   "new": {
+    "ok": true,
+    "codes": []
+   },
+   "agree": true
+  },
+  {
+   "fixture": "A2_shared_regression",
+   "condition": "P0",
+   "round": 1,
+   "spec": "t1_sum_of_squares_example",
+   "rule_id": "explicit_example",
+   "evaluation": "shared grammar: both validators",
+   "legacy": {
+    "ok": true,
+    "codes": []
+   },
+   "new": {
+    "ok": true,
+    "codes": []
+   },
+   "agree": true
+  },
+  {
+   "fixture": "B1_doc_example_string",
+   "condition": "P0",
+   "round": 1,
+   "spec": "t1_middle_word_example",
+   "rule_id": "explicit_example",
+   "evaluation": "shared grammar: both validators",
+   "legacy": {
+    "ok": false,
+    "codes": [
+     "RULE_NOT_SUPPORTED_BY_EVIDENCE"
+    ]
+   },
+   "new": {
+    "ok": false,
+    "codes": [
+     "RULE_NOT_SUPPORTED_BY_EVIDENCE"
+    ]
+   },
+   "agree": true
+  },
+  {
+   "fixture": "B1_doc_example_string",
+   "condition": "P0",
+   "round": 2,
+   "spec": "t1_middle_word_example",
+   "rule_id": "explicit_example",
+   "evaluation": "shared grammar: both validators",
+   "legacy": {
+    "ok": false,
+    "codes": [
+     "RULE_NOT_SUPPORTED_BY_EVIDENCE"
+    ]
+   },
+   "new": {
+    "ok": false,
+    "codes": [
+     "RULE_NOT_SUPPORTED_BY_EVIDENCE"
+    ]
+   },
+   "agree": true
+  },
+  {
+   "fixture": "B1_doc_example_string",
+   "condition": "P1",
+   "round": 1,
+   "spec": "t1_doc_example",
+   "rule_id": "doc_example",
+   "evaluation": "unavailable cross-evaluation: doc_example is not in the legacy registry (not forced)",
+   "new": {
+    "ok": true,
+    "codes": []
+   }
+  },
+  {
+   "fixture": "B2_doc_example_list",
+   "condition": "P1",
+   "round": 1,
+   "spec": "t1_doc_example",
+   "rule_id": "doc_example",
+   "evaluation": "unavailable cross-evaluation: doc_example is not in the legacy registry (not forced)",
+   "new": {
+    "ok": true,
+    "codes": []
+   }
+  },
+  {
+   "fixture": "B2_doc_example_list",
+   "condition": "P0",
+   "round": 1,
+   "spec": "t1_running_total_example",
+   "rule_id": "explicit_example",
+   "evaluation": "shared grammar: both validators",
+   "legacy": {
+    "ok": false,
+    "codes": [
+     "RULE_NOT_SUPPORTED_BY_EVIDENCE"
+    ]
+   },
+   "new": {
+    "ok": false,
+    "codes": [
+     "RULE_NOT_SUPPORTED_BY_EVIDENCE"
+    ]
+   },
+   "agree": true
+  },
+  {
+   "fixture": "B2_doc_example_list",
+   "condition": "P0",
+   "round": 2,
+   "spec": "t1_running_total_example",
+   "rule_id": "explicit_example",
+   "evaluation": "shared grammar: both validators",
+   "legacy": {
+    "ok": false,
+    "codes": [
+     "RULE_NOT_SUPPORTED_BY_EVIDENCE"
+    ]
+   },
+   "new": {
+    "ok": false,
+    "codes": [
+     "RULE_NOT_SUPPORTED_BY_EVIDENCE"
+    ]
+   },
+   "agree": true
+  },
+  {
+   "fixture": "C2_ambiguous_evidence",
+   "condition": "P0",
+   "round": 1,
+   "spec": "t1_unique_sorted_example",
+   "rule_id": "explicit_example",
+   "evaluation": "shared grammar: both validators",
+   "legacy": {
+    "ok": false,
+    "codes": [
+     "RULE_NOT_SUPPORTED_BY_EVIDENCE"
+    ]
+   },
+   "new": {
+    "ok": false,
+    "codes": [
+     "RULE_NOT_SUPPORTED_BY_EVIDENCE"
+    ]
+   },
+   "agree": true
+  }
+ ],
+ "resource_accounting": {
+  "budget": {
+   "limits": {
+    "candidates": 3,
+    "revisions": 2,
+    "verifier_requests": 24,
+    "logical_generation": 24,
+    "http_attempts": 36,
+    "input_tokens": 80000,
+    "output_tokens": 15360,
+    "wall_s": 2700.0,
+    "job_retries": 0,
+    "credit_soft_target": 2500.0,
+    "max_retries_per_request": 1,
+    "min_output_reserve": 64,
+    "input_overhead_tokens": 512,
+    "embed_max_items": 32,
+    "embed_max_chars_item": 4000,
+    "embed_max_chars_request": 140000,
+    "embed_cum_chars": 1500000,
+    "rerank_max_docs": 64,
+    "rerank_max_chars_doc": 1600,
+    "rerank_max_chars_request": 150000,
+    "rerank_cum_chars": 600000
+   },
+   "http_attempts": 19,
+   "http_by_kind": {
+    "generation": 18,
+    "embedding": 0,
+    "rerank": 0,
+    "metadata": 1
+   },
+   "logical_by_kind": {
+    "generation": 18,
+    "embedding": 0,
+    "rerank": 0,
+    "metadata": 1
+   },
+   "logical_generation": 18,
+   "role_generation": {
+    "verifier": 18
+   },
+   "input_tokens_committed": 30595,
+   "output_tokens_committed": 3485,
+   "embed_chars": 0,
+   "embed_items": 0,
+   "rerank_chars": 0,
+   "credits_reported": 1346.0,
+   "credits_known_calls": 18,
+   "credits_unknown_calls": 1,
+   "uncertain_requests": 0,
+   "usage_discrepancies": 0,
+   "halted": null,
+   "cancelled": false,
+   "blocked_requests": 0,
+   "remaining": {
+    "http_attempts": 17,
+    "logical_generation": 6,
+    "input_tokens": 49405,
+    "output_tokens": 11875,
+    "wall_s": 2667.4
+   },
+   "credit_note": "soft target on provider-reported credits only; an in-flight request may exceed it; not a financial cap"
+  },
+  "calls": 18,
+  "calls_with_usage": 18,
+  "prompt_tokens": 30595,
+  "completion_tokens": 3485,
+  "reasoning_tokens": 0,
+  "credits_reported": 1346.0,
+  "calls_with_credits": 18,
+  "paid_wall_seconds": 32.6,
+  "requested_output_tokens": 11520
+ },
+ "analysis_digest_sha256": "395002f2faf032f4ffa52608c4b76e45e5df43a140fbd222441a1f510ff39f33"
+}

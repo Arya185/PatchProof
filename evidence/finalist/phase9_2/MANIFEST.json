@@ -1,0 +1,28 @@
+{
+ "files": {
+  "ANALYSIS_SUMMARY.md": "f587686c775dbb3775b96dc5ee5e06b1afb442e7f44bb7f7cea06a046f23d74d",
+  "LIMITATIONS.md": "c99927fe679925a66354e24bc24c532f797a918e515008c07d24f965bdd977b5",
+  "budget/report/budget_ledger.json": "855280a94b8805c17164270764d06339b8f259ec04d92d153c081ef107a30b87",
+  "budget_amendment_1/report/budget_ledger.json": "170fc2ac22f2fb291d8c7f2445c3a751aeb843364f4127e11b963b186599aad3",
+  "commands_and_exit_codes.log": "0a674bce7b9cafacf6fa4e722763edd4fe471088b1816d31ea9944cd9379a155",
+  "e1_results.json": "b4cc4eb9237e9bfd260c08b99f3db4ee665dd2b09ba5b0ae73c672f1ac422797",
+  "e1_summary.md": "6d52c750914970358c2bfc8b37ffcf19cd66e859647c78d7b9d325a8c4143005",
+  "e2_analysis.json": "0733b0b3a1cd499c8a76771fe2e02bede6878071107d27c97da4f8d58ccb2b69",
+  "e2_raw.json": "a6b686d555a82449851196a4fed9f5db4ca862af29cf18238764f170eb8699a4",
+  "e2_summary.md": "2535ce925dbbb10307459a84f82e34e413d3269d58e89dca0f8645b4e70ff220",
+  "e2r_analysis.json": "eff96cd45ccadd958353b2466f300197c0f1b0ce8305852758fc8cf63a8a3c2e",
+  "e2r_raw.json": "1eb6a77e2242225bad4fadb52bb0217265bd9f1c144eff5683c9309019865d26",
+  "protocol_amendment_1.json": "8d9827830630528c114ea9dc6c1fb23b11341417caa2f6ea73d450b792ae2c6c",
+  "protocol_amendment_1.sha256": "0181afa872d33be51c8ba3366eb12ad809c9af427ff7dcd74a088a4195fa1118",
+  "protocol_manifest.json": "adb69ed231334ae7bb48c19dc73022045dd7ff6ec4695597832bdb20c40141d4",
+  "protocol_manifest.sha256": "c4e9c65ebf63fb4e6f1133a9fe20efc27f844bce11c79b9b2ba2dc945a3853c6",
+  "resource_accounting.json": "aabb510f971cef789c68e842f686723da8b2c7c9903b414bb840faef536e437b"
+ },
+ "manifest": "patchproof-finalist-phase9_2-evidence-1",
+ "original_evidence_manifest_sha256": "b66c00236231fca0e2ac57567609d0ffa1d426d54914ab413725d3274fe238d5",
+ "parent_manifest": {
+  "path": "evidence/finalist/MANIFEST.json",
+  "scope": "Phase 9.1 (unchanged)",
+  "sha256": "1ba69f377c0c59477575c75bcd1f3fdaf26a9e4f711eaa4232687e8924f698ae"
+ }
+}

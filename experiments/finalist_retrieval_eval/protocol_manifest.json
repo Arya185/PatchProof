@@ -1,0 +1,199 @@
+{
+ "amendment_1": "frozen after the pilot and before the main run: the harness applies the REMAINING cumulative budget (authorization minus pilot actuals: HTTP, logical embedding/rerank caps, cumulative characters, credits threshold, wall time) instead of a fresh full budget; the original frozen manifest is preserved as protocol_manifest_original.json. No design, query, label or metric change.",
+ "analysis_plan": "aggregate table B0/B1/B2; paired comparisons B1-B0, B2-B1, B2-B0; per-category results; candidate-pool analysis; representative actual examples only (improvement, regression, pool miss); resource accounting separating shared corpus-embedding cost from per-query cost; no significance tests",
+ "budgets": {
+  "credits_reported_threshold": 5000,
+  "embed_chars_cumulative": 6000000,
+  "embed_chars_per_item": 4000,
+  "embed_chars_per_request": 140000,
+  "embed_items_per_request": 32,
+  "enforcement": "shared guarded transport (BudgetController) + per-kind logical caps in harness.Ctl; blocked before dispatch; credits are an operational threshold, not a spending cap",
+  "generation_requests": 0,
+  "http_attempts": 200,
+  "logical_embedding_requests": 60,
+  "logical_rerank_requests": 60,
+  "paid_wall_minutes": 60,
+  "rerank_chars_cumulative": 3000000,
+  "rerank_chars_per_doc": 1600,
+  "rerank_chars_per_request": 150000,
+  "rerank_docs_per_request": 64,
+  "retries_per_request": 1
+ },
+ "corpus": {
+  "files_chunks": "see corpus_manifest.json",
+  "selection_criteria": "production chunker output over the full snapshot, restricted to paths under sympy/ntheory/ and sympy/combinatorics/ (including their test files); scoped because the production pool (up to 200 BM25 candidates, 32 per embedding request) would need >=7 embedding requests per query on a 37k-chunk corpus and the authorization allows 60 logical embedding requests in total"
+ },
+ "digests": {
+  "artifacts_sha256": {
+   "corpus_chunks.json": "44570af4a530ea51bc0c1faa47b9590bed9ffe4a9c73ec5080a081d642fffc21",
+   "corpus_manifest.json": "0e43aa915539c96bd02a2a73cccbf3e767c98dee25bb335acb470900c3c47de6",
+   "queries.json": "5f097e92df06ef3511f85e7516a9a21c5c26f057fcfd70aaaad398b29bc46c3a",
+   "relevance_labels.json": "e5c8255d7d4a1d44b7d9108551117cb4a6e74f173cbd9a996d4ddae1a66d37b8"
+  },
+  "experiment_files_sha256": {
+   "build_artifacts.py": "93bb0cc74c773746f378d0fd39a54e443408e04012157957c0b34ac43876adf1",
+   "corpus.py": "8bc62b6f96389334bd959f5283d021e719b7a4f60b26bf3b6f58af2823a630b4",
+   "harness.py": "cba71d1bf7a47fd7e933340d04ec67db26c0999f6d43543e9d43d17d94d6bbae",
+   "metrics.py": "918d91063268277ade22de06cb4c755f72a954b644cbcddee78311a9a2d1672a",
+   "queries.py": "bbe31badd26d00732979ee12ddefa7e653d45cb062563eb3d7bc719d5771d1fd"
+  },
+  "parents": {
+   "ecv_next4_manifest_sha256": "5551da3d107e8ed2aa1ce2b11a76afe7c687a210188d3644eb5edb8ee816e7ce",
+   "original_evidence_manifest_sha256": "b66c00236231fca0e2ac57567609d0ffa1d426d54914ab413725d3274fe238d5",
+   "phase9_1_manifest_sha256": "6cec52c87e4826d605e21351744d36f03bda0f8a06351fb39664a7e2ac19613d",
+   "phase9_2_amendment_sha256": "0181afa872d33be51c8ba3366eb12ad809c9af427ff7dcd74a088a4195fa1118",
+   "phase9_2_manifest_sha256": "5ae28e8d525e3bf104f1805d08b7a78adcb05859216afc540fa0c2f0fda54b3d",
+   "phase9_2_protocol_sha256": "c4e9c65ebf63fb4e6f1133a9fe20efc27f844bce11c79b9b2ba2dc945a3853c6"
+  },
+  "production_files_sha256": {
+   "budget_next/controller.py": "552ed1f6cacca679e9bb95667b5d0d812bd9cddbc76d58e0724d07766991a293",
+   "budget_next/transport.py": "3b60e36670c10a7abfd479b120c6b4bf64b0d0547d3cf316e6085aadd3aa3741",
+   "config.py": "491513d684b74ce238fd90259e7a050084909b554380b2605c910e37af28e859",
+   "evidence/selector.py": "f30057fe8132282792e856a0d949d11685da96c0d7e65acaeaf8431eb63f5c10",
+   "retrieval/cache.py": "c08a1af78de1c11a8bbeca42f57a4deb517b37d79cec1598ccd0ab8a7e28d79c",
+   "retrieval/chunker.py": "ba589c82f412eaea5b2dc401f35f010116d8277b8ac6efe336ba5cfc12b843fe",
+   "retrieval/lexical.py": "ddff146450e74ee86ae3de4069cd3c4910555347e95819cfaa7c1e4f869a7954",
+   "retrieval/pipeline.py": "5b7958fa844908c1d96ea955d7567715956abbd1510536c3a58ae8aa890dc66a",
+   "retrieval/semantic.py": "52e2b53f397c27ebe4c6cc6a63ec2bfe04e199ff92e73b29623a570cf17c7805",
+   "retrieval/symbols.py": "5c5529ee207754001bd82628eb0e60d06d0a881bf4e06c0b70c7f8c1e1b83ddc",
+   "sie/client.py": "a57f0b224918325bbf61f79f4f8709519774b3007b6b1c5dccc09b5cb482e946"
+  }
+ },
+ "main": "executed exactly once; no rerun to improve results; infrastructure failures recorded and kept in denominators",
+ "metrics": {
+  "candidate_pool": "target availability in the initial pool (BM25 + symbol localisation); conditional metrics when present; overall metrics over all eligible queries; first-stage failure separated from ranking failure",
+  "context": "tokens/chars of the selected chunks",
+  "denominators": "all attempted queries; failed queries stay in the denominator (conservative all-query metrics) and completed-pair metrics are reported separately",
+  "mrr": "1/first relevant rank within the list (0 if absent)",
+  "ndcg@10": "binary relevance",
+  "paired": "improved/unchanged/worsened with eps 1e-12 on mrr, recall@5, ndcg@10 for B1-B0, B2-B1, B2-B0",
+  "precision@5": "hits/5 under exact-target labels",
+  "ranked_list": "top final_k=12 chunk ids in the condition's own order",
+  "recall@5/10": "hit rate of the target within the top k"
+ },
+ "not_claimed": [
+  "retrieving a public function definition is not equivalent to retrieving all evidence needed for a successful repair",
+  "no statistical significance",
+  "no generalization beyond this scoped corpus and query construction",
+  "no production latency claim"
+ ],
+ "objective": "Quantify the contribution of SIE embeddings (B1) and SIE reranking (B2) over production BM25 retrieval (B0) on a small proxy task: exact-target retrieval of public function definitions from masked documentation sentences. Reports gains, ties and losses.",
+ "pilot": {
+  "go_criteria": [
+   "all three conditions evaluated correctly for all 3 pilot queries",
+   "candidate pool and labels identical across conditions (pool_identical_across_conditions true)",
+   "embedding and reranking responses integral (no malformed-response failures), ranking alignment holds",
+   "request accounting works (ledger rows, credits reported for embedding and rerank calls)",
+   "projected main run fits the authorization",
+   "no protected artifact modified",
+   "no methodological defect observed"
+  ],
+  "main_subset_rule": "after the pilot, compute with the harness estimator (exact request structure: deterministic BM25 pools, production 32-item batches, real cache state) the cumulative logical embedding requests, embedding chars, rerank requests and (pilot-measured credits per request) for the nested subsets 40, 24, 16, 8; choose the largest subset whose pilot-actual + projected main totals are <= 57 logical embedding requests, <= 57 rerank requests, <= 4000 credits and <= 170 HTTP attempts; selection uses only resource estimates, never pilot rankings; freeze the choice in main_plan.json before the main run; if even 8 do not fit, stop and report",
+  "queries": 3
+ },
+ "protocol": "phase9_3-retrieval-eval-1",
+ "queries": {
+  "eligible_counts": {
+   "A": 263,
+   "B": 10
+  },
+  "exclusion_rules": [
+   "target must be a public function/method chunk (name not starting with underscore, not a #part split, no folded duplicates, non-test path)",
+   "target docstring must yield a query sentence of 6..240 characters-limited words that contains no doctest prompt, rst directive or code markup",
+   "query text (masked, normalized) must be unique across the query set",
+   "ambiguous target: the normalized query sentence (unmasked) must occur in exactly one corpus chunk",
+   "category B sentence must have >= 8 words, contain a behavior keyword and not start with a pronoun (context-free)",
+   "over-masking: at most 2 masked spans and at least 6 remaining words",
+   "identifier leakage: after masking, no token of the target's full symbol path (name, Class.name, module stem, file path) may remain",
+   "one query per target symbol; category A and B use disjoint targets",
+   "target chunk must exist in the corpus (it is selected from it)"
+  ],
+  "main_nested_subsets": [
+   8,
+   16,
+   24,
+   40
+  ],
+  "main_order": [
+   "Q01",
+   "Q02",
+   "Q03",
+   "Q04",
+   "Q05",
+   "Q06",
+   "Q07",
+   "Q08",
+   "Q09",
+   "Q10",
+   "Q11",
+   "Q12",
+   "Q13",
+   "Q14",
+   "Q15",
+   "Q16",
+   "Q17",
+   "Q18",
+   "Q19",
+   "Q20",
+   "Q21",
+   "Q22",
+   "Q23",
+   "Q24",
+   "Q25",
+   "Q26",
+   "Q27",
+   "Q28",
+   "Q29",
+   "Q30",
+   "Q31",
+   "Q32",
+   "Q33",
+   "Q34",
+   "Q35",
+   "Q36",
+   "Q37",
+   "Q38",
+   "Q39",
+   "Q40"
+  ],
+  "method": "deterministic extraction from public docstrings (no model generation, no repair patches, no outcomes); category A = summary sentence, category B = first non-summary behaviour/contract sentence; identifiers (exact function name, qualified symbol, file/module path) masked",
+  "pilot_queries": [
+   "P1",
+   "P2",
+   "P3"
+  ],
+  "seed": 93
+ },
+ "relevance_labels": "exact-target only: the definition chunk whose docstring sentence produced the query; frozen before the pilot; never changed after observing rankings; precision@5 and recall@k are limited to these labels (with one label per query recall@k equals target hit rate at k)",
+ "restrictions": [
+  "zero generation requests",
+  "no repair agents/candidates/grading",
+  "no evaluator-private material, held-out tests or official patches",
+  "stable retrieval implementation unmodified (hashes below)",
+  "no server restart; no commit/push/deploy; no dashboard change; no Phase 9.2B/9.4"
+ ],
+ "retrieval_configuration": {
+  "B0": "production Retriever.retrieve(mode='lexical'): BM25 (k1=1.5,b=0.75, code-aware tokenizer) top bm25_candidates + production generic symbol localisation, passthrough selection to final_k within the token budget",
+  "B1": "same pool; ranked by cosine similarity of production SIE embeddings (production semantic_rerank, semantic_rank over the full pool); top final_k via production passthrough_selection under the same token budget",
+  "B1_B2_sharing": "one production semantic call per query yields B1 and B2; embedding requests are shared, B2 adds one rerank request",
+  "B2": "production Retriever.retrieve(mode='sie'): semantic_top_k shortlist (+ forced symbol items) reranked by the SIE reranker, then the production evidence selector (final_k, token budget)",
+  "B3_structural_expansion": "omitted",
+  "bm25_candidates": 200,
+  "cache_policy": "production EmbeddingCache (SQLite, keyed by input hash), cold start, shared across pilot and main within the session; cache hits/misses recorded per query; no cold/warm latency comparison is claimed",
+  "embed_batch_size": 32,
+  "embed_char_limit": 2000,
+  "embed_model": "BAAI/bge-m3",
+  "final_k": 12,
+  "rerank_char_limit": 1500,
+  "rerank_model": "Qwen/Qwen3-Reranker-0.6B",
+  "semantic_top_k": 30,
+  "symbol_localization": "production default (ON, shared by all conditions)",
+  "token_budget": 12000
+ },
+ "snapshot": {
+  "base_commit": "b1cb676cf92dd1a48365b731979833375b188bf2",
+  "id": "sympy__sympy-24562 public snapshot",
+  "sha256": "6d3b189ce1a746de019970eb4b854a0b14eb177b1a124af3041f8fccf04ff035",
+  "version": "sympy 1.12.dev"
+ }
+}

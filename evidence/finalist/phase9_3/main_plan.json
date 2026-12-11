@@ -1,0 +1,91 @@
+{
+ "amendment_1": "cumulative budget carry-over (pilot actuals subtracted) frozen before the main run; original protocol manifest preserved as protocol_manifest_original.json; remaining limits applied in main: embedding logical 47, rerank logical 57, http 183, credits 4505, embed chars 5,615,376",
+ "categories": {
+  "A": 15,
+  "B": 9
+ },
+ "chosen_n": 24,
+ "command": "python experiments/finalist_retrieval_eval/harness.py main --n 24 evidence/finalist/phase9_3/main_results.json",
+ "decision_rule": "largest nested subset in (40,24,16,8) with total logical embedding requests <=57, rerank <=57, credits (max observed per-request rate) <=4000, HTTP <=170 (protocol_manifest.json: pilot.main_subset_rule)",
+ "main_qids": [
+  "Q01",
+  "Q02",
+  "Q03",
+  "Q04",
+  "Q05",
+  "Q06",
+  "Q07",
+  "Q08",
+  "Q09",
+  "Q10",
+  "Q11",
+  "Q12",
+  "Q13",
+  "Q14",
+  "Q15",
+  "Q16",
+  "Q17",
+  "Q18",
+  "Q19",
+  "Q20",
+  "Q21",
+  "Q22",
+  "Q23",
+  "Q24"
+ ],
+ "pilot_go": true,
+ "pilot_results_sha256": "ba48f6e021671ca71466e71bacf3051482dc15ef114a9da24c3765feca915c01",
+ "plan": "phase9_3-main-plan-1",
+ "projection": {
+  "16": {
+   "credits_max_rate": 2365,
+   "credits_mean_rate": 1835,
+   "fits": true,
+   "http_attempts": 65,
+   "main_embed_chars": 717456,
+   "main_embed_requests": 31,
+   "rerank_over_64": 0,
+   "target_in_pool": 16,
+   "total_embed_requests": 44,
+   "total_rerank_requests": 19
+  },
+  "24": {
+   "credits_max_rate": 2925,
+   "credits_mean_rate": 2250,
+   "fits": true,
+   "http_attempts": 81,
+   "main_embed_chars": 768430,
+   "main_embed_requests": 39,
+   "rerank_over_64": 0,
+   "target_in_pool": 24,
+   "total_embed_requests": 52,
+   "total_rerank_requests": 27
+  },
+  "40": {
+   "credits_max_rate": 4045,
+   "credits_mean_rate": 3081,
+   "fits": false,
+   "http_attempts": 113,
+   "main_embed_chars": 799275,
+   "main_embed_requests": 55,
+   "rerank_over_64": 0,
+   "target_in_pool": 40,
+   "total_embed_requests": 68,
+   "total_rerank_requests": 43
+  },
+  "8": {
+   "credits_max_rate": 1755,
+   "credits_mean_rate": 1385,
+   "fits": true,
+   "http_attempts": 48,
+   "main_embed_chars": 597943,
+   "main_embed_requests": 22,
+   "rerank_over_64": 0,
+   "target_in_pool": 8,
+   "total_embed_requests": 35,
+   "total_rerank_requests": 11
+  }
+ },
+ "protocol_manifest_sha256": "e63c9b323843aeb9c85daebb79cb3a1aa3958f447a45b1865a8d9ec2ddf5169d",
+ "stopping": "BudgetBlocked or halt ends the run; failed queries stay in denominators; main executes once"
+}

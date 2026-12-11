@@ -1,0 +1,49 @@
+{
+ "amendment": "phase9_2-amendment-1",
+ "authorization_accounting": {
+  "http_attempts": "17 used of 36; amendment <= 4",
+  "limits_applied": {
+   "credit_soft_target": 1200.0,
+   "http_attempts": 4,
+   "input_tokens": 20000,
+   "logical_generation": 2,
+   "max_retries_per_request": 1,
+   "output_tokens": 1300,
+   "verifier_requests": 2,
+   "wall_s": 600.0
+  },
+  "logical_requests": "16 used of 24; amendment <= 2",
+  "requested_output_tokens": "10,240 used of 12,000 (16 x 640); amendment <= 1,280"
+ },
+ "changes_vs_E2": [
+  "constraint statement names the module `pkg.listkit`",
+  "no correction round (budget)"
+ ],
+ "files_sha256": {
+  "e2r.py": "eda554d60bb86be008f1bd075d3a6e1a53042854fceecbaaaf64b44e1f4f2802",
+  "e2r_fixtures.py": "0663e546ae9e4aafa6799777bed9530686ee6fa12854334f76b1b2610798924e"
+ },
+ "frozen_e2_files_sha256": {
+  "common.py": "39a7cf631db837702e5da2c85820874a95d56e6c1e1894e68cbdf2b3264d71b4",
+  "e2.py": "0ab465ede24affd8aeaddb0fe4701f6be8a288d3c07bedbbc14bcc80d9885b57",
+  "e2_fixtures.py": "69466d4fb04ad9fa326031b2f4b562613abb6eaf305370f152f4d2f7e783f4df"
+ },
+ "label": "POST-HOC AMENDMENT AFTER OBSERVING E2 OUTCOMES (fixture defect); n=1 fixture; initial request only",
+ "not_done": [
+  "G1 re-issue and corrections (insufficient remaining requested-output budget under the conservative reading)",
+  "any change to ecv-next-expressibility-0.4",
+  "any manual repair of model specifications"
+ ],
+ "parent_protocol_manifest_sha256": "adb69ed231334ae7bb48c19dc73022045dd7ff6ec4695597832bdb20c40141d4",
+ "reason": "E2 outcome: all 12 generated specifications were rejected at the module stage because no fixture told the generator the approved module path; E2 therefore carried no information about the rule stage. The defect is in the experiment fixtures, not in ecv-next-expressibility-0.4 (unchanged).",
+ "scope": "G2 only (the fixture that distinguishes the two validators), both conditions, ONE initial request each, NO correction round, identical model/settings/max_tokens=640",
+ "unchanged": [
+  "evidence text and span",
+  "approved symbol",
+  "preconditions",
+  "model and generation settings",
+  "native P0/P1 controllers",
+  "scoring definitions",
+  "expected classifications (P0: none, P1: usable_regression), declared before any amended request"
+ ]
+}

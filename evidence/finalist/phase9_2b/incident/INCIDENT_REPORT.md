@@ -1,0 +1,15 @@
+# Incident: unauthorized paid run triggered by a test (Phase 9.2B session, Fri 2026-12-11 ~18:12 IST)
+
+**What happened.** While running targeted validation for Phase 9.2B I executed one pytest process that contained both `tests/unit/test_phase9_2_protocol.py` and `tests/unit/test_phase9_3_eval.py`. Two experiment directories (Phase 9.2 and Phase 9.3) each define a top-level module named `protocol`. In that process the Phase 9.3 module was already in `sys.modules`, so the Phase 9.2 tamper test's call `e2.paid(...)` (frozen code that does `import protocol` at call time) verified the *wrong* protocol, found it valid, and **ran the complete Phase 9.2 E2 plan against the live provider** (16 generation requests). The test then failed (`assert 0 == 3`).
+
+**Resources used by that unintended run** (from its own ledger, preserved here as `accidental_phase9_2_rerun_budget_ledger.json`): 16 logical generation requests, 17 HTTP attempts (16 generation + 1 metadata, 0 retries), 28,193 input tokens, 3,412 output tokens, **1263 reported credits**, about 25 s. Its output went to the pytest temporary directory (not to evidence) and was **not analysed or used** in any result.
+
+**Why it matters.** It was not authorized by any phase. Counted against Phase 9.2B (18 requests, 19 HTTP attempts, 1,346 credits in the real run) the session total is 34 requests, 36 HTTP attempts, ~2,609 credits, which exceeds the Phase 9.2B limits of 24 requests and 2,500 credits (credits are an operational threshold, not a spending cap). The guarded transport itself worked as designed (the run stayed inside the Phase 9.2 budget constants it applied); the failure was a test-isolation defect of mine.
+
+**Collateral damage and repair.** The run overwrote `evidence/finalist/phase9_2/budget/report/budget_ledger.json` (a Phase 9.2 evidence file). It was reconstructed from `e2_raw.json` (`json.dumps({"summary": budget, "ledger": ledger}, default=str)`) and restored **byte-for-byte**: the SHA-256 equals the digest recorded in the Phase 9.2 manifest, and all three parent manifests (9.1, 9.2, 9.3) verify again. No other protected or parent artifact changed.
+
+**Remediation.** `tests/unit/test_phase9_2_protocol.py` and `tests/unit/test_phase9_3_eval.py` now load their `protocol` module by file path under unique names; the tamper test additionally replaces `LLMClient` and `Settings` with functions that raise, so it cannot reach a provider even if the guard order changed; the combined suite was re-run (152 passed, ~15 s, ledger hash unchanged). The frozen `e2.py` was not modified (its call-time `import protocol` is the latent hazard).
+
+**What it does not affect.** The Phase 9.2B experiment (single run, 18 requests, frozen protocol) was complete and analysed before the incident; no result depends on the unintended run. The Phase 9.2 and 9.3 results are unchanged.
+
+**Decision for the owner.** Whether to accept the extra ~1,263 credits as an overrun of the Phase 9.2B authorization. I have not run anything further that is paid.

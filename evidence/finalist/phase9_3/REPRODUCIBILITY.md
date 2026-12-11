@@ -1,0 +1,5 @@
+# Reproducing Phase 9.3
+
+Offline (no network): `python experiments/finalist_retrieval_eval/build_artifacts.py OUT_DIR` rebuilds `corpus_manifest.json`, `queries.json`, `relevance_labels.json`, `corpus_chunks.json` byte-for-byte (seed 93; verified by running twice). `python experiments/finalist_retrieval_eval/protocol.py` verifies the frozen protocol digests (experiment sources, artifacts, stable production retrieval files, parent manifests). `python experiments/finalist_retrieval_eval/harness.py estimate OUT.json` computes the exact request structure from the deterministic BM25 pools. `python experiments/finalist_retrieval_eval/analyze.py` recomputes `analysis.json` from `pilot_results.json` and `main_results.json`.
+
+Paid steps (require a configured SIE key; not repeated for evidence): `harness.py pilot evidence/finalist/phase9_3/pilot_results.json` then, after the GO decision and plan freeze, `harness.py main --n 24 evidence/finalist/phase9_3/main_results.json`. Embeddings are cached in a session-local SQLite file (temp directory, not evidence); the first call is cold. Reported credits and request counts are in `budget_pilot/` and `budget_main/` ledgers.

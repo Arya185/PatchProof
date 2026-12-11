@@ -1,0 +1,373 @@
+{
+ "experiment": "E2-R amendment 1",
+ "label": "POST-HOC AMENDMENT AFTER OBSERVING E2 OUTCOMES (fixture defect); n=1 fixture; initial request only",
+ "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+ "max_tokens_each_request": 640,
+ "limits": {
+  "logical_generation": 2,
+  "http_attempts": 4,
+  "input_tokens": 20000,
+  "output_tokens": 1300,
+  "wall_s": 600.0,
+  "max_retries_per_request": 1,
+  "verifier_requests": 2,
+  "credit_soft_target": 1200.0
+ },
+ "runs": [
+  {
+   "fixture": "G2R_documentation_example_module_named",
+   "condition": "P1",
+   "error": {
+    "type": "RuntimeError",
+    "detail": "amendment 1: correction round not authorized"
+   },
+   "prepare_status": null,
+   "prepare_reason": null,
+   "requests": 2,
+   "seconds": 4.56,
+   "calls": [
+    {
+     "content": "{\"tests\": [{\"spec_version\": \"ecv-spec-2\", \"test_id\": \"t1_doc_example\", \"constraint_id\": \"con_rotate\", \"approved_module\": \"pkg.listkit\", \"approved_symbol\": \"rotate_left\", \"inputs\": [{\"op\": \"list\", \"items\": [{\"op\": \"int\", \"value\": 1}, {\"op\": \"int\", \"value\": 2}, {\"op\": \"int\", \"value\": 3}, {\"op\": \"int\", \"value\": 4}]}, {\"op\": \"int\", \"value\": 1}], \"preconditions\": [], \"assertion\": {\"relation\": \"eq\", \"actual\": {\"op\": \"result\"}}, \"grounding\": [{\"evidence_id\": \"ev_de68562ec7191437\", \"evidence_sha256\": \"da603258a841e6cb0b8919879e720e55e6c28257673368ce9b0b2b052e007fce\", \"span_start\": 0, \"span_end\": 44, \"constraint_id\": \"con_rotate\", \"rule_id\": \"doc_example\", \"rule_params\": {}}]}], \"unsupported_constraints\": []}",
+     "finish_reason": "stop",
+     "prompt_tokens": 2056,
+     "completion_tokens": 270,
+     "reasoning_tokens": 0,
+     "credits": 95.0,
+     "seconds": 4.55,
+     "request_bytes": 8252,
+     "messages_sha256": "445bfa7b7a46665b6617be0547a600855eff68e978bde1fca7c90b3ecd85ba3d"
+    },
+    {
+     "error": "RuntimeError",
+     "detail": "amendment 1: correction round not authorized",
+     "seconds": 0.0,
+     "request_bytes": 10997,
+     "messages_sha256": "4f2ea816725f1354d6d54b7933c99bf51b33003d3ddff8cd6e1e7fe9361fba44"
+    }
+   ],
+   "diagnostics": [
+    {
+     "spec_id": "t1_doc_example",
+     "round": 1,
+     "spec_schema_version": "ecv-spec-2",
+     "constraint_id": "con_rotate",
+     "evidence_ids": [
+      "ev_de68562ec7191437"
+     ],
+     "classification": "required",
+     "stage": "oracle",
+     "outcome": "REJECTED",
+     "rejection_kind": "oracle",
+     "reason_codes": [
+      "DOC_EXAMPLE_UNSUPPORTED_OUTPUT_REPRESENTATION"
+     ],
+     "excerpt": "{\"approved_symbol\": \"rotate_left\", \"constraint_id\": \"con_rotate\", \"n_inputs\": 2, \"n_preconditions\": 0, \"relation\": \"eq\", \"rule_id\": \"doc_example\", \"test_id\": \"t1_doc_example\"}",
+     "unsupported_capabilities": [],
+     "missing_preconditions": [],
+     "oracle_grounding_failure": "DOC_EXAMPLE_UNSUPPORTED_OUTPUT_REPRESENTATION",
+     "schema_ok": true,
+     "semantic_ok": false,
+     "oracle_ok": false,
+     "baseline_ok": null,
+     "correction_attempted": false,
+     "correction_outcome": null,
+     "spec_digest": "370b23071f678801c2a97d8d6535b1b9fc8fe4f437847619a70425bee784ed89",
+     "provider_output_sha256": "696084d0c88a1a15f63e42430c5443a1d01288c94afbc9d97b27eb9ab6a1eaf8",
+     "schema_outcome": "OK",
+     "expression_outcome": "OK",
+     "evidence_identity_outcome": "OK",
+     "span_outcome": "OK",
+     "rule_outcome": "FAIL",
+     "derivation_outcome": "NOT_RUN",
+     "precondition_outcome": "NOT_RUN",
+     "quarantine_reason": "DOC_EXAMPLE_UNSUPPORTED_OUTPUT_REPRESENTATION"
+    }
+   ],
+   "retained": {},
+   "baseline_classes": {},
+   "correction": {
+    "requests": 0,
+    "initial_generated": 1,
+    "initial_usable": 0
+   },
+   "coverage": {
+    "required_uncovered": null,
+    "defect_uncovered": null
+   },
+   "doc_divergences": [],
+   "snapshot_digest_modules": "636c90222fed865cba9edbbbbb981c36f3b98c0c406d8344c8c4c19c5a39896a"
+  },
+  {
+   "fixture": "G2R_documentation_example_module_named",
+   "condition": "P0",
+   "error": {
+    "type": "RuntimeError",
+    "detail": "amendment 1: correction round not authorized"
+   },
+   "prepare_status": null,
+   "prepare_reason": null,
+   "requests": 2,
+   "seconds": 1.27,
+   "calls": [
+    {
+     "content": "{\"tests\": [{\"spec_version\": \"ecv-spec-2\", \"test_id\": \"t1_rotate_left_example\", \"constraint_id\": \"con_rotate\", \"approved_module\": \"pkg.listkit\", \"approved_symbol\": \"rotate_left\", \"inputs\": [{\"op\": \"list\", \"items\": [{\"op\": \"int\", \"value\": 1}, {\"op\": \"int\", \"value\": 2}, {\"op\": \"int\", \"value\": 3}, {\"op\": \"int\", \"value\": 4}]}, {\"op\": \"int\", \"value\": 1}], \"preconditions\": [], \"assertion\": {\"relation\": \"eq\", \"actual\": {\"op\": \"result\"}}, \"grounding\": [{\"evidence_id\": \"ev_de68562ec7191437\", \"evidence_sha256\": \"da603258a841e6cb0b8919879e720e55e6c28257673368ce9b0b2b052e007fce\", \"span_start\": 0, \"span_end\": 45, \"constraint_id\": \"con_rotate\", \"rule_id\": \"explicit_example\", \"rule_params\": {}}]}], \"unsupported_constraints\": []}",
+     "finish_reason": "stop",
+     "prompt_tokens": 1081,
+     "completion_tokens": 272,
+     "reasoning_tokens": 0,
+     "credits": 66.0,
+     "seconds": 1.26,
+     "request_bytes": 4009,
+     "messages_sha256": "cf947cfaff84750907090f3e4dd097a5346810563152a63d6c77568eed7a2b43"
+    },
+    {
+     "error": "RuntimeError",
+     "detail": "amendment 1: correction round not authorized",
+     "seconds": 0.0,
+     "request_bytes": 4792,
+     "messages_sha256": "8a3e937435cabd235322f9287b4e024d38f25773a8707a705e2c6285a134588d"
+    }
+   ],
+   "diagnostics": [
+    {
+     "spec_id": "t1_rotate_left_example",
+     "round": 1,
+     "spec_schema_version": "ecv-spec-2",
+     "constraint_id": "con_rotate",
+     "evidence_ids": [
+      "ev_de68562ec7191437"
+     ],
+     "classification": "required",
+     "stage": "oracle",
+     "outcome": "REJECTED",
+     "rejection_kind": "oracle",
+     "reason_codes": [
+      "RULE_NOT_SUPPORTED_BY_EVIDENCE"
+     ],
+     "excerpt": "{\"approved_symbol\": \"rotate_left\", \"constraint_id\": \"con_rotate\", \"n_inputs\": 2, \"n_preconditions\": 0, \"relation\": \"eq\", \"rule_id\": \"explicit_example\", \"test_id\": \"t1_rotate_left_example\"}",
+     "unsupported_capabilities": [],
+     "missing_preconditions": [],
+     "oracle_grounding_failure": "RULE_NOT_SUPPORTED_BY_EVIDENCE",
+     "schema_ok": true,
+     "semantic_ok": false,
+     "oracle_ok": false,
+     "baseline_ok": null,
+     "correction_attempted": false,
+     "correction_outcome": null,
+     "spec_digest": "1e0eec2164ce5e4df29f8751691c031e4d5912c69c57211703514bfd413608f1",
+     "provider_output_sha256": "4b6f722ed67d658a27820f5f2bf5089a3a43b4e572eee46d78f3c5cb0d4b7837",
+     "schema_outcome": "OK",
+     "expression_outcome": "OK",
+     "evidence_identity_outcome": "OK",
+     "span_outcome": "OK",
+     "rule_outcome": "FAIL",
+     "derivation_outcome": "NOT_RUN",
+     "precondition_outcome": "NOT_RUN",
+     "quarantine_reason": "RULE_NOT_SUPPORTED_BY_EVIDENCE"
+    }
+   ],
+   "retained": {},
+   "baseline_classes": {},
+   "correction": {
+    "requests": 0,
+    "initial_generated": 1,
+    "initial_usable": 0
+   },
+   "coverage": {
+    "required_uncovered": null,
+    "defect_uncovered": null
+   },
+   "doc_divergences": null,
+   "snapshot_digest_modules": "636c90222fed865cba9edbbbbb981c36f3b98c0c406d8344c8c4c19c5a39896a"
+  }
+ ],
+ "budget": {
+  "limits": {
+   "candidates": 3,
+   "revisions": 2,
+   "verifier_requests": 2,
+   "logical_generation": 2,
+   "http_attempts": 4,
+   "input_tokens": 20000,
+   "output_tokens": 1300,
+   "wall_s": 600.0,
+   "job_retries": 0,
+   "credit_soft_target": 1200.0,
+   "max_retries_per_request": 1,
+   "min_output_reserve": 64,
+   "input_overhead_tokens": 512,
+   "embed_max_items": 32,
+   "embed_max_chars_item": 4000,
+   "embed_max_chars_request": 140000,
+   "embed_cum_chars": 1500000,
+   "rerank_max_docs": 64,
+   "rerank_max_chars_doc": 1600,
+   "rerank_max_chars_request": 150000,
+   "rerank_cum_chars": 600000
+  },
+  "http_attempts": 3,
+  "http_by_kind": {
+   "generation": 2,
+   "embedding": 0,
+   "rerank": 0,
+   "metadata": 1
+  },
+  "logical_by_kind": {
+   "generation": 2,
+   "embedding": 0,
+   "rerank": 0,
+   "metadata": 1
+  },
+  "logical_generation": 2,
+  "role_generation": {
+   "verifier": 2
+  },
+  "input_tokens_committed": 3137,
+  "output_tokens_committed": 542,
+  "embed_chars": 0,
+  "embed_items": 0,
+  "rerank_chars": 0,
+  "credits_reported": 161.0,
+  "credits_known_calls": 2,
+  "credits_unknown_calls": 1,
+  "uncertain_requests": 0,
+  "usage_discrepancies": 0,
+  "halted": null,
+  "cancelled": false,
+  "blocked_requests": 0,
+  "remaining": {
+   "http_attempts": 1,
+   "logical_generation": 0,
+   "input_tokens": 16863,
+   "output_tokens": 758,
+   "wall_s": 594.2
+  },
+  "credit_note": "soft target on provider-reported credits only; an in-flight request may exceed it; not a financial cap"
+ },
+ "ledger": [
+  {
+   "t": 0.005,
+   "attempt": 1,
+   "role": "verifier",
+   "kind": "metadata",
+   "logical": 1,
+   "status": "dispatched",
+   "reserved_input": 0,
+   "reserved_output": 0,
+   "http_attempts_used": 1,
+   "remaining": {
+    "http_attempts": 3,
+    "logical_generation": 2,
+    "input_tokens": 20000,
+    "output_tokens": 1300,
+    "wall_s": 600.0
+   }
+  },
+  {
+   "t": 2.884,
+   "attempt": 1,
+   "role": "verifier",
+   "kind": "metadata",
+   "logical": 1,
+   "status": "completed",
+   "reserved_input": 0,
+   "reserved_output": 0,
+   "http_attempts_used": 1,
+   "remaining": {
+    "http_attempts": 3,
+    "logical_generation": 2,
+    "input_tokens": 20000,
+    "output_tokens": 1300,
+    "wall_s": 597.1
+   },
+   "http_status": 200,
+   "error": null,
+   "actual_input": null,
+   "actual_output": null,
+   "credits": "unknown"
+  },
+  {
+   "t": 2.893,
+   "attempt": 2,
+   "role": "verifier",
+   "kind": "generation",
+   "logical": 2,
+   "status": "dispatched",
+   "reserved_input": 8894,
+   "reserved_output": 640,
+   "http_attempts_used": 2,
+   "remaining": {
+    "http_attempts": 2,
+    "logical_generation": 1,
+    "input_tokens": 11106,
+    "output_tokens": 660,
+    "wall_s": 597.1
+   }
+  },
+  {
+   "t": 4.554,
+   "attempt": 2,
+   "role": "verifier",
+   "kind": "generation",
+   "logical": 2,
+   "status": "completed",
+   "reserved_input": 8894,
+   "reserved_output": 640,
+   "http_attempts_used": 2,
+   "remaining": {
+    "http_attempts": 2,
+    "logical_generation": 1,
+    "input_tokens": 17944,
+    "output_tokens": 1030,
+    "wall_s": 595.4
+   },
+   "http_status": 200,
+   "error": null,
+   "actual_input": 2056,
+   "actual_output": 270,
+   "credits": 95
+  },
+  {
+   "t": 4.574,
+   "attempt": 3,
+   "role": "verifier",
+   "kind": "generation",
+   "logical": 3,
+   "status": "dispatched",
+   "reserved_input": 4651,
+   "reserved_output": 640,
+   "http_attempts_used": 3,
+   "remaining": {
+    "http_attempts": 1,
+    "logical_generation": 0,
+    "input_tokens": 13293,
+    "output_tokens": 390,
+    "wall_s": 595.4
+   }
+  },
+  {
+   "t": 5.833,
+   "attempt": 3,
+   "role": "verifier",
+   "kind": "generation",
+   "logical": 3,
+   "status": "completed",
+   "reserved_input": 4651,
+   "reserved_output": 640,
+   "http_attempts_used": 3,
+   "remaining": {
+    "http_attempts": 1,
+    "logical_generation": 0,
+    "input_tokens": 16863,
+    "output_tokens": 758,
+    "wall_s": 594.2
+   },
+   "http_status": 200,
+   "error": null,
+   "actual_input": 1081,
+   "actual_output": 272,
+   "credits": 66
+  }
+ ],
+ "paid_wall_seconds": 5.8
+}

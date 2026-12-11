@@ -1,0 +1,33 @@
+{
+ "files": {
+  "LIMITATIONS.md": "8e926b8d3a59a007626332ad41b20fde7e32415b20b83c0019addb6c7920be89",
+  "analysis_summary.md": "f211a89706229223ddc836f3a72d2fc61755105031b755a208fc1ebf594b5eaa",
+  "budget/report/budget_ledger.json": "cc40a93ae9277538435253e4c309cbdd1e0d2f487cbfaad20446a16a967993a5",
+  "commands_and_exit_codes.log": "da9e524a1fafaf00c54184e26a56e11c4bf5718f6bd17ef9d04134ec5187d1ee",
+  "fixture_manifest.json": "20e8dec07bce0f6b3a402c15da8be4d2c5971f12e308e5ce95d43f4e9f19740f",
+  "incident/INCIDENT_REPORT.md": "42f7457d8d93978ac33d5194fb5464d7e42d8c7732aac9dd568901e6b537d1c3",
+  "incident/accidental_phase9_2_rerun_budget_ledger.json": "b08c56e48c7951c7c7626f3f4887a16afa71457c29d605ab29a6bb80d3efef29",
+  "input_contract_specification.md": "c7052a83bd91f269b5b0d2a685bef2e877acb53afa2e6ac2ce8c2074c5d3e064",
+  "model_results_analysis.json": "4af78c2f49dc72b7a37936988522726826fb2faaf955af45cb4d019af979ff0f",
+  "model_results_raw.json": "256fc51dfdde66b904f7628110fb94b88ce43f5aa2333ac1d63be4e95c49805a",
+  "protocol_manifest.json": "1b4af521c51c08bb49ceca2fe18396f92f58be96f0d32e66140549fc70f695a2",
+  "protocol_manifest.sha256": "a1839b564ac2a32a0b5a8830cb61b046bcf59052878385a9f4b86834a6590209",
+  "readiness_gate.json": "c5a0541b717f2cd35d5a66e972793d72042f0fd1c2334fc87f33baaa1a608301"
+ },
+ "manifest": "patchproof-finalist-phase9_2b-evidence-1",
+ "original_evidence_manifest_sha256": "b66c00236231fca0e2ac57567609d0ffa1d426d54914ab413725d3274fe238d5",
+ "parents": {
+  "phase9_1": {
+   "path": "evidence/finalist/MANIFEST.json",
+   "sha256": "1ba69f377c0c59477575c75bcd1f3fdaf26a9e4f711eaa4232687e8924f698ae"
+  },
+  "phase9_2": {
+   "path": "evidence/finalist/phase9_2/MANIFEST.json",
+   "sha256": "1a0c589a04a9c7388ca0af69d6c8439aa2779b9262c55d2d66988fc60e826002"
+  },
+  "phase9_3": {
+   "path": "evidence/finalist/phase9_3/MANIFEST.json",
+   "sha256": "c7612ea5edda5d474d789d95f73953aae3d4ad84c6e38d53d360e6e107cb367c"
+  }
+ }
+}

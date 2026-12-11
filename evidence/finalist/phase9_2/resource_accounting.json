@@ -1,0 +1,23 @@
+{
+ "total_logical_generation": 18,
+ "total_http_attempts": 20,
+ "http_generation": 18,
+ "http_metadata": 2,
+ "retries": 0,
+ "input_tokens_actual": 31330,
+ "output_tokens_actual": 3904,
+ "output_tokens_requested_max_tokens_sum": 11520,
+ "credits_reported": 1417.0,
+ "generation_calls_missing_usage": 0,
+ "metadata_calls_without_credit_record": 2,
+ "blocked_requests": 0,
+ "paid_wall_seconds": 28.5,
+ "authorized": {
+  "logical": 24,
+  "http": 36,
+  "input_reserved": 60000,
+  "output_requested": 12000,
+  "credits": 2500,
+  "paid_minutes": 45
+ }
+}

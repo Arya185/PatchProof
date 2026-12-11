@@ -1,0 +1,31 @@
+{
+ "base_commit": "b1cb676cf92dd1a48365b731979833375b188bf2",
+ "chunker": "patchproof.retrieval.chunker.chunk_repository (production; AST + text windows; max 80 lines; dedupe identical content)",
+ "chunker_stats_full_snapshot": {
+  "ast_files": 1505,
+  "duplicates_folded": 1194,
+  "fallback_files": 0,
+  "files_seen": 1807,
+  "files_skipped": 0
+ },
+ "corpus_chunk_types": {
+  "class_header": 47,
+  "function": 315,
+  "method": 544,
+  "module": 93,
+  "test": 270
+ },
+ "corpus_chunks": 1269,
+ "corpus_digest_sha256": "236de3693e09f4b7175d7cbc08718c9642955510f3edb5a2db5fb6ec2f5e4bfd",
+ "corpus_files": 73,
+ "corpus_prefixes": [
+  "sympy/ntheory/",
+  "sympy/combinatorics/"
+ ],
+ "full_snapshot_chunks": 37278,
+ "repository": "sympy/sympy",
+ "repository_version": "1.12.dev (SWE-bench sympy__sympy-24562 base commit)",
+ "snapshot_files": 1944,
+ "snapshot_id": "sympy__sympy-24562",
+ "snapshot_sha256": "6d3b189ce1a746de019970eb4b854a0b14eb177b1a124af3041f8fccf04ff035"
+}

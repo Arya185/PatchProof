@@ -1,0 +1,36 @@
+{
+ "files": {
+  "LIMITATIONS.md": "a04e80d1408d14a97c7659a003991010084372bd6ea4af38231789904e5439fa",
+  "REPRODUCIBILITY.md": "a32f794f7f25bbd40db7e7e5c94cec2d7b6f12ae260b80ee16fd34be00af4734",
+  "analysis.json": "3aaf781e259181d8a2eb1d4c27fad75a72e4e475dc1c5420810347c52130c8e3",
+  "analysis_summary.md": "ca504e2066e77d1793212310f56f40682f4aa639cacfbbfd80da9124d9a7c407",
+  "budget_main/report/budget_ledger.json": "b2559d3a79b734c5278ea3d42136b4aafdcf617e35e2c42487460743b6569684",
+  "budget_pilot/report/budget_ledger.json": "249929c1d3fa3d9643f5d5a1c7dea563ab0a4136165724a8ed8a16a8f66476cc",
+  "commands_and_exit_codes.log": "9948d59cc63670ef44fb9b319bebc8f824c4b64c715928bbcb11524c1cc997ee",
+  "corpus_chunks.json": "44570af4a530ea51bc0c1faa47b9590bed9ffe4a9c73ec5080a081d642fffc21",
+  "corpus_manifest.json": "0e43aa915539c96bd02a2a73cccbf3e767c98dee25bb335acb470900c3c47de6",
+  "main_plan.json": "9354db17fd171505d928d28604ab148506da7ffa855f71f8c6d840dcafd90486",
+  "main_plan.sha256": "36be22323a6fbc698a25930b0cb7b08394e5e1725969fdbcd734c2f82dbd2fc3",
+  "main_results.json": "4d60319b996085be8c16f8094c3d3f08e1f0fa6bee06b65067ca432a57da224a",
+  "pilot_go_decision.json": "bf935b4d436c89d7bcca1199d470b439f9a769416d71f1e9113f305b1a12c25b",
+  "pilot_results.json": "ba48f6e021671ca71466e71bacf3051482dc15ef114a9da24c3765feca915c01",
+  "protocol_manifest.json": "e63c9b323843aeb9c85daebb79cb3a1aa3958f447a45b1865a8d9ec2ddf5169d",
+  "protocol_manifest.sha256": "b9ad3624080ef96238724db4187c94d8f3a343417088025eaf5f521b5cfdf8fe",
+  "protocol_manifest_original.json": "d2301d1552b8c032af6e7399d05d9f61b2d69eb2a0dd82859ea35d64962f3556",
+  "protocol_manifest_original.sha256": "25a4bfdd6b03cd0118ed311f278487d47b4795622ec626768daef013f171c790",
+  "queries.json": "5f097e92df06ef3511f85e7516a9a21c5c26f057fcfd70aaaad398b29bc46c3a",
+  "relevance_labels.json": "e5c8255d7d4a1d44b7d9108551117cb4a6e74f173cbd9a996d4ddae1a66d37b8"
+ },
+ "manifest": "patchproof-finalist-phase9_3-evidence-1",
+ "original_evidence_manifest_sha256": "b66c00236231fca0e2ac57567609d0ffa1d426d54914ab413725d3274fe238d5",
+ "parents": {
+  "phase9_1": {
+   "path": "evidence/finalist/MANIFEST.json",
+   "sha256": "1ba69f377c0c59477575c75bcd1f3fdaf26a9e4f711eaa4232687e8924f698ae"
+  },
+  "phase9_2": {
+   "path": "evidence/finalist/phase9_2/MANIFEST.json",
+   "sha256": "1a0c589a04a9c7388ca0af69d6c8439aa2779b9262c55d2d66988fc60e826002"
+  }
+ }
+}

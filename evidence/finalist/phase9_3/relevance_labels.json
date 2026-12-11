@@ -1,0 +1,607 @@
+{
+ "label_scope": "exact-target only (the definition that produced the query sentence); broader semantic relevance is NOT labelled",
+ "labels": [
+  {
+   "category": "A",
+   "eligible_relevant_chunk_ids": [
+    "ch_9fbdcc0d393c73eb"
+   ],
+   "justification": "the AST definition whose docstring sentence produced the query (exact-target label); no broader semantic relevance is labelled",
+   "qid": "P1",
+   "relevant_file": "sympy/combinatorics/permutations.py",
+   "relevant_span": [
+    2147,
+    2169
+   ],
+   "target_symbol": "Permutation.min"
+  },
+  {
+   "category": "A",
+   "eligible_relevant_chunk_ids": [
+    "ch_d86785e5e9f96654"
+   ],
+   "justification": "the AST definition whose docstring sentence produced the query (exact-target label); no broader semantic relevance is labelled",
+   "qid": "P2",
+   "relevant_file": "sympy/combinatorics/permutations.py",
+   "relevant_span": [
+    2123,
+    2145
+   ],
+   "target_symbol": "Permutation.max"
+  },
+  {
+   "category": "B",
+   "eligible_relevant_chunk_ids": [
+    "ch_1303ce4f9112ff25"
+   ],
+   "justification": "the AST definition whose docstring sentence produced the query (exact-target label); no broader semantic relevance is labelled",
+   "qid": "P3",
+   "relevant_file": "sympy/combinatorics/perm_groups.py",
+   "relevant_span": [
+    1265,
+    1310
+   ],
+   "target_symbol": "PermutationGroup.coset_rank"
+  },
+  {
+   "category": "A",
+   "eligible_relevant_chunk_ids": [
+    "ch_12ed5337001947c2"
+   ],
+   "justification": "the AST definition whose docstring sentence produced the query (exact-target label); no broader semantic relevance is labelled",
+   "qid": "Q01",
+   "relevant_file": "sympy/combinatorics/perm_groups.py",
+   "relevant_span": [
+    887,
+    929
+   ],
+   "target_symbol": "PermutationGroup.coset_table"
+  },
+  {
+   "category": "B",
+   "eligible_relevant_chunk_ids": [
+    "ch_fb4040cf419a3087"
+   ],
+   "justification": "the AST definition whose docstring sentence produced the query (exact-target label); no broader semantic relevance is labelled",
+   "qid": "Q02",
+   "relevant_file": "sympy/ntheory/modular.py",
+   "relevant_span": [
+    25,
+    100
+   ],
+   "target_symbol": "crt"
+  },
+  {
+   "category": "A",
+   "eligible_relevant_chunk_ids": [
+    "ch_0390c45fcc1a27f6"
+   ],
+   "justification": "the AST definition whose docstring sentence produced the query (exact-target label); no broader semantic relevance is labelled",
+   "qid": "Q03",
+   "relevant_file": "sympy/combinatorics/permutations.py",
+   "relevant_span": [
+    2409,
+    2426
+   ],
+   "target_symbol": "Permutation.index"
+  },
+  {
+   "category": "B",
+   "eligible_relevant_chunk_ids": [
+    "ch_b5b9fe01b369505d"
+   ],
+   "justification": "the AST definition whose docstring sentence produced the query (exact-target label); no broader semantic relevance is labelled",
+   "qid": "Q04",
+   "relevant_file": "sympy/ntheory/primetest.py",
+   "relevant_span": [
+    426,
+    496
+   ],
+   "target_symbol": "is_extra_strong_lucas_prp"
+  },
+  {
+   "category": "A",
+   "eligible_relevant_chunk_ids": [
+    "ch_3fd187ef8f4a23d8"
+   ],
+   "justification": "the AST definition whose docstring sentence produced the query (exact-target label); no broader semantic relevance is labelled",
+   "qid": "Q05",
+   "relevant_file": "sympy/ntheory/ecm.py",
+   "relevant_span": [
+    119,
+    151
+   ],
+   "target_symbol": "Point.mont_ladder"
+  },
+  {
+   "category": "B",
+   "eligible_relevant_chunk_ids": [
+    "ch_793eb3f3af958654"
+   ],
+   "justification": "the AST definition whose docstring sentence produced the query (exact-target label); no broader semantic relevance is labelled",
+   "qid": "Q06",
+   "relevant_file": "sympy/ntheory/factor_.py",
+   "relevant_span": [
+    1830,
+    1865
+   ],
+   "target_symbol": "antidivisors"
+  },
+  {
+   "category": "A",
+   "eligible_relevant_chunk_ids": [
+    "ch_48c229abe6647c22"
+   ],
+   "justification": "the AST definition whose docstring sentence produced the query (exact-target label); no broader semantic relevance is labelled",
+   "qid": "Q07",
+   "relevant_file": "sympy/combinatorics/homomorphisms.py",
+   "relevant_span": [
+    248,
+    267
+   ],
+   "target_symbol": "GroupHomomorphism.invert_subgroup"
+  },
+  {
+   "category": "B",
+   "eligible_relevant_chunk_ids": [
+    "ch_d34f3fae96cdd0c9"
+   ],
+   "justification": "the AST definition whose docstring sentence produced the query (exact-target label); no broader semantic relevance is labelled",
+   "qid": "Q08",
+   "relevant_file": "sympy/combinatorics/perm_groups.py",
+   "relevant_span": [
+    1312,
+    1334
+   ],
+   "target_symbol": "PermutationGroup.coset_unrank"
+  },
+  {
+   "category": "A",
+   "eligible_relevant_chunk_ids": [
+    "ch_2287791d9f658c20"
+   ],
+   "justification": "the AST definition whose docstring sentence produced the query (exact-target label); no broader semantic relevance is labelled",
+   "qid": "Q09",
+   "relevant_file": "sympy/combinatorics/permutations.py",
+   "relevant_span": [
+    1381,
+    1399
+   ],
+   "target_symbol": "Permutation.commutes_with"
+  },
+  {
+   "category": "B",
+   "eligible_relevant_chunk_ids": [
+    "ch_1888dfc43d715bc5"
+   ],
+   "justification": "the AST definition whose docstring sentence produced the query (exact-target label); no broader semantic relevance is labelled",
+   "qid": "Q10",
+   "relevant_file": "sympy/combinatorics/tensor_can.py",
+   "relevant_span": [
+    1007,
+    1032
+   ],
+   "target_symbol": "get_minimal_bsgs"
+  },
+  {
+   "category": "A",
+   "eligible_relevant_chunk_ids": [
+    "ch_63f019f6523251c8"
+   ],
+   "justification": "the AST definition whose docstring sentence produced the query (exact-target label); no broader semantic relevance is labelled",
+   "qid": "Q11",
+   "relevant_file": "sympy/ntheory/qs.py",
+   "relevant_span": [
+    33,
+    46
+   ],
+   "target_symbol": "SievePolynomial.eval"
+  },
+  {
+   "category": "B",
+   "eligible_relevant_chunk_ids": [
+    "ch_1e03e94221a65be5"
+   ],
+   "justification": "the AST definition whose docstring sentence produced the query (exact-target label); no broader semantic relevance is labelled",
+   "qid": "Q12",
+   "relevant_file": "sympy/combinatorics/named_groups.py",
+   "relevant_span": [
+    8,
+    53
+   ],
+   "target_symbol": "AbelianGroup"
+  },
+  {
+   "category": "A",
+   "eligible_relevant_chunk_ids": [
+    "ch_5b5f4bccd71736d7"
+   ],
+   "justification": "the AST definition whose docstring sentence produced the query (exact-target label); no broader semantic relevance is labelled",
+   "qid": "Q13",
+   "relevant_file": "sympy/combinatorics/prufer.py",
+   "relevant_span": [
+    124,
+    141
+   ],
+   "target_symbol": "Prufer.size"
+  },
+  {
+   "category": "B",
+   "eligible_relevant_chunk_ids": [
+    "ch_53df66f465ebaabd"
+   ],
+   "justification": "the AST definition whose docstring sentence produced the query (exact-target label); no broader semantic relevance is labelled",
+   "qid": "Q14",
+   "relevant_file": "sympy/combinatorics/perm_groups.py",
+   "relevant_span": [
+    2086,
+    2130
+   ],
+   "target_symbol": "PermutationGroup.is_normal"
+  },
+  {
+   "category": "A",
+   "eligible_relevant_chunk_ids": [
+    "ch_72239c3fd71299c4"
+   ],
+   "justification": "the AST definition whose docstring sentence produced the query (exact-target label); no broader semantic relevance is labelled",
+   "qid": "Q15",
+   "relevant_file": "sympy/combinatorics/tensor_can.py",
+   "relevant_span": [
+    858,
+    892
+   ],
+   "target_symbol": "perm_af_direct_product"
+  },
+  {
+   "category": "B",
+   "eligible_relevant_chunk_ids": [
+    "ch_5036561081029ef1"
+   ],
+   "justification": "the AST definition whose docstring sentence produced the query (exact-target label); no broader semantic relevance is labelled",
+   "qid": "Q16",
+   "relevant_file": "sympy/combinatorics/permutations.py",
+   "relevant_span": [
+    2311,
+    2336
+   ],
+   "target_symbol": "Permutation.order"
+  },
+  {
+   "category": "A",
+   "eligible_relevant_chunk_ids": [
+    "ch_ad77b1f5b2241e1f"
+   ],
+   "justification": "the AST definition whose docstring sentence produced the query (exact-target label); no broader semantic relevance is labelled",
+   "qid": "Q17",
+   "relevant_file": "sympy/combinatorics/fp_groups.py",
+   "relevant_span": [
+    123,
+    159
+   ],
+   "target_symbol": "FpGroup.subgroup"
+  },
+  {
+   "category": "B",
+   "eligible_relevant_chunk_ids": [
+    "ch_d67ae1eff6b92cc6"
+   ],
+   "justification": "the AST definition whose docstring sentence produced the query (exact-target label); no broader semantic relevance is labelled",
+   "qid": "Q18",
+   "relevant_file": "sympy/combinatorics/homomorphisms.py",
+   "relevant_span": [
+    63,
+    107
+   ],
+   "target_symbol": "GroupHomomorphism.invert"
+  },
+  {
+   "category": "A",
+   "eligible_relevant_chunk_ids": [
+    "ch_3764e1c5cdf5efc7"
+   ],
+   "justification": "the AST definition whose docstring sentence produced the query (exact-target label); no broader semantic relevance is labelled",
+   "qid": "Q19",
+   "relevant_file": "sympy/combinatorics/permutations.py",
+   "relevant_span": [
+    2280,
+    2309
+   ],
+   "target_symbol": "Permutation.signature"
+  },
+  {
+   "category": "A",
+   "eligible_relevant_chunk_ids": [
+    "ch_0ec35f03240eb67b"
+   ],
+   "justification": "the AST definition whose docstring sentence produced the query (exact-target label); no broader semantic relevance is labelled",
+   "qid": "Q20",
+   "relevant_file": "sympy/combinatorics/pc_groups.py",
+   "relevant_span": [
+    693,
+    709
+   ],
+   "target_symbol": "Collector.constructive_membership_test"
+  },
+  {
+   "category": "A",
+   "eligible_relevant_chunk_ids": [
+    "ch_336ac6c52a9c39f5"
+   ],
+   "justification": "the AST definition whose docstring sentence produced the query (exact-target label); no broader semantic relevance is labelled",
+   "qid": "Q21",
+   "relevant_file": "sympy/combinatorics/partitions.py",
+   "relevant_span": [
+    690,
+    722
+   ],
+   "target_symbol": "RGS_unrank"
+  },
+  {
+   "category": "A",
+   "eligible_relevant_chunk_ids": [
+    "ch_0fc058943e9e0b24"
+   ],
+   "justification": "the AST definition whose docstring sentence produced the query (exact-target label); no broader semantic relevance is labelled",
+   "qid": "Q22",
+   "relevant_file": "sympy/combinatorics/free_groups.py",
+   "relevant_span": [
+    598,
+    622
+   ],
+   "target_symbol": "FreeGroupElement.eliminate_words"
+  },
+  {
+   "category": "A",
+   "eligible_relevant_chunk_ids": [
+    "ch_65a18b05b015c49f"
+   ],
+   "justification": "the AST definition whose docstring sentence produced the query (exact-target label); no broader semantic relevance is labelled",
+   "qid": "Q23",
+   "relevant_file": "sympy/combinatorics/coset_table.py",
+   "relevant_span": [
+    801,
+    827
+   ],
+   "target_symbol": "CosetTable.compress"
+  },
+  {
+   "category": "A",
+   "eligible_relevant_chunk_ids": [
+    "ch_c2a0619e739ee7f1"
+   ],
+   "justification": "the AST definition whose docstring sentence produced the query (exact-target label); no broader semantic relevance is labelled",
+   "qid": "Q24",
+   "relevant_file": "sympy/combinatorics/partitions.py",
+   "relevant_span": [
+    120,
+    134
+   ],
+   "target_symbol": "Partition.partition"
+  },
+  {
+   "category": "A",
+   "eligible_relevant_chunk_ids": [
+    "ch_0958e909a79bfadb"
+   ],
+   "justification": "the AST definition whose docstring sentence produced the query (exact-target label); no broader semantic relevance is labelled",
+   "qid": "Q25",
+   "relevant_file": "sympy/combinatorics/fp_groups.py",
+   "relevant_span": [
+    805,
+    825
+   ],
+   "target_symbol": "try_descendant"
+  },
+  {
+   "category": "A",
+   "eligible_relevant_chunk_ids": [
+    "ch_504673b2fd947585"
+   ],
+   "justification": "the AST definition whose docstring sentence produced the query (exact-target label); no broader semantic relevance is labelled",
+   "qid": "Q26",
+   "relevant_file": "sympy/combinatorics/perm_groups.py",
+   "relevant_span": [
+    641,
+    688
+   ],
+   "target_symbol": "PermutationGroup.basic_stabilizers"
+  },
+  {
+   "category": "A",
+   "eligible_relevant_chunk_ids": [
+    "ch_e3a913fc299282ec"
+   ],
+   "justification": "the AST definition whose docstring sentence produced the query (exact-target label); no broader semantic relevance is labelled",
+   "qid": "Q27",
+   "relevant_file": "sympy/combinatorics/permutations.py",
+   "relevant_span": [
+    1303,
+    1309
+   ],
+   "target_symbol": "Permutation.mul_inv"
+  },
+  {
+   "category": "A",
+   "eligible_relevant_chunk_ids": [
+    "ch_75440432035cdeb4"
+   ],
+   "justification": "the AST definition whose docstring sentence produced the query (exact-target label); no broader semantic relevance is labelled",
+   "qid": "Q28",
+   "relevant_file": "sympy/combinatorics/permutations.py",
+   "relevant_span": [
+    2359,
+    2384
+   ],
+   "target_symbol": "Permutation.cycle_structure"
+  },
+  {
+   "category": "A",
+   "eligible_relevant_chunk_ids": [
+    "ch_05f3de00e60987a8"
+   ],
+   "justification": "the AST definition whose docstring sentence produced the query (exact-target label); no broader semantic relevance is labelled",
+   "qid": "Q29",
+   "relevant_file": "sympy/combinatorics/generators.py",
+   "relevant_span": [
+    62,
+    95
+   ],
+   "target_symbol": "dihedral"
+  },
+  {
+   "category": "A",
+   "eligible_relevant_chunk_ids": [
+    "ch_bd1cec13b1fbd9d8"
+   ],
+   "justification": "the AST definition whose docstring sentence produced the query (exact-target label); no broader semantic relevance is labelled",
+   "qid": "Q30",
+   "relevant_file": "sympy/combinatorics/pc_groups.py",
+   "relevant_span": [
+    507,
+    574
+   ],
+   "target_symbol": "Collector.exponent_vector"
+  },
+  {
+   "category": "A",
+   "eligible_relevant_chunk_ids": [
+    "ch_1d155a055d2498e8"
+   ],
+   "justification": "the AST definition whose docstring sentence produced the query (exact-target label); no broader semantic relevance is labelled",
+   "qid": "Q31",
+   "relevant_file": "sympy/combinatorics/coset_table.py",
+   "relevant_span": [
+    842,
+    870
+   ],
+   "target_symbol": "CosetTable.coset_representative"
+  },
+  {
+   "category": "A",
+   "eligible_relevant_chunk_ids": [
+    "ch_8fa1536f224863cc"
+   ],
+   "justification": "the AST definition whose docstring sentence produced the query (exact-target label); no broader semantic relevance is labelled",
+   "qid": "Q32",
+   "relevant_file": "sympy/ntheory/factor_.py",
+   "relevant_span": [
+    1459,
+    1517
+   ],
+   "target_symbol": "factorrat"
+  },
+  {
+   "category": "A",
+   "eligible_relevant_chunk_ids": [
+    "ch_bc9c71e21eabd35b"
+   ],
+   "justification": "the AST definition whose docstring sentence produced the query (exact-target label); no broader semantic relevance is labelled",
+   "qid": "Q33",
+   "relevant_file": "sympy/combinatorics/perm_groups.py",
+   "relevant_span": [
+    2930,
+    2944
+   ],
+   "target_symbol": "PermutationGroup.orbits"
+  },
+  {
+   "category": "A",
+   "eligible_relevant_chunk_ids": [
+    "ch_4bb5c13a6bc4f773"
+   ],
+   "justification": "the AST definition whose docstring sentence produced the query (exact-target label); no broader semantic relevance is labelled",
+   "qid": "Q34",
+   "relevant_file": "sympy/combinatorics/coset_table.py",
+   "relevant_span": [
+    1162,
+    1195
+   ],
+   "target_symbol": "modified_coset_enumeration_r"
+  },
+  {
+   "category": "A",
+   "eligible_relevant_chunk_ids": [
+    "ch_98a5aa073d761a28"
+   ],
+   "justification": "the AST definition whose docstring sentence produced the query (exact-target label); no broader semantic relevance is labelled",
+   "qid": "Q35",
+   "relevant_file": "sympy/combinatorics/partitions.py",
+   "relevant_span": [
+    653,
+    687
+   ],
+   "target_symbol": "RGS_enum"
+  },
+  {
+   "category": "A",
+   "eligible_relevant_chunk_ids": [
+    "ch_d2f45fd68ca940d0"
+   ],
+   "justification": "the AST definition whose docstring sentence produced the query (exact-target label); no broader semantic relevance is labelled",
+   "qid": "Q36",
+   "relevant_file": "sympy/ntheory/ecm.py",
+   "relevant_span": [
+    59,
+    94
+   ],
+   "target_symbol": "Point.add"
+  },
+  {
+   "category": "A",
+   "eligible_relevant_chunk_ids": [
+    "ch_4c645afab033cc91"
+   ],
+   "justification": "the AST definition whose docstring sentence produced the query (exact-target label); no broader semantic relevance is labelled",
+   "qid": "Q37",
+   "relevant_file": "sympy/combinatorics/fp_groups.py",
+   "relevant_span": [
+    1245,
+    1283
+   ],
+   "target_symbol": "elimination_technique_2"
+  },
+  {
+   "category": "A",
+   "eligible_relevant_chunk_ids": [
+    "ch_57c8aa0d935bd00c"
+   ],
+   "justification": "the AST definition whose docstring sentence produced the query (exact-target label); no broader semantic relevance is labelled",
+   "qid": "Q38",
+   "relevant_file": "sympy/combinatorics/rewritingsystem_fsm.py",
+   "relevant_span": [
+    46,
+    57
+   ],
+   "target_symbol": "StateMachine.add_state"
+  },
+  {
+   "category": "A",
+   "eligible_relevant_chunk_ids": [
+    "ch_f9d749d4ab39a3bb"
+   ],
+   "justification": "the AST definition whose docstring sentence produced the query (exact-target label); no broader semantic relevance is labelled",
+   "qid": "Q39",
+   "relevant_file": "sympy/combinatorics/coset_table.py",
+   "relevant_span": [
+    673,
+    703
+   ],
+   "target_symbol": "CosetTable.process_deductions"
+  },
+  {
+   "category": "A",
+   "eligible_relevant_chunk_ids": [
+    "ch_f556d7970c1d26dc"
+   ],
+   "justification": "the AST definition whose docstring sentence produced the query (exact-target label); no broader semantic relevance is labelled",
+   "qid": "Q40",
+   "relevant_file": "sympy/ntheory/factor_.py",
+   "relevant_span": [
+    2132,
+    2196
+   ],
+   "target_symbol": "core"
+  }
+ ]
+}

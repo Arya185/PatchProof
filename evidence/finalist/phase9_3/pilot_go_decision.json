@@ -1,0 +1,24 @@
+{
+ "decision": "GO",
+ "criteria": {
+  "all three conditions evaluated for all 3 pilot queries": true,
+  "candidate pool and labels identical across conditions": true,
+  "embedding/rerank responses integral, ranking aligned (no malformed-response failures; 201 texts -> 201 vectors per call; shortlist 30 reranked)": true,
+  "request accounting works (ledger rows; credits reported for all embedding/rerank calls; metadata has none)": true,
+  "projected main run fits the authorization (see projection)": true,
+  "no protected artifact modified (verified separately after the pilot; see integrity check in status)": true,
+  "no methodological defect observed": true
+ },
+ "pilot_resources": {
+  "embedding_requests": 13,
+  "rerank_requests": 3,
+  "credits": 495,
+  "http_attempts": 17,
+  "embed_credit_mean": 33.92307692307692,
+  "embed_credit_max": 50,
+  "rerank_credit_mean": 18.0,
+  "rerank_credit_max": 20
+ },
+ "pilot_note": "pilot rankings were NOT used for the subset choice; the choice below uses only resource projections",
+ "observed_in_pilot": "P1/P2/P3: B0 had the target at rank 1 for all three; the target was BM25 pool rank 1 in all three"
+}

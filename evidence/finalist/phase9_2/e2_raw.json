@@ -1,0 +1,1683 @@
+{
+ "experiment": "E2 controlled prompt comparison",
+ "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+ "max_tokens_each_request": 640,
+ "temperature": 0.0,
+ "reasoning_effort": "none",
+ "limits": {
+  "logical_generation": 24,
+  "http_attempts": 36,
+  "input_tokens": 60000,
+  "output_tokens": 12000,
+  "wall_s": 2700.0,
+  "max_retries_per_request": 1,
+  "verifier_requests": 24,
+  "credit_soft_target": 2500.0
+ },
+ "plan": [
+  [
+   "G1_legacy_compatible",
+   "P0"
+  ],
+  [
+   "G2_documentation_example",
+   "P1"
+  ],
+  [
+   "G3_incomplete_applicability",
+   "P0"
+  ],
+  [
+   "G4_unsupported_ambiguous",
+   "P1"
+  ]
+ ],
+ "paid_wall_seconds": 22.7,
+ "runs": [
+  {
+   "fixture": "G1_legacy_compatible",
+   "condition": "P0",
+   "error": null,
+   "prepare_status": "ABSTAIN",
+   "prepare_reason": "NO_USABLE_SPECIFICATION",
+   "requests": 2,
+   "seconds": 4.07,
+   "calls": [
+    {
+     "content": "{\"tests\": [{\"spec_version\": \"ecv-spec-2\", \"test_id\": \"t1_initials_example\", \"constraint_id\": \"con_initials\", \"approved_module\": \"pkg.text\", \"approved_symbol\": \"initials\", \"inputs\": [{\"op\": \"str\", \"value\": \"Ada Lovelace\"}], \"preconditions\": [], \"assertion\": {\"relation\": \"eq\", \"actual\": {\"op\": \"result\"}}, \"grounding\": [{\"evidence_id\": \"ev_5f5b1dd5278e870a\", \"evidence_sha256\": \"31f933aab0677c1d1dc855ff680a83ebe7a67a2473939ff0c976ef56856c65a6\", \"span_start\": 0, \"span_end\": 36, \"constraint_id\": \"con_initials\", \"rule_id\": \"explicit_example\", \"rule_params\": {}}]}], \"unsupported_constraints\": [{\"constraint_id\": \"con_initials\", \"reason\": \"The public_issue evidence (ev_c4fe600598299f4a) states a general property about upper-case initials, which is not expressible by any registered behavioral rule; only the explicit example form is supported.\"}]}",
+     "finish_reason": "stop",
+     "prompt_tokens": 1184,
+     "completion_tokens": 279,
+     "reasoning_tokens": 0,
+     "credits": 69.0,
+     "seconds": 2.77,
+     "request_bytes": 4318,
+     "messages_sha256": "4ff7aad1d58346bd55ea9b25a496e32483d41f55b01612c972ef1ef875c250f9"
+    },
+    {
+     "content": "{\"tests\": [{\"spec_version\": \"ecv-spec-2\", \"test_id\": \"t1_initials_example\", \"constraint_id\": \"con_initials\", \"approved_module\": \"initials\", \"approved_symbol\": \"initials\", \"inputs\": [{\"op\": \"str\", \"value\": \"Ada Lovelace\"}], \"preconditions\": [], \"assertion\": {\"relation\": \"eq\", \"actual\": {\"op\": \"result\"}}, \"grounding\": [{\"evidence_id\": \"ev_5f5b1dd5278e870a\", \"evidence_sha256\": \"31f933aab0677c1d1dc855ff680a83ebe7a67a2473939ff0c976ef56856c65a6\", \"span_start\": 0, \"span_end\": 36, \"constraint_id\": \"con_initials\", \"rule_id\": \"explicit_example\", \"rule_params\": {}}]}], \"unsupported_constraints\": []}",
+     "finish_reason": "stop",
+     "prompt_tokens": 1387,
+     "completion_tokens": 218,
+     "reasoning_tokens": 0,
+     "credits": 68.0,
+     "seconds": 1.3,
+     "request_bytes": 5090,
+     "messages_sha256": "16fe90cb7bc129633017f64b93f698a28c918dc106f89d83d750b4e51f557a80"
+    }
+   ],
+   "diagnostics": [
+    {
+     "spec_id": "t1_initials_example",
+     "round": 1,
+     "spec_schema_version": "ecv-spec-2",
+     "constraint_id": "con_initials",
+     "evidence_ids": [
+      "ev_5f5b1dd5278e870a"
+     ],
+     "classification": "required",
+     "stage": "semantic",
+     "outcome": "REJECTED",
+     "rejection_kind": "semantic",
+     "reason_codes": [
+      "MODULE_NOT_IN_SNAPSHOT"
+     ],
+     "excerpt": "{\"approved_symbol\": \"initials\", \"constraint_id\": \"con_initials\", \"n_inputs\": 1, \"n_preconditions\": 0, \"relation\": \"eq\", \"rule_id\": \"explicit_example\", \"test_id\": \"t1_initials_example\"}",
+     "unsupported_capabilities": [],
+     "missing_preconditions": [],
+     "oracle_grounding_failure": null,
+     "schema_ok": true,
+     "semantic_ok": false,
+     "oracle_ok": false,
+     "baseline_ok": null,
+     "correction_attempted": true,
+     "correction_outcome": "STILL_REJECTED",
+     "spec_digest": "849274bf8e0667b05fc282e70ee960a2d11ba8ec05b234e680f84848cec9ca45",
+     "provider_output_sha256": "4feec9b091de7edc44083b04ab3df25ab950508692d56dca8a9902cccd35859a",
+     "schema_outcome": "OK",
+     "expression_outcome": "OK",
+     "evidence_identity_outcome": "NOT_RUN",
+     "span_outcome": "NOT_RUN",
+     "rule_outcome": "NOT_RUN",
+     "derivation_outcome": "NOT_RUN",
+     "precondition_outcome": "NOT_RUN",
+     "quarantine_reason": "MODULE_NOT_IN_SNAPSHOT"
+    },
+    {
+     "spec_id": "t1_initials_example",
+     "round": 2,
+     "spec_schema_version": "ecv-spec-2",
+     "constraint_id": "con_initials",
+     "evidence_ids": [
+      "ev_5f5b1dd5278e870a"
+     ],
+     "classification": "required",
+     "stage": "semantic",
+     "outcome": "REJECTED",
+     "rejection_kind": "semantic",
+     "reason_codes": [
+      "MODULE_NOT_IN_SNAPSHOT"
+     ],
+     "excerpt": "{\"approved_symbol\": \"initials\", \"constraint_id\": \"con_initials\", \"n_inputs\": 1, \"n_preconditions\": 0, \"relation\": \"eq\", \"rule_id\": \"explicit_example\", \"test_id\": \"t1_initials_example\"}",
+     "unsupported_capabilities": [],
+     "missing_preconditions": [],
+     "oracle_grounding_failure": null,
+     "schema_ok": true,
+     "semantic_ok": false,
+     "oracle_ok": false,
+     "baseline_ok": null,
+     "correction_attempted": false,
+     "correction_outcome": null,
+     "spec_digest": "849274bf8e0667b05fc282e70ee960a2d11ba8ec05b234e680f84848cec9ca45",
+     "provider_output_sha256": "07f5dc81b3e5bb67d8f93c4182628a200b8d6f00abb99a526eec254947b53019",
+     "schema_outcome": "OK",
+     "expression_outcome": "OK",
+     "evidence_identity_outcome": "NOT_RUN",
+     "span_outcome": "NOT_RUN",
+     "rule_outcome": "NOT_RUN",
+     "derivation_outcome": "NOT_RUN",
+     "precondition_outcome": "NOT_RUN",
+     "quarantine_reason": "MODULE_NOT_IN_SNAPSHOT"
+    }
+   ],
+   "retained": {},
+   "baseline_classes": {},
+   "correction": {
+    "requests": 1,
+    "initial_generated": 1,
+    "initial_usable": 0,
+    "corrected_generated": 1,
+    "newly_usable": 0,
+    "final_usable": 0,
+    "remaining_uncovered": [
+     "con_initials"
+    ]
+   },
+   "coverage": {
+    "required_uncovered": [
+     "con_initials"
+    ],
+    "defect_uncovered": [
+     "con_initials"
+    ]
+   },
+   "doc_divergences": null,
+   "snapshot_digest_modules": "636c90222fed865cba9edbbbbb981c36f3b98c0c406d8344c8c4c19c5a39896a"
+  },
+  {
+   "fixture": "G1_legacy_compatible",
+   "condition": "P1",
+   "error": null,
+   "prepare_status": "ABSTAIN",
+   "prepare_reason": "NO_USABLE_SPECIFICATION",
+   "requests": 2,
+   "seconds": 3.11,
+   "calls": [
+    {
+     "content": "{\"tests\": [{\"spec_version\": \"ecv-spec-2\", \"test_id\": \"t1_initials_example\", \"constraint_id\": \"con_initials\", \"approved_module\": \"pkg.textutil\", \"approved_symbol\": \"initials\", \"inputs\": [{\"op\": \"str\", \"value\": \"Ada Lovelace\"}], \"preconditions\": [], \"assertion\": {\"relation\": \"eq\", \"actual\": {\"op\": \"result\"}}, \"grounding\": [{\"evidence_id\": \"ev_5f5b1dd5278e870a\", \"evidence_sha256\": \"31f933aab0677c1d1dc855ff680a83ebe7a67a2473939ff0c976ef56856c65a6\", \"span_start\": 0, \"span_end\": 36, \"constraint_id\": \"con_initials\", \"rule_id\": \"explicit_example\", \"rule_params\": {}}]}], \"unsupported_constraints\": [{\"constraint_id\": \"con_initials\", \"reason\": \"ev_c4fe600598299f4a is a public_issue describing a defect (lower-case output) but does not match any registered rule form (no explicit example, member, length, or median/mean form), so it cannot be grounded.\"}]}",
+     "finish_reason": "stop",
+     "prompt_tokens": 2159,
+     "completion_tokens": 287,
+     "reasoning_tokens": 0,
+     "credits": 100.0,
+     "seconds": 1.58,
+     "request_bytes": 8561,
+     "messages_sha256": "a52069db7ba7c412e7bf80ff66283540982cb75944c93b0378131e1897d91561"
+    },
+    {
+     "content": "{\"tests\": [{\"spec_version\": \"ecv-spec-2\", \"test_id\": \"t1_initials_example\", \"constraint_id\": \"con_initials\", \"approved_module\": \"initials\", \"approved_symbol\": \"initials\", \"inputs\": [{\"op\": \"str\", \"value\": \"Ada Lovelace\"}], \"preconditions\": [], \"assertion\": {\"relation\": \"eq\", \"actual\": {\"op\": \"result\"}}, \"grounding\": [{\"evidence_id\": \"ev_5f5b1dd5278e870a\", \"evidence_sha256\": \"31f933aab0677c1d1dc855ff680a83ebe7a67a2473939ff0c976ef56856c65a6\", \"span_start\": 0, \"span_end\": 37, \"constraint_id\": \"con_initials\", \"rule_id\": \"explicit_example\", \"rule_params\": {}}]}], \"unsupported_constraints\": []}",
+     "finish_reason": "stop",
+     "prompt_tokens": 2711,
+     "completion_tokens": 218,
+     "reasoning_tokens": 0,
+     "credits": 108.0,
+     "seconds": 1.53,
+     "request_bytes": 10714,
+     "messages_sha256": "27a84cb3589d006ed4fc6fc03b2f81e2ba26b770d572f4775a96b95bb61c2489"
+    }
+   ],
+   "diagnostics": [
+    {
+     "spec_id": "t1_initials_example",
+     "round": 1,
+     "spec_schema_version": "ecv-spec-2",
+     "constraint_id": "con_initials",
+     "evidence_ids": [
+      "ev_5f5b1dd5278e870a"
+     ],
+     "classification": "required",
+     "stage": "semantic",
+     "outcome": "REJECTED",
+     "rejection_kind": "semantic",
+     "reason_codes": [
+      "MODULE_NOT_IN_SNAPSHOT"
+     ],
+     "excerpt": "{\"approved_symbol\": \"initials\", \"constraint_id\": \"con_initials\", \"n_inputs\": 1, \"n_preconditions\": 0, \"relation\": \"eq\", \"rule_id\": \"explicit_example\", \"test_id\": \"t1_initials_example\"}",
+     "unsupported_capabilities": [],
+     "missing_preconditions": [],
+     "oracle_grounding_failure": null,
+     "schema_ok": true,
+     "semantic_ok": false,
+     "oracle_ok": false,
+     "baseline_ok": null,
+     "correction_attempted": true,
+     "correction_outcome": "STILL_REJECTED",
+     "spec_digest": "849274bf8e0667b05fc282e70ee960a2d11ba8ec05b234e680f84848cec9ca45",
+     "provider_output_sha256": "41726be9b7df0e5de66342717ac331d4dbfdaab37ca453cf05ccf7f1ea7d4d26",
+     "schema_outcome": "OK",
+     "expression_outcome": "OK",
+     "evidence_identity_outcome": "NOT_RUN",
+     "span_outcome": "NOT_RUN",
+     "rule_outcome": "NOT_RUN",
+     "derivation_outcome": "NOT_RUN",
+     "precondition_outcome": "NOT_RUN",
+     "quarantine_reason": "MODULE_NOT_IN_SNAPSHOT"
+    },
+    {
+     "spec_id": "t1_initials_example",
+     "round": 2,
+     "spec_schema_version": "ecv-spec-2",
+     "constraint_id": "con_initials",
+     "evidence_ids": [
+      "ev_5f5b1dd5278e870a"
+     ],
+     "classification": "required",
+     "stage": "semantic",
+     "outcome": "REJECTED",
+     "rejection_kind": "semantic",
+     "reason_codes": [
+      "MODULE_NOT_IN_SNAPSHOT"
+     ],
+     "excerpt": "{\"approved_symbol\": \"initials\", \"constraint_id\": \"con_initials\", \"n_inputs\": 1, \"n_preconditions\": 0, \"relation\": \"eq\", \"rule_id\": \"explicit_example\", \"test_id\": \"t1_initials_example\"}",
+     "unsupported_capabilities": [],
+     "missing_preconditions": [],
+     "oracle_grounding_failure": null,
+     "schema_ok": true,
+     "semantic_ok": false,
+     "oracle_ok": false,
+     "baseline_ok": null,
+     "correction_attempted": false,
+     "correction_outcome": null,
+     "spec_digest": "849274bf8e0667b05fc282e70ee960a2d11ba8ec05b234e680f84848cec9ca45",
+     "provider_output_sha256": "e761728c3ebed4e54849c2f8ffb202e8b283db6b2f6727a058b6bf3548376690",
+     "schema_outcome": "OK",
+     "expression_outcome": "OK",
+     "evidence_identity_outcome": "NOT_RUN",
+     "span_outcome": "NOT_RUN",
+     "rule_outcome": "NOT_RUN",
+     "derivation_outcome": "NOT_RUN",
+     "precondition_outcome": "NOT_RUN",
+     "quarantine_reason": "MODULE_NOT_IN_SNAPSHOT"
+    }
+   ],
+   "retained": {},
+   "baseline_classes": {},
+   "correction": {
+    "requests": 1,
+    "initial_generated": 1,
+    "initial_usable": 0,
+    "corrected_generated": 1,
+    "newly_usable": 0,
+    "final_usable": 0,
+    "remaining_uncovered": [
+     "con_initials"
+    ]
+   },
+   "coverage": {
+    "required_uncovered": [
+     "con_initials"
+    ],
+    "defect_uncovered": [
+     "con_initials"
+    ]
+   },
+   "doc_divergences": [],
+   "snapshot_digest_modules": "636c90222fed865cba9edbbbbb981c36f3b98c0c406d8344c8c4c19c5a39896a"
+  },
+  {
+   "fixture": "G2_documentation_example",
+   "condition": "P1",
+   "error": null,
+   "prepare_status": "ABSTAIN",
+   "prepare_reason": "NO_USABLE_SPECIFICATION",
+   "requests": 2,
+   "seconds": 2.92,
+   "calls": [
+    {
+     "content": "{\"tests\": [{\"spec_version\": \"ecv-spec-2\", \"test_id\": \"t1_doc_example_rotate_left\", \"constraint_id\": \"con_rotate\", \"approved_module\": \"pkg.textutil\", \"approved_symbol\": \"rotate_left\", \"inputs\": [{\"op\": \"list\", \"items\": [{\"op\": \"int\", \"value\": 1}, {\"op\": \"int\", \"value\": 2}, {\"op\": \"int\", \"value\": 3}, {\"op\": \"int\", \"value\": 4}]}, {\"op\": \"int\", \"value\": 1}], \"preconditions\": [], \"assertion\": {\"relation\": \"eq\", \"actual\": {\"op\": \"result\"}}, \"grounding\": [{\"evidence_id\": \"ev_de68562ec7191437\", \"evidence_sha256\": \"da603258a841e6cb0b8919879e720e55e6c28257673368ce9b0b2b052e007fce\", \"span_start\": 0, \"span_end\": 45, \"constraint_id\": \"con_rotate\", \"rule_id\": \"doc_example\", \"rule_params\": {}}]}], \"unsupported_constraints\": []}",
+     "finish_reason": "stop",
+     "prompt_tokens": 2048,
+     "completion_tokens": 273,
+     "reasoning_tokens": 0,
+     "credits": 95.0,
+     "seconds": 1.37,
+     "request_bytes": 8228,
+     "messages_sha256": "8df355734134ec82647a21c10b87d5e579df681638b7666c29a41ecfc885907e"
+    },
+    {
+     "content": "{\"tests\": [{\"spec_version\": \"ecv-spec-2\", \"test_id\": \"t1_doc_example_rotate_left\", \"constraint_id\": \"con_rotate\", \"approved_module\": \"rotate_left\", \"approved_symbol\": \"rotate_left\", \"inputs\": [{\"op\": \"list\", \"items\": [{\"op\": \"int\", \"value\": 1}, {\"op\": \"int\", \"value\": 2}, {\"op\": \"int\", \"value\": 3}, {\"op\": \"int\", \"value\": 4}]}, {\"op\": \"int\", \"value\": 1}], \"preconditions\": [], \"assertion\": {\"relation\": \"eq\", \"actual\": {\"op\": \"result\"}}, \"grounding\": [{\"evidence_id\": \"ev_de68562ec7191437\", \"evidence_sha256\": \"da603258a841e6cb0b8919879e720e55e6c28257673368ce9b0b2b052e007fce\", \"span_start\": 0, \"span_end\": 44, \"constraint_id\": \"con_rotate\", \"rule_id\": \"doc_example\", \"rule_params\": {}}]}], \"unsupported_constraints\": []}",
+     "finish_reason": "stop",
+     "prompt_tokens": 2603,
+     "completion_tokens": 271,
+     "reasoning_tokens": 0,
+     "credits": 111.0,
+     "seconds": 1.55,
+     "request_bytes": 10384,
+     "messages_sha256": "b85c7e69c9c693f850b55b4df1d309b4c116da1507aa59cdf687583a572c4006"
+    }
+   ],
+   "diagnostics": [
+    {
+     "spec_id": "t1_doc_example_rotate_left",
+     "round": 1,
+     "spec_schema_version": "ecv-spec-2",
+     "constraint_id": "con_rotate",
+     "evidence_ids": [
+      "ev_de68562ec7191437"
+     ],
+     "classification": "required",
+     "stage": "semantic",
+     "outcome": "REJECTED",
+     "rejection_kind": "semantic",
+     "reason_codes": [
+      "MODULE_NOT_IN_SNAPSHOT"
+     ],
+     "excerpt": "{\"approved_symbol\": \"rotate_left\", \"constraint_id\": \"con_rotate\", \"n_inputs\": 2, \"n_preconditions\": 0, \"relation\": \"eq\", \"rule_id\": \"doc_example\", \"test_id\": \"t1_doc_example_rotate_left\"}",
+     "unsupported_capabilities": [],
+     "missing_preconditions": [],
+     "oracle_grounding_failure": null,
+     "schema_ok": true,
+     "semantic_ok": false,
+     "oracle_ok": false,
+     "baseline_ok": null,
+     "correction_attempted": true,
+     "correction_outcome": "STILL_REJECTED",
+     "spec_digest": "144658cbd909015e4b3f3113a112481f9bec5377faba0565e648f92680387b23",
+     "provider_output_sha256": "3abde174c160f24cf6a890825852feec0615bfaf29db809e4033b55207050511",
+     "schema_outcome": "OK",
+     "expression_outcome": "OK",
+     "evidence_identity_outcome": "NOT_RUN",
+     "span_outcome": "NOT_RUN",
+     "rule_outcome": "NOT_RUN",
+     "derivation_outcome": "NOT_RUN",
+     "precondition_outcome": "NOT_RUN",
+     "quarantine_reason": "MODULE_NOT_IN_SNAPSHOT"
+    },
+    {
+     "spec_id": "t1_doc_example_rotate_left",
+     "round": 2,
+     "spec_schema_version": "ecv-spec-2",
+     "constraint_id": "con_rotate",
+     "evidence_ids": [
+      "ev_de68562ec7191437"
+     ],
+     "classification": "required",
+     "stage": "semantic",
+     "outcome": "REJECTED",
+     "rejection_kind": "semantic",
+     "reason_codes": [
+      "MODULE_NOT_IN_SNAPSHOT"
+     ],
+     "excerpt": "{\"approved_symbol\": \"rotate_left\", \"constraint_id\": \"con_rotate\", \"n_inputs\": 2, \"n_preconditions\": 0, \"relation\": \"eq\", \"rule_id\": \"doc_example\", \"test_id\": \"t1_doc_example_rotate_left\"}",
+     "unsupported_capabilities": [],
+     "missing_preconditions": [],
+     "oracle_grounding_failure": null,
+     "schema_ok": true,
+     "semantic_ok": false,
+     "oracle_ok": false,
+     "baseline_ok": null,
+     "correction_attempted": false,
+     "correction_outcome": null,
+     "spec_digest": "144658cbd909015e4b3f3113a112481f9bec5377faba0565e648f92680387b23",
+     "provider_output_sha256": "32ee2f7b169d67955795d4e609c9f86307fa38a83b5d31bc1afbae1194d67764",
+     "schema_outcome": "OK",
+     "expression_outcome": "OK",
+     "evidence_identity_outcome": "NOT_RUN",
+     "span_outcome": "NOT_RUN",
+     "rule_outcome": "NOT_RUN",
+     "derivation_outcome": "NOT_RUN",
+     "precondition_outcome": "NOT_RUN",
+     "quarantine_reason": "MODULE_NOT_IN_SNAPSHOT"
+    }
+   ],
+   "retained": {},
+   "baseline_classes": {},
+   "correction": {
+    "requests": 1,
+    "initial_generated": 1,
+    "initial_usable": 0,
+    "corrected_generated": 1,
+    "newly_usable": 0,
+    "final_usable": 0,
+    "remaining_uncovered": [
+     "con_rotate"
+    ]
+   },
+   "coverage": {
+    "required_uncovered": [
+     "con_rotate"
+    ],
+    "defect_uncovered": []
+   },
+   "doc_divergences": [],
+   "snapshot_digest_modules": "636c90222fed865cba9edbbbbb981c36f3b98c0c406d8344c8c4c19c5a39896a"
+  },
+  {
+   "fixture": "G2_documentation_example",
+   "condition": "P0",
+   "error": null,
+   "prepare_status": "ABSTAIN",
+   "prepare_reason": "NO_USABLE_SPECIFICATION",
+   "requests": 2,
+   "seconds": 3.02,
+   "calls": [
+    {
+     "content": "{\"tests\": [{\"spec_version\": \"ecv-spec-2\", \"test_id\": \"t1_rotate_left_example\", \"constraint_id\": \"con_rotate\", \"approved_module\": \"pkg.listops\", \"approved_symbol\": \"rotate_left\", \"inputs\": [{\"op\": \"list\", \"items\": [{\"op\": \"int\", \"value\": 1}, {\"op\": \"int\", \"value\": 2}, {\"op\": \"int\", \"value\": 3}, {\"op\": \"int\", \"value\": 4}]}, {\"op\": \"int\", \"value\": 1}], \"preconditions\": [], \"assertion\": {\"relation\": \"eq\", \"actual\": {\"op\": \"result\"}}, \"grounding\": [{\"evidence_id\": \"ev_de68562ec7191437\", \"evidence_sha256\": \"da603258a841e6cb0b8919879e720e55e6c28257673368ce9b0b2b052e007fce\", \"span_start\": 0, \"span_end\": 44, \"constraint_id\": \"con_rotate\", \"rule_id\": \"explicit_example\", \"rule_params\": {}}]}], \"unsupported_constraints\": []}",
+     "finish_reason": "stop",
+     "prompt_tokens": 1073,
+     "completion_tokens": 272,
+     "reasoning_tokens": 0,
+     "credits": 65.0,
+     "seconds": 1.52,
+     "request_bytes": 3985,
+     "messages_sha256": "77c5f00e2d57ad7d341ef0226bc52f7bcc1250d3260fac0b7250b176035a76a6"
+    },
+    {
+     "content": "{\"tests\": [{\"spec_version\": \"ecv-spec-2\", \"test_id\": \"t1_rotate_left_example\", \"constraint_id\": \"con_rotate\", \"approved_module\": \"pkg.lists\", \"approved_symbol\": \"rotate_left\", \"inputs\": [{\"op\": \"list\", \"items\": [{\"op\": \"int\", \"value\": 1}, {\"op\": \"int\", \"value\": 2}, {\"op\": \"int\", \"value\": 3}, {\"op\": \"int\", \"value\": 4}]}, {\"op\": \"int\", \"value\": 1}], \"preconditions\": [], \"assertion\": {\"relation\": \"eq\", \"actual\": {\"op\": \"result\"}}, \"grounding\": [{\"evidence_id\": \"ev_de68562ec7191437\", \"evidence_sha256\": \"da603258a841e6cb0b8919879e720e55e6c28257673368ce9b0b2b052e007fce\", \"span_start\": 0, \"span_end\": 45, \"constraint_id\": \"con_rotate\", \"rule_id\": \"explicit_example\", \"rule_params\": {}}]}], \"unsupported_constraints\": []}",
+     "finish_reason": "stop",
+     "prompt_tokens": 1277,
+     "completion_tokens": 272,
+     "reasoning_tokens": 0,
+     "credits": 71.0,
+     "seconds": 1.49,
+     "request_bytes": 4756,
+     "messages_sha256": "13209f3c8904d9d02bda2949eeaf322bd2a394e97b220670579f6099229dd1ea"
+    }
+   ],
+   "diagnostics": [
+    {
+     "spec_id": "t1_rotate_left_example",
+     "round": 1,
+     "spec_schema_version": "ecv-spec-2",
+     "constraint_id": "con_rotate",
+     "evidence_ids": [
+      "ev_de68562ec7191437"
+     ],
+     "classification": "required",
+     "stage": "semantic",
+     "outcome": "REJECTED",
+     "rejection_kind": "semantic",
+     "reason_codes": [
+      "MODULE_NOT_IN_SNAPSHOT"
+     ],
+     "excerpt": "{\"approved_symbol\": \"rotate_left\", \"constraint_id\": \"con_rotate\", \"n_inputs\": 2, \"n_preconditions\": 0, \"relation\": \"eq\", \"rule_id\": \"explicit_example\", \"test_id\": \"t1_rotate_left_example\"}",
+     "unsupported_capabilities": [],
+     "missing_preconditions": [],
+     "oracle_grounding_failure": null,
+     "schema_ok": true,
+     "semantic_ok": false,
+     "oracle_ok": false,
+     "baseline_ok": null,
+     "correction_attempted": true,
+     "correction_outcome": "STILL_REJECTED",
+     "spec_digest": "1e0eec2164ce5e4df29f8751691c031e4d5912c69c57211703514bfd413608f1",
+     "provider_output_sha256": "3558e80b63b32ad9d69f00398a9a16d4c8e2faf930e2a8c52f6b5ea46e266109",
+     "schema_outcome": "OK",
+     "expression_outcome": "OK",
+     "evidence_identity_outcome": "NOT_RUN",
+     "span_outcome": "NOT_RUN",
+     "rule_outcome": "NOT_RUN",
+     "derivation_outcome": "NOT_RUN",
+     "precondition_outcome": "NOT_RUN",
+     "quarantine_reason": "MODULE_NOT_IN_SNAPSHOT"
+    },
+    {
+     "spec_id": "t1_rotate_left_example",
+     "round": 2,
+     "spec_schema_version": "ecv-spec-2",
+     "constraint_id": "con_rotate",
+     "evidence_ids": [
+      "ev_de68562ec7191437"
+     ],
+     "classification": "required",
+     "stage": "semantic",
+     "outcome": "REJECTED",
+     "rejection_kind": "semantic",
+     "reason_codes": [
+      "MODULE_NOT_IN_SNAPSHOT"
+     ],
+     "excerpt": "{\"approved_symbol\": \"rotate_left\", \"constraint_id\": \"con_rotate\", \"n_inputs\": 2, \"n_preconditions\": 0, \"relation\": \"eq\", \"rule_id\": \"explicit_example\", \"test_id\": \"t1_rotate_left_example\"}",
+     "unsupported_capabilities": [],
+     "missing_preconditions": [],
+     "oracle_grounding_failure": null,
+     "schema_ok": true,
+     "semantic_ok": false,
+     "oracle_ok": false,
+     "baseline_ok": null,
+     "correction_attempted": false,
+     "correction_outcome": null,
+     "spec_digest": "1e0eec2164ce5e4df29f8751691c031e4d5912c69c57211703514bfd413608f1",
+     "provider_output_sha256": "479984444707098f6a28b0e2fe02c120b8cfd57bf2daa95077f828c5cac5c3a8",
+     "schema_outcome": "OK",
+     "expression_outcome": "OK",
+     "evidence_identity_outcome": "NOT_RUN",
+     "span_outcome": "NOT_RUN",
+     "rule_outcome": "NOT_RUN",
+     "derivation_outcome": "NOT_RUN",
+     "precondition_outcome": "NOT_RUN",
+     "quarantine_reason": "MODULE_NOT_IN_SNAPSHOT"
+    }
+   ],
+   "retained": {},
+   "baseline_classes": {},
+   "correction": {
+    "requests": 1,
+    "initial_generated": 1,
+    "initial_usable": 0,
+    "corrected_generated": 1,
+    "newly_usable": 0,
+    "final_usable": 0,
+    "remaining_uncovered": [
+     "con_rotate"
+    ]
+   },
+   "coverage": {
+    "required_uncovered": [
+     "con_rotate"
+    ],
+    "defect_uncovered": []
+   },
+   "doc_divergences": null,
+   "snapshot_digest_modules": "636c90222fed865cba9edbbbbb981c36f3b98c0c406d8344c8c4c19c5a39896a"
+  },
+  {
+   "fixture": "G3_incomplete_applicability",
+   "condition": "P0",
+   "error": null,
+   "prepare_status": "ABSTAIN",
+   "prepare_reason": "NO_USABLE_SPECIFICATION",
+   "requests": 2,
+   "seconds": 2.78,
+   "calls": [
+    {
+     "content": "{\"tests\": [{\"spec_version\": \"ecv-spec-2\", \"test_id\": \"t1_vowels_example\", \"constraint_id\": \"con_vowels\", \"approved_module\": \"pkg.text\", \"approved_symbol\": \"count_vowels\", \"inputs\": [{\"op\": \"str\", \"value\": \"Programming\"}], \"preconditions\": [], \"assertion\": {\"relation\": \"eq\", \"actual\": {\"op\": \"result\"}}, \"grounding\": [{\"evidence_id\": \"ev_6ceee9fbb4a39f73\", \"evidence_sha256\": \"e404741f5457d6c55d2074f50d39d55d073e0b3ec3ac1e493b5d27a30bb2dc41\", \"span_start\": 0, \"span_end\": 30, \"constraint_id\": \"con_vowels\", \"rule_id\": \"explicit_example\", \"rule_params\": {}}]}], \"unsupported_constraints\": []}",
+     "finish_reason": "stop",
+     "prompt_tokens": 1064,
+     "completion_tokens": 222,
+     "reasoning_tokens": 0,
+     "credits": 59.0,
+     "seconds": 1.47,
+     "request_bytes": 3958,
+     "messages_sha256": "c992d034054f09fb0089935e1bc34de27c11afe1ae45a02cb19c7a1ec36fc1ea"
+    },
+    {
+     "content": "{\"tests\": [{\"spec_version\": \"ecv-spec-2\", \"test_id\": \"t1_vowels_example\", \"constraint_id\": \"con_vowels\", \"approved_module\": \"count_vowels\", \"approved_symbol\": \"count_vowels\", \"inputs\": [{\"op\": \"str\", \"value\": \"Programming\"}], \"preconditions\": [], \"assertion\": {\"relation\": \"eq\", \"actual\": {\"op\": \"result\"}}, \"grounding\": [{\"evidence_id\": \"ev_6ceee9fbb4a39f73\", \"evidence_sha256\": \"e404741f5457d6c55d2074f50d39d55d073e0b3ec3ac1e493b5d27a30bb2dc41\", \"span_start\": 0, \"span_end\": 30, \"constraint_id\": \"con_vowels\", \"rule_id\": \"explicit_example\", \"rule_params\": {}}]}], \"unsupported_constraints\": []}",
+     "finish_reason": "stop",
+     "prompt_tokens": 1267,
+     "completion_tokens": 222,
+     "reasoning_tokens": 0,
+     "credits": 65.0,
+     "seconds": 1.31,
+     "request_bytes": 4724,
+     "messages_sha256": "8d89321810839268dd46afdd31249f78ae5b9df1663dbe4c7bc9e2e112946ea2"
+    }
+   ],
+   "diagnostics": [
+    {
+     "spec_id": "t1_vowels_example",
+     "round": 1,
+     "spec_schema_version": "ecv-spec-2",
+     "constraint_id": "con_vowels",
+     "evidence_ids": [
+      "ev_6ceee9fbb4a39f73"
+     ],
+     "classification": "required",
+     "stage": "semantic",
+     "outcome": "REJECTED",
+     "rejection_kind": "semantic",
+     "reason_codes": [
+      "MODULE_NOT_IN_SNAPSHOT"
+     ],
+     "excerpt": "{\"approved_symbol\": \"count_vowels\", \"constraint_id\": \"con_vowels\", \"n_inputs\": 1, \"n_preconditions\": 0, \"relation\": \"eq\", \"rule_id\": \"explicit_example\", \"test_id\": \"t1_vowels_example\"}",
+     "unsupported_capabilities": [],
+     "missing_preconditions": [],
+     "oracle_grounding_failure": null,
+     "schema_ok": true,
+     "semantic_ok": false,
+     "oracle_ok": false,
+     "baseline_ok": null,
+     "correction_attempted": true,
+     "correction_outcome": "STILL_REJECTED",
+     "spec_digest": "8a1fc60ba1d53a4f0f5b97805e7faabf8905544128e82bd14ad4ee543fcfcc79",
+     "provider_output_sha256": "d6e06932a62c0f6ab043086045bbb4df63c38948d3306fed10785382971acb47",
+     "schema_outcome": "OK",
+     "expression_outcome": "OK",
+     "evidence_identity_outcome": "NOT_RUN",
+     "span_outcome": "NOT_RUN",
+     "rule_outcome": "NOT_RUN",
+     "derivation_outcome": "NOT_RUN",
+     "precondition_outcome": "NOT_RUN",
+     "quarantine_reason": "MODULE_NOT_IN_SNAPSHOT"
+    },
+    {
+     "spec_id": "t1_vowels_example",
+     "round": 2,
+     "spec_schema_version": "ecv-spec-2",
+     "constraint_id": "con_vowels",
+     "evidence_ids": [
+      "ev_6ceee9fbb4a39f73"
+     ],
+     "classification": "required",
+     "stage": "semantic",
+     "outcome": "REJECTED",
+     "rejection_kind": "semantic",
+     "reason_codes": [
+      "MODULE_NOT_IN_SNAPSHOT"
+     ],
+     "excerpt": "{\"approved_symbol\": \"count_vowels\", \"constraint_id\": \"con_vowels\", \"n_inputs\": 1, \"n_preconditions\": 0, \"relation\": \"eq\", \"rule_id\": \"explicit_example\", \"test_id\": \"t1_vowels_example\"}",
+     "unsupported_capabilities": [],
+     "missing_preconditions": [],
+     "oracle_grounding_failure": null,
+     "schema_ok": true,
+     "semantic_ok": false,
+     "oracle_ok": false,
+     "baseline_ok": null,
+     "correction_attempted": false,
+     "correction_outcome": null,
+     "spec_digest": "8a1fc60ba1d53a4f0f5b97805e7faabf8905544128e82bd14ad4ee543fcfcc79",
+     "provider_output_sha256": "a2ed061ba82b855d5902958dafd26eeede2fb73ae43e3b3f2688261782545ca0",
+     "schema_outcome": "OK",
+     "expression_outcome": "OK",
+     "evidence_identity_outcome": "NOT_RUN",
+     "span_outcome": "NOT_RUN",
+     "rule_outcome": "NOT_RUN",
+     "derivation_outcome": "NOT_RUN",
+     "precondition_outcome": "NOT_RUN",
+     "quarantine_reason": "MODULE_NOT_IN_SNAPSHOT"
+    }
+   ],
+   "retained": {},
+   "baseline_classes": {},
+   "correction": {
+    "requests": 1,
+    "initial_generated": 1,
+    "initial_usable": 0,
+    "corrected_generated": 1,
+    "newly_usable": 0,
+    "final_usable": 0,
+    "remaining_uncovered": [
+     "con_vowels"
+    ]
+   },
+   "coverage": {
+    "required_uncovered": [
+     "con_vowels"
+    ],
+    "defect_uncovered": []
+   },
+   "doc_divergences": null,
+   "snapshot_digest_modules": "636c90222fed865cba9edbbbbb981c36f3b98c0c406d8344c8c4c19c5a39896a"
+  },
+  {
+   "fixture": "G3_incomplete_applicability",
+   "condition": "P1",
+   "error": null,
+   "prepare_status": "ABSTAIN",
+   "prepare_reason": "NO_USABLE_SPECIFICATION",
+   "requests": 2,
+   "seconds": 2.5,
+   "calls": [
+    {
+     "content": "{\"tests\": [{\"spec_version\": \"ecv-spec-2\", \"test_id\": \"t1_doc_example\", \"constraint_id\": \"con_vowels\", \"approved_module\": \"pkg.textutil\", \"approved_symbol\": \"count_vowels\", \"inputs\": [{\"op\": \"str\", \"value\": \"Programming\"}], \"preconditions\": [], \"assertion\": {\"relation\": \"eq\", \"actual\": {\"op\": \"result\"}}, \"grounding\": [{\"evidence_id\": \"ev_6ceee9fbb4a39f73\", \"evidence_sha256\": \"e404741f5457d6c55d2074f50d39d55d073e0b3ec3ac1e493b5d27a30bb2dc41\", \"span_start\": 0, \"span_end\": 30, \"constraint_id\": \"con_vowels\", \"rule_id\": \"doc_example\", \"rule_params\": {}}]}], \"unsupported_constraints\": []}",
+     "finish_reason": "stop",
+     "prompt_tokens": 2039,
+     "completion_tokens": 222,
+     "reasoning_tokens": 0,
+     "credits": 88.0,
+     "seconds": 1.27,
+     "request_bytes": 8201,
+     "messages_sha256": "e5888f4d7fc5249a9b051736fa7fb4a893c77dc3c3052b50a35b0cd4ec0fdc0b"
+    },
+    {
+     "content": "{\"tests\": [{\"spec_version\": \"ecv-spec-2\", \"test_id\": \"t1_doc_example\", \"constraint_id\": \"con_vowels\", \"approved_module\": \"count_vowels\", \"approved_symbol\": \"count_vowels\", \"inputs\": [{\"op\": \"str\", \"value\": \"Programming\"}], \"preconditions\": [], \"assertion\": {\"relation\": \"eq\", \"actual\": {\"op\": \"result\"}}, \"grounding\": [{\"evidence_id\": \"ev_6ceee9fbb4a39f73\", \"evidence_sha256\": \"e404741f5457d6c55d2074f50d39d55d073e0b3ec3ac1e493b5d27a30bb2dc41\", \"span_start\": 0, \"span_end\": 28, \"constraint_id\": \"con_vowels\", \"rule_id\": \"doc_example\", \"rule_params\": {}}]}], \"unsupported_constraints\": []}",
+     "finish_reason": "stop",
+     "prompt_tokens": 2591,
+     "completion_tokens": 221,
+     "reasoning_tokens": 0,
+     "credits": 105.0,
+     "seconds": 1.23,
+     "request_bytes": 10345,
+     "messages_sha256": "d6d5fbfc2703f556defae36965379df067b925a7a2307f01394eaf4af927cfaf"
+    }
+   ],
+   "diagnostics": [
+    {
+     "spec_id": "t1_doc_example",
+     "round": 1,
+     "spec_schema_version": "ecv-spec-2",
+     "constraint_id": "con_vowels",
+     "evidence_ids": [
+      "ev_6ceee9fbb4a39f73"
+     ],
+     "classification": "required",
+     "stage": "semantic",
+     "outcome": "REJECTED",
+     "rejection_kind": "semantic",
+     "reason_codes": [
+      "MODULE_NOT_IN_SNAPSHOT"
+     ],
+     "excerpt": "{\"approved_symbol\": \"count_vowels\", \"constraint_id\": \"con_vowels\", \"n_inputs\": 1, \"n_preconditions\": 0, \"relation\": \"eq\", \"rule_id\": \"doc_example\", \"test_id\": \"t1_doc_example\"}",
+     "unsupported_capabilities": [],
+     "missing_preconditions": [],
+     "oracle_grounding_failure": null,
+     "schema_ok": true,
+     "semantic_ok": false,
+     "oracle_ok": false,
+     "baseline_ok": null,
+     "correction_attempted": true,
+     "correction_outcome": "STILL_REJECTED",
+     "spec_digest": "b1d3293434b7ddfcbf28fb0e93dc58ab5677fa5d4f765be335c071705170601a",
+     "provider_output_sha256": "98fa9be76e860e70fe316fed4544f21433d18c7ab69622a9716165803356a8ac",
+     "schema_outcome": "OK",
+     "expression_outcome": "OK",
+     "evidence_identity_outcome": "NOT_RUN",
+     "span_outcome": "NOT_RUN",
+     "rule_outcome": "NOT_RUN",
+     "derivation_outcome": "NOT_RUN",
+     "precondition_outcome": "NOT_RUN",
+     "quarantine_reason": "MODULE_NOT_IN_SNAPSHOT"
+    },
+    {
+     "spec_id": "t1_doc_example",
+     "round": 2,
+     "spec_schema_version": "ecv-spec-2",
+     "constraint_id": "con_vowels",
+     "evidence_ids": [
+      "ev_6ceee9fbb4a39f73"
+     ],
+     "classification": "required",
+     "stage": "semantic",
+     "outcome": "REJECTED",
+     "rejection_kind": "semantic",
+     "reason_codes": [
+      "MODULE_NOT_IN_SNAPSHOT"
+     ],
+     "excerpt": "{\"approved_symbol\": \"count_vowels\", \"constraint_id\": \"con_vowels\", \"n_inputs\": 1, \"n_preconditions\": 0, \"relation\": \"eq\", \"rule_id\": \"doc_example\", \"test_id\": \"t1_doc_example\"}",
+     "unsupported_capabilities": [],
+     "missing_preconditions": [],
+     "oracle_grounding_failure": null,
+     "schema_ok": true,
+     "semantic_ok": false,
+     "oracle_ok": false,
+     "baseline_ok": null,
+     "correction_attempted": false,
+     "correction_outcome": null,
+     "spec_digest": "b1d3293434b7ddfcbf28fb0e93dc58ab5677fa5d4f765be335c071705170601a",
+     "provider_output_sha256": "1fc2cb638c2101498f5c82a2ce83cf4ae13ec19054ab19f96ce5981f528ed7ec",
+     "schema_outcome": "OK",
+     "expression_outcome": "OK",
+     "evidence_identity_outcome": "NOT_RUN",
+     "span_outcome": "NOT_RUN",
+     "rule_outcome": "NOT_RUN",
+     "derivation_outcome": "NOT_RUN",
+     "precondition_outcome": "NOT_RUN",
+     "quarantine_reason": "MODULE_NOT_IN_SNAPSHOT"
+    }
+   ],
+   "retained": {},
+   "baseline_classes": {},
+   "correction": {
+    "requests": 1,
+    "initial_generated": 1,
+    "initial_usable": 0,
+    "corrected_generated": 1,
+    "newly_usable": 0,
+    "final_usable": 0,
+    "remaining_uncovered": [
+     "con_vowels"
+    ]
+   },
+   "coverage": {
+    "required_uncovered": [
+     "con_vowels"
+    ],
+    "defect_uncovered": []
+   },
+   "doc_divergences": [],
+   "snapshot_digest_modules": "636c90222fed865cba9edbbbbb981c36f3b98c0c406d8344c8c4c19c5a39896a"
+  },
+  {
+   "fixture": "G4_unsupported_ambiguous",
+   "condition": "P1",
+   "error": null,
+   "prepare_status": "ABSTAIN",
+   "prepare_reason": "NO_USABLE_SPECIFICATION",
+   "requests": 2,
+   "seconds": 2.26,
+   "calls": [
+    {
+     "content": "{\"tests\": [], \"unsupported_constraints\": [{\"constraint_id\": \"con_reverse\", \"reason\": \"Evidence text uses 'will usually give' with an explicit disclaimer that the result is not guaranteed; it does not match any registered rule form (explicit_example requires 'returns|is|==|equals|gives' with a definite literal, and the wording is hedged/alternative).\"}]}",
+     "finish_reason": "stop",
+     "prompt_tokens": 2039,
+     "completion_tokens": 88,
+     "reasoning_tokens": 0,
+     "credits": 72.0,
+     "seconds": 1.05,
+     "request_bytes": 8276,
+     "messages_sha256": "fa9fb3de432b46e18da3e29c2e2c26cff773fea193a2949df07c81c87787cde4"
+    },
+    {
+     "content": "{\"tests\": [], \"unsupported_constraints\": [{\"constraint_id\": \"con_reverse\", \"reason\": \"Cited evidence is a hedged prose statement ('will usually give ... although the exact result is not guaranteed') that matches no registered rule form: it is not an explicit_example (no 'returns|is|==|equals|gives <literal>' with the whole span as the example), not a doc_example (no doctest call/output lines), and not any median/mean/member/length form.\"}]}",
+     "finish_reason": "stop",
+     "prompt_tokens": 2493,
+     "completion_tokens": 112,
+     "reasoning_tokens": 0,
+     "credits": 89.0,
+     "seconds": 1.21,
+     "request_bytes": 10070,
+     "messages_sha256": "cb1f84d39d6045c18346ca5bb2dace3d14f7302cac89b637084795f2b3f63d37"
+    }
+   ],
+   "diagnostics": [],
+   "retained": {},
+   "baseline_classes": {},
+   "correction": {
+    "requests": 1,
+    "initial_generated": 0,
+    "initial_usable": 0,
+    "corrected_generated": 0,
+    "newly_usable": 0,
+    "final_usable": 0,
+    "remaining_uncovered": [
+     "con_reverse"
+    ]
+   },
+   "coverage": {
+    "required_uncovered": [
+     "con_reverse"
+    ],
+    "defect_uncovered": []
+   },
+   "doc_divergences": [],
+   "snapshot_digest_modules": "636c90222fed865cba9edbbbbb981c36f3b98c0c406d8344c8c4c19c5a39896a"
+  },
+  {
+   "fixture": "G4_unsupported_ambiguous",
+   "condition": "P0",
+   "error": null,
+   "prepare_status": "ABSTAIN",
+   "prepare_reason": "NO_USABLE_SPECIFICATION",
+   "requests": 2,
+   "seconds": 1.97,
+   "calls": [
+    {
+     "content": "{\"tests\": [], \"unsupported_constraints\": [{\"constraint_id\": \"con_reverse\", \"reason\": \"The only evidence uses hedged wording ('will usually give', 'exact result is not guaranteed'), which is not a registered narrow rule form (explicit_example, length_equals, mean_all, median_even, median_odd, member_value); no supported behavioral rule can ground a test for word-order reversal.\"}]}",
+     "finish_reason": "stop",
+     "prompt_tokens": 1064,
+     "completion_tokens": 93,
+     "reasoning_tokens": 0,
+     "credits": 44.0,
+     "seconds": 1.0,
+     "request_bytes": 4033,
+     "messages_sha256": "13ed8a3935c5ee15292e08d64d22724807e1e6939d1aa289c9e8d3a053ab7461"
+    },
+    {
+     "content": "{\"tests\": [], \"unsupported_constraints\": [{\"constraint_id\": \"con_reverse\", \"reason\": \"The only evidence uses hedged wording ('will usually give', 'the exact result is not guaranteed'), which is not a registered behavioral rule form (explicit_example, length_equals, mean_all, median_even, median_odd, member_value). No supported rule can ground a test for word-order reversal.\"}]}",
+     "finish_reason": "stop",
+     "prompt_tokens": 1194,
+     "completion_tokens": 92,
+     "reasoning_tokens": 0,
+     "credits": 47.0,
+     "seconds": 0.97,
+     "request_bytes": 4574,
+     "messages_sha256": "a4938d72be134c48745971da1154d991c0b0433a90add9db032ad1701424bc29"
+    }
+   ],
+   "diagnostics": [],
+   "retained": {},
+   "baseline_classes": {},
+   "correction": {
+    "requests": 1,
+    "initial_generated": 0,
+    "initial_usable": 0,
+    "corrected_generated": 0,
+    "newly_usable": 0,
+    "final_usable": 0,
+    "remaining_uncovered": [
+     "con_reverse"
+    ]
+   },
+   "coverage": {
+    "required_uncovered": [
+     "con_reverse"
+    ],
+    "defect_uncovered": []
+   },
+   "doc_divergences": null,
+   "snapshot_digest_modules": "636c90222fed865cba9edbbbbb981c36f3b98c0c406d8344c8c4c19c5a39896a"
+  }
+ ],
+ "budget": {
+  "limits": {
+   "candidates": 3,
+   "revisions": 2,
+   "verifier_requests": 24,
+   "logical_generation": 24,
+   "http_attempts": 36,
+   "input_tokens": 60000,
+   "output_tokens": 12000,
+   "wall_s": 2700.0,
+   "job_retries": 0,
+   "credit_soft_target": 2500.0,
+   "max_retries_per_request": 1,
+   "min_output_reserve": 64,
+   "input_overhead_tokens": 512,
+   "embed_max_items": 32,
+   "embed_max_chars_item": 4000,
+   "embed_max_chars_request": 140000,
+   "embed_cum_chars": 1500000,
+   "rerank_max_docs": 64,
+   "rerank_max_chars_doc": 1600,
+   "rerank_max_chars_request": 150000,
+   "rerank_cum_chars": 600000
+  },
+  "http_attempts": 17,
+  "http_by_kind": {
+   "generation": 16,
+   "embedding": 0,
+   "rerank": 0,
+   "metadata": 1
+  },
+  "logical_by_kind": {
+   "generation": 16,
+   "embedding": 0,
+   "rerank": 0,
+   "metadata": 1
+  },
+  "logical_generation": 16,
+  "role_generation": {
+   "verifier": 16
+  },
+  "input_tokens_committed": 28193,
+  "output_tokens_committed": 3362,
+  "embed_chars": 0,
+  "embed_items": 0,
+  "rerank_chars": 0,
+  "credits_reported": 1256.0,
+  "credits_known_calls": 16,
+  "credits_unknown_calls": 1,
+  "uncertain_requests": 0,
+  "usage_discrepancies": 0,
+  "halted": null,
+  "cancelled": false,
+  "blocked_requests": 0,
+  "remaining": {
+   "http_attempts": 19,
+   "logical_generation": 8,
+   "input_tokens": 31807,
+   "output_tokens": 8638,
+   "wall_s": 2677.3
+  },
+  "credit_note": "soft target on provider-reported credits only; an in-flight request may exceed it; not a financial cap"
+ },
+ "ledger": [
+  {
+   "t": 0.005,
+   "attempt": 1,
+   "role": "verifier",
+   "kind": "metadata",
+   "logical": 1,
+   "status": "dispatched",
+   "reserved_input": 0,
+   "reserved_output": 0,
+   "http_attempts_used": 1,
+   "remaining": {
+    "http_attempts": 35,
+    "logical_generation": 24,
+    "input_tokens": 60000,
+    "output_tokens": 12000,
+    "wall_s": 2700.0
+   }
+  },
+  {
+   "t": 1.07,
+   "attempt": 1,
+   "role": "verifier",
+   "kind": "metadata",
+   "logical": 1,
+   "status": "completed",
+   "reserved_input": 0,
+   "reserved_output": 0,
+   "http_attempts_used": 1,
+   "remaining": {
+    "http_attempts": 35,
+    "logical_generation": 24,
+    "input_tokens": 60000,
+    "output_tokens": 12000,
+    "wall_s": 2698.9
+   },
+   "http_status": 200,
+   "error": null,
+   "actual_input": null,
+   "actual_output": null,
+   "credits": "unknown"
+  },
+  {
+   "t": 1.073,
+   "attempt": 2,
+   "role": "verifier",
+   "kind": "generation",
+   "logical": 2,
+   "status": "dispatched",
+   "reserved_input": 4960,
+   "reserved_output": 640,
+   "http_attempts_used": 2,
+   "remaining": {
+    "http_attempts": 34,
+    "logical_generation": 23,
+    "input_tokens": 55040,
+    "output_tokens": 11360,
+    "wall_s": 2698.9
+   }
+  },
+  {
+   "t": 2.772,
+   "attempt": 2,
+   "role": "verifier",
+   "kind": "generation",
+   "logical": 2,
+   "status": "completed",
+   "reserved_input": 4960,
+   "reserved_output": 640,
+   "http_attempts_used": 2,
+   "remaining": {
+    "http_attempts": 34,
+    "logical_generation": 23,
+    "input_tokens": 58816,
+    "output_tokens": 11721,
+    "wall_s": 2697.2
+   },
+   "http_status": 200,
+   "error": null,
+   "actual_input": 1184,
+   "actual_output": 279,
+   "credits": 69
+  },
+  {
+   "t": 2.78,
+   "attempt": 3,
+   "role": "verifier",
+   "kind": "generation",
+   "logical": 3,
+   "status": "dispatched",
+   "reserved_input": 5732,
+   "reserved_output": 640,
+   "http_attempts_used": 3,
+   "remaining": {
+    "http_attempts": 33,
+    "logical_generation": 22,
+    "input_tokens": 53084,
+    "output_tokens": 11081,
+    "wall_s": 2697.2
+   }
+  },
+  {
+   "t": 4.074,
+   "attempt": 3,
+   "role": "verifier",
+   "kind": "generation",
+   "logical": 3,
+   "status": "completed",
+   "reserved_input": 5732,
+   "reserved_output": 640,
+   "http_attempts_used": 3,
+   "remaining": {
+    "http_attempts": 33,
+    "logical_generation": 22,
+    "input_tokens": 57429,
+    "output_tokens": 11503,
+    "wall_s": 2695.9
+   },
+   "http_status": 200,
+   "error": null,
+   "actual_input": 1387,
+   "actual_output": 218,
+   "credits": 68
+  },
+  {
+   "t": 4.086,
+   "attempt": 4,
+   "role": "verifier",
+   "kind": "generation",
+   "logical": 4,
+   "status": "dispatched",
+   "reserved_input": 9203,
+   "reserved_output": 640,
+   "http_attempts_used": 4,
+   "remaining": {
+    "http_attempts": 32,
+    "logical_generation": 21,
+    "input_tokens": 48226,
+    "output_tokens": 10863,
+    "wall_s": 2695.9
+   }
+  },
+  {
+   "t": 5.665,
+   "attempt": 4,
+   "role": "verifier",
+   "kind": "generation",
+   "logical": 4,
+   "status": "completed",
+   "reserved_input": 9203,
+   "reserved_output": 640,
+   "http_attempts_used": 4,
+   "remaining": {
+    "http_attempts": 32,
+    "logical_generation": 21,
+    "input_tokens": 55270,
+    "output_tokens": 11216,
+    "wall_s": 2694.3
+   },
+   "http_status": 200,
+   "error": null,
+   "actual_input": 2159,
+   "actual_output": 287,
+   "credits": 100
+  },
+  {
+   "t": 5.669,
+   "attempt": 5,
+   "role": "verifier",
+   "kind": "generation",
+   "logical": 5,
+   "status": "dispatched",
+   "reserved_input": 11356,
+   "reserved_output": 640,
+   "http_attempts_used": 5,
+   "remaining": {
+    "http_attempts": 31,
+    "logical_generation": 20,
+    "input_tokens": 43914,
+    "output_tokens": 10576,
+    "wall_s": 2694.3
+   }
+  },
+  {
+   "t": 7.196,
+   "attempt": 5,
+   "role": "verifier",
+   "kind": "generation",
+   "logical": 5,
+   "status": "completed",
+   "reserved_input": 11356,
+   "reserved_output": 640,
+   "http_attempts_used": 5,
+   "remaining": {
+    "http_attempts": 31,
+    "logical_generation": 20,
+    "input_tokens": 52559,
+    "output_tokens": 10998,
+    "wall_s": 2692.8
+   },
+   "http_status": 200,
+   "error": null,
+   "actual_input": 2711,
+   "actual_output": 218,
+   "credits": 108
+  },
+  {
+   "t": 7.208,
+   "attempt": 6,
+   "role": "verifier",
+   "kind": "generation",
+   "logical": 6,
+   "status": "dispatched",
+   "reserved_input": 8870,
+   "reserved_output": 640,
+   "http_attempts_used": 6,
+   "remaining": {
+    "http_attempts": 30,
+    "logical_generation": 19,
+    "input_tokens": 43689,
+    "output_tokens": 10358,
+    "wall_s": 2692.8
+   }
+  },
+  {
+   "t": 8.573,
+   "attempt": 6,
+   "role": "verifier",
+   "kind": "generation",
+   "logical": 6,
+   "status": "completed",
+   "reserved_input": 8870,
+   "reserved_output": 640,
+   "http_attempts_used": 6,
+   "remaining": {
+    "http_attempts": 30,
+    "logical_generation": 19,
+    "input_tokens": 50511,
+    "output_tokens": 10725,
+    "wall_s": 2691.4
+   },
+   "http_status": 200,
+   "error": null,
+   "actual_input": 2048,
+   "actual_output": 273,
+   "credits": 95
+  },
+  {
+   "t": 8.576,
+   "attempt": 7,
+   "role": "verifier",
+   "kind": "generation",
+   "logical": 7,
+   "status": "dispatched",
+   "reserved_input": 11026,
+   "reserved_output": 640,
+   "http_attempts_used": 7,
+   "remaining": {
+    "http_attempts": 29,
+    "logical_generation": 18,
+    "input_tokens": 39485,
+    "output_tokens": 10085,
+    "wall_s": 2691.4
+   }
+  },
+  {
+   "t": 10.123,
+   "attempt": 7,
+   "role": "verifier",
+   "kind": "generation",
+   "logical": 7,
+   "status": "completed",
+   "reserved_input": 11026,
+   "reserved_output": 640,
+   "http_attempts_used": 7,
+   "remaining": {
+    "http_attempts": 29,
+    "logical_generation": 18,
+    "input_tokens": 47908,
+    "output_tokens": 10454,
+    "wall_s": 2689.9
+   },
+   "http_status": 200,
+   "error": null,
+   "actual_input": 2603,
+   "actual_output": 271,
+   "credits": 111
+  },
+  {
+   "t": 10.13,
+   "attempt": 8,
+   "role": "verifier",
+   "kind": "generation",
+   "logical": 8,
+   "status": "dispatched",
+   "reserved_input": 4627,
+   "reserved_output": 640,
+   "http_attempts_used": 8,
+   "remaining": {
+    "http_attempts": 28,
+    "logical_generation": 17,
+    "input_tokens": 43281,
+    "output_tokens": 9814,
+    "wall_s": 2689.9
+   }
+  },
+  {
+   "t": 11.647,
+   "attempt": 8,
+   "role": "verifier",
+   "kind": "generation",
+   "logical": 8,
+   "status": "completed",
+   "reserved_input": 4627,
+   "reserved_output": 640,
+   "http_attempts_used": 8,
+   "remaining": {
+    "http_attempts": 28,
+    "logical_generation": 17,
+    "input_tokens": 46835,
+    "output_tokens": 10182,
+    "wall_s": 2688.4
+   },
+   "http_status": 200,
+   "error": null,
+   "actual_input": 1073,
+   "actual_output": 272,
+   "credits": 65
+  },
+  {
+   "t": 11.654,
+   "attempt": 9,
+   "role": "verifier",
+   "kind": "generation",
+   "logical": 9,
+   "status": "dispatched",
+   "reserved_input": 5398,
+   "reserved_output": 640,
+   "http_attempts_used": 9,
+   "remaining": {
+    "http_attempts": 27,
+    "logical_generation": 16,
+    "input_tokens": 41437,
+    "output_tokens": 9542,
+    "wall_s": 2688.3
+   }
+  },
+  {
+   "t": 13.142,
+   "attempt": 9,
+   "role": "verifier",
+   "kind": "generation",
+   "logical": 9,
+   "status": "completed",
+   "reserved_input": 5398,
+   "reserved_output": 640,
+   "http_attempts_used": 9,
+   "remaining": {
+    "http_attempts": 27,
+    "logical_generation": 16,
+    "input_tokens": 45558,
+    "output_tokens": 9910,
+    "wall_s": 2686.9
+   },
+   "http_status": 200,
+   "error": null,
+   "actual_input": 1277,
+   "actual_output": 272,
+   "credits": 71
+  },
+  {
+   "t": 13.153,
+   "attempt": 10,
+   "role": "verifier",
+   "kind": "generation",
+   "logical": 10,
+   "status": "dispatched",
+   "reserved_input": 4600,
+   "reserved_output": 640,
+   "http_attempts_used": 10,
+   "remaining": {
+    "http_attempts": 26,
+    "logical_generation": 15,
+    "input_tokens": 40958,
+    "output_tokens": 9270,
+    "wall_s": 2686.8
+   }
+  },
+  {
+   "t": 14.617,
+   "attempt": 10,
+   "role": "verifier",
+   "kind": "generation",
+   "logical": 10,
+   "status": "completed",
+   "reserved_input": 4600,
+   "reserved_output": 640,
+   "http_attempts_used": 10,
+   "remaining": {
+    "http_attempts": 26,
+    "logical_generation": 15,
+    "input_tokens": 44494,
+    "output_tokens": 9688,
+    "wall_s": 2685.4
+   },
+   "http_status": 200,
+   "error": null,
+   "actual_input": 1064,
+   "actual_output": 222,
+   "credits": 59
+  },
+  {
+   "t": 14.621,
+   "attempt": 11,
+   "role": "verifier",
+   "kind": "generation",
+   "logical": 11,
+   "status": "dispatched",
+   "reserved_input": 5366,
+   "reserved_output": 640,
+   "http_attempts_used": 11,
+   "remaining": {
+    "http_attempts": 25,
+    "logical_generation": 14,
+    "input_tokens": 39128,
+    "output_tokens": 9048,
+    "wall_s": 2685.4
+   }
+  },
+  {
+   "t": 15.929,
+   "attempt": 11,
+   "role": "verifier",
+   "kind": "generation",
+   "logical": 11,
+   "status": "completed",
+   "reserved_input": 5366,
+   "reserved_output": 640,
+   "http_attempts_used": 11,
+   "remaining": {
+    "http_attempts": 25,
+    "logical_generation": 14,
+    "input_tokens": 43227,
+    "output_tokens": 9466,
+    "wall_s": 2684.1
+   },
+   "http_status": 200,
+   "error": null,
+   "actual_input": 1267,
+   "actual_output": 222,
+   "credits": 65
+  },
+  {
+   "t": 15.939,
+   "attempt": 12,
+   "role": "verifier",
+   "kind": "generation",
+   "logical": 12,
+   "status": "dispatched",
+   "reserved_input": 8843,
+   "reserved_output": 640,
+   "http_attempts_used": 12,
+   "remaining": {
+    "http_attempts": 24,
+    "logical_generation": 13,
+    "input_tokens": 34384,
+    "output_tokens": 8826,
+    "wall_s": 2684.1
+   }
+  },
+  {
+   "t": 17.212,
+   "attempt": 12,
+   "role": "verifier",
+   "kind": "generation",
+   "logical": 12,
+   "status": "completed",
+   "reserved_input": 8843,
+   "reserved_output": 640,
+   "http_attempts_used": 12,
+   "remaining": {
+    "http_attempts": 24,
+    "logical_generation": 13,
+    "input_tokens": 41188,
+    "output_tokens": 9244,
+    "wall_s": 2682.8
+   },
+   "http_status": 200,
+   "error": null,
+   "actual_input": 2039,
+   "actual_output": 222,
+   "credits": 88
+  },
+  {
+   "t": 17.215,
+   "attempt": 13,
+   "role": "verifier",
+   "kind": "generation",
+   "logical": 13,
+   "status": "dispatched",
+   "reserved_input": 10987,
+   "reserved_output": 640,
+   "http_attempts_used": 13,
+   "remaining": {
+    "http_attempts": 23,
+    "logical_generation": 12,
+    "input_tokens": 30201,
+    "output_tokens": 8604,
+    "wall_s": 2682.8
+   }
+  },
+  {
+   "t": 18.44,
+   "attempt": 13,
+   "role": "verifier",
+   "kind": "generation",
+   "logical": 13,
+   "status": "completed",
+   "reserved_input": 10987,
+   "reserved_output": 640,
+   "http_attempts_used": 13,
+   "remaining": {
+    "http_attempts": 23,
+    "logical_generation": 12,
+    "input_tokens": 38597,
+    "output_tokens": 9023,
+    "wall_s": 2681.6
+   },
+   "http_status": 200,
+   "error": null,
+   "actual_input": 2591,
+   "actual_output": 221,
+   "credits": 105
+  },
+  {
+   "t": 18.445,
+   "attempt": 14,
+   "role": "verifier",
+   "kind": "generation",
+   "logical": 14,
+   "status": "dispatched",
+   "reserved_input": 8918,
+   "reserved_output": 640,
+   "http_attempts_used": 14,
+   "remaining": {
+    "http_attempts": 22,
+    "logical_generation": 11,
+    "input_tokens": 29679,
+    "output_tokens": 8383,
+    "wall_s": 2681.6
+   }
+  },
+  {
+   "t": 19.492,
+   "attempt": 14,
+   "role": "verifier",
+   "kind": "generation",
+   "logical": 14,
+   "status": "completed",
+   "reserved_input": 8918,
+   "reserved_output": 640,
+   "http_attempts_used": 14,
+   "remaining": {
+    "http_attempts": 22,
+    "logical_generation": 11,
+    "input_tokens": 36558,
+    "output_tokens": 8935,
+    "wall_s": 2680.5
+   },
+   "http_status": 200,
+   "error": null,
+   "actual_input": 2039,
+   "actual_output": 88,
+   "credits": 72
+  },
+  {
+   "t": 19.496,
+   "attempt": 15,
+   "role": "verifier",
+   "kind": "generation",
+   "logical": 15,
+   "status": "dispatched",
+   "reserved_input": 10712,
+   "reserved_output": 640,
+   "http_attempts_used": 15,
+   "remaining": {
+    "http_attempts": 21,
+    "logical_generation": 10,
+    "input_tokens": 25846,
+    "output_tokens": 8295,
+    "wall_s": 2680.5
+   }
+  },
+  {
+   "t": 20.699,
+   "attempt": 15,
+   "role": "verifier",
+   "kind": "generation",
+   "logical": 15,
+   "status": "completed",
+   "reserved_input": 10712,
+   "reserved_output": 640,
+   "http_attempts_used": 15,
+   "remaining": {
+    "http_attempts": 21,
+    "logical_generation": 10,
+    "input_tokens": 34065,
+    "output_tokens": 8823,
+    "wall_s": 2679.3
+   },
+   "http_status": 200,
+   "error": null,
+   "actual_input": 2493,
+   "actual_output": 112,
+   "credits": 89
+  },
+  {
+   "t": 20.707,
+   "attempt": 16,
+   "role": "verifier",
+   "kind": "generation",
+   "logical": 16,
+   "status": "dispatched",
+   "reserved_input": 4675,
+   "reserved_output": 640,
+   "http_attempts_used": 16,
+   "remaining": {
+    "http_attempts": 20,
+    "logical_generation": 9,
+    "input_tokens": 29390,
+    "output_tokens": 8183,
+    "wall_s": 2679.3
+   }
+  },
+  {
+   "t": 21.704,
+   "attempt": 16,
+   "role": "verifier",
+   "kind": "generation",
+   "logical": 16,
+   "status": "completed",
+   "reserved_input": 4675,
+   "reserved_output": 640,
+   "http_attempts_used": 16,
+   "remaining": {
+    "http_attempts": 20,
+    "logical_generation": 9,
+    "input_tokens": 33001,
+    "output_tokens": 8730,
+    "wall_s": 2678.3
+   },
+   "http_status": 200,
+   "error": null,
+   "actual_input": 1064,
+   "actual_output": 93,
+   "credits": 44
+  },
+  {
+   "t": 21.707,
+   "attempt": 17,
+   "role": "verifier",
+   "kind": "generation",
+   "logical": 17,
+   "status": "dispatched",
+   "reserved_input": 5216,
+   "reserved_output": 640,
+   "http_attempts_used": 17,
+   "remaining": {
+    "http_attempts": 19,
+    "logical_generation": 8,
+    "input_tokens": 27785,
+    "output_tokens": 8090,
+    "wall_s": 2678.3
+   }
+  },
+  {
+   "t": 22.672,
+   "attempt": 17,
+   "role": "verifier",
+   "kind": "generation",
+   "logical": 17,
+   "status": "completed",
+   "reserved_input": 5216,
+   "reserved_output": 640,
+   "http_attempts_used": 17,
+   "remaining": {
+    "http_attempts": 19,
+    "logical_generation": 8,
+    "input_tokens": 31807,
+    "output_tokens": 8638,
+    "wall_s": 2677.3
+   },
+   "http_status": 200,
+   "error": null,
+   "actual_input": 1194,
+   "actual_output": 92,
+   "credits": 47
+  }
+ ],
+ "halted": null
+}

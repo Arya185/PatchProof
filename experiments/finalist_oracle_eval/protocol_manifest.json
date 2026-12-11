@@ -1,0 +1,392 @@
+{
+ "analysis_plan": "e2.py --analyze: per fixture/condition table, pooled counts with denominators, rule-stage rejection counts, cross-validator attribution table, resource accounting; distinguishes static grammar compatibility (Phase 9.1 census), implemented capability, deterministic controlled verification (E1), model behavior (E2), exploratory (none), real-world effectiveness (unestablished).",
+ "attribution_note": "P0 vs P1 changes guidance AND validator expressibility together; differences are not attributed solely to the prompt. Offline cross-validation is run only where a rule exists in both registries; unavailable cross-evaluations are recorded, not forced.",
+ "budgets": {
+  "e2_planned": "4 fixtures x 2 conditions x up to 2 requests = 16 logical requests; 16 x 640 = 10240 requested output tokens",
+  "enforcement": "patchproof.budget_next.BudgetController via guarded transport; blocks before dispatch; credits are a soft target on provider-reported usage, not a financial cap",
+  "http_attempts_incl_metadata_and_retries": 36,
+  "input_tokens_reserved": 60000,
+  "logical_generation_requests": 24,
+  "output_tokens_requested": 12000,
+  "paid_wall_minutes": 45,
+  "retries_per_logical_request": 1,
+  "sie_credits_reported": 2500
+ },
+ "conditions": {
+  "P0": "native ecv-next-controller-0.3: prompt3 + feedback of frozen ecv_next + validate_spec2 (SuccessorController)",
+  "P1": "native ecv-next-expressibility-0.4: prompt4 + feedback4 + validate_spec4 (SuccessorController4)"
+ },
+ "digests": {
+  "ecv_next4_source_sha256": {
+   "__init__.py": "ee534b03028e1af205519a264aad51298a57b9b58246bdc52c67f2fe676bc883",
+   "analyze4.py": "71636ad1beabe017241fd9effa4dbbf5597185065e3210b53e0106e50287f232",
+   "census.py": "9df8573597f5d45a54b3a6b344856740af0c368755dd9d6fa14aee66e56f3678",
+   "controller4.py": "44abb0ddb3a5fd6bc70651811ab625db4c8ebadec68887f65881df8e678c04e1",
+   "docexample.py": "f1d9072514d73339f91d5e91f2e676173b8fb0a3e9b1d640f29e743bb49a544a",
+   "execute4.py": "27f46dea8cd486717317a144a7bd52b1def5c61904a680911e2fa0cd4a54b6dc",
+   "feedback4.py": "b77f0434a6fc12fb6456c55665bef3cb01c961c640b22d1fb91a194ea814bed7",
+   "grounding4.py": "1c68690a701fc95e531fe93eda40ab1788fac67813ff42adba96b0b0d2f29a3f",
+   "prompt4.py": "adb7b2ecf00318acef32d66a24c7250244662b88e9263fc75415187da21d5eef",
+   "protocol4.py": "73411f00226bffa4c000684dc066def074082705e050b4cca59cf8660a14e2ea",
+   "registry4.py": "c683ed1c6c39fb827c4ac034649a13ea1bcdb62f61e657f52b25a8d4e1e29868",
+   "typed_runner4.py": "46d01911e36abcac3118080f07dc31bd1677f49fe4397287db32c7c52f65c8b2"
+  },
+  "experiment_files_sha256": {
+   "common.py": "39a7cf631db837702e5da2c85820874a95d56e6c1e1894e68cbdf2b3264d71b4",
+   "e1.py": "05156d8c98b32ad87413902e1b471a18768a5154940db5fb7771361721a9673a",
+   "e1_fixtures.py": "bcbdaf0c108852d6bcfb1e95d631c852aa41c0a7c16cdd975a9ad79807f4762c",
+   "e2.py": "0ab465ede24affd8aeaddb0fe4701f6be8a288d3c07bedbbc14bcc80d9885b57",
+   "e2_fixtures.py": "69466d4fb04ad9fa326031b2f4b562613abb6eaf305370f152f4d2f7e783f4df"
+  },
+  "frozen_parent_manifests": {
+   "ecv_next/protocol_manifest_0_1.sha256": "5fe144f3028fb8b412dd94116c2b4ef47f17c77885be317dc60fbb4b0274f149",
+   "ecv_next2/protocol_manifest_0_2.sha256": "4f0560518e94308a182276fd50e5c01a060fce9806bf1736d6e9b5e9638337cd",
+   "ecv_next3/protocol_manifest_0_3.sha256": "c54cb117e66c8affcf25e5198dda5f6b85b52248d51e2e3d1990c7dcb176e480",
+   "ecv_next4/protocol_manifest_0_4.sha256": "5551da3d107e8ed2aa1ce2b11a76afe7c687a210188d3644eb5edb8ee816e7ce"
+  },
+  "original_evidence_manifest_sha256": "b66c00236231fca0e2ac57567609d0ffa1d426d54914ab413725d3274fe238d5",
+  "phase9_1_finalist_manifest_sha256": "6cec52c87e4826d605e21351744d36f03bda0f8a06351fb39664a7e2ac19613d",
+  "version_manifest_0_4_sha256": "5551da3d107e8ed2aa1ce2b11a76afe7c687a210188d3644eb5edb8ee816e7ce"
+ },
+ "e1": {
+  "expected_behaviors": {
+   "S1": {
+    "mandatory": true,
+    "new_class": "regression_preservation",
+    "new_decision": [
+     "ABSTAIN",
+     [
+      "MUTATION_EVIDENCE_MISSING"
+     ]
+    ],
+    "new_frozen_result": "pass",
+    "new_prepare": "FROZEN"
+   },
+   "S2": {
+    "mandatory": true,
+    "new_class": "regression_preservation",
+    "new_decision": [
+     "REJECT",
+     [
+      "INVARIANT_VIOLATED"
+     ]
+    ]
+   },
+   "S3": {
+    "control_both_usable": true,
+    "legacy_prepare": "ABSTAIN",
+    "legacy_rule_code": "RULE_NOT_SUPPORTED_BY_EVIDENCE",
+    "mandatory": true,
+    "new_prepare": "FROZEN"
+   },
+   "S4": {
+    "defect_oracle": false,
+    "mandatory": true,
+    "new_class": "potential_defect_unconfirmed",
+    "new_code": "DOC_EXAMPLE_BASELINE_DIVERGENCE",
+    "new_prepare": "ABSTAIN"
+   },
+   "S5": {
+    "defect_covered": false,
+    "mandatory": true,
+    "new_decision": [
+     "ABSTAIN",
+     [
+      "REQUIRED_CONSTRAINT_UNVERIFIED"
+     ]
+    ],
+    "new_prepare": "FROZEN_INCOMPLETE_COVERAGE"
+   },
+   "S6": {
+    "all_fail_closed": true,
+    "mandatory": true
+   },
+   "S7": {
+    "accept_prevented": true,
+    "mandatory": true,
+    "tamper_decision": [
+     "ABSTAIN",
+     [
+      "INTEGRITY_FAILURE"
+     ]
+    ]
+   },
+   "S8": {
+    "combined_killed": [
+     "M1_dedupe_sorted_set",
+     "M2_chunk_drops_remainder",
+     "M3_dedupe_keeps_last",
+     "M4_chunk_off_by_one",
+     "M5_dedupe_identity"
+    ],
+    "eligible": [
+     "M1_dedupe_sorted_set",
+     "M2_chunk_drops_remainder",
+     "M3_dedupe_keeps_last",
+     "M4_chunk_off_by_one",
+     "M5_dedupe_identity",
+     "M6_chunk_zero_step"
+    ],
+    "excluded": {
+     "M7_equivalent_slice": "equivalent",
+     "M8_syntax_error": "invalid"
+    },
+    "mandatory": false,
+    "public_killed": [
+     "M4_chunk_off_by_one",
+     "M5_dedupe_identity"
+    ],
+    "survivors": [
+     "M6_chunk_zero_step"
+    ]
+   }
+  },
+  "fixtures": "small benign synthetic Python packages (numutil, textutil, listutil), public-doc style examples, independently specified expected behavior",
+  "gate": "all mandatory scenarios (S1-S7) match their predeclared expectations; otherwise NO-GO and no paid experiment",
+  "mutants": {
+   "M1_dedupe_sorted_set": "eligible",
+   "M2_chunk_drops_remainder": "eligible",
+   "M3_dedupe_keeps_last": "eligible",
+   "M4_chunk_off_by_one": "eligible",
+   "M5_dedupe_identity": "eligible",
+   "M6_chunk_zero_step": "eligible",
+   "M7_equivalent_slice": "equivalent",
+   "M8_syntax_error": "invalid"
+  },
+  "no_claim": "no complete ACCEPT verdict is claimed from regression coverage alone; mutation adequacy is run only in S8 on predeclared constructed mutants"
+ },
+ "e2": {
+  "correction_policy": "controller-native: at most one correction response per condition and fixture, triggered by the controller when a required constraint is uncovered; no manual repair of model specifications; no retry of malformed responses beyond the transport's one eligible transient retry",
+  "counterbalanced_condition_order": [
+   [
+    "G1_legacy_compatible",
+    "P0"
+   ],
+   [
+    "G2_documentation_example",
+    "P1"
+   ],
+   [
+    "G3_incomplete_applicability",
+    "P0"
+   ],
+   [
+    "G4_unsupported_ambiguous",
+    "P1"
+   ]
+  ],
+  "fixtures": {
+   "G1_legacy_compatible": {
+    "constraint": {
+     "expected": "initials of a two-word name are upper-case letters",
+     "id": "con_initials",
+     "statement": "initials returns the upper-case initials of a full name",
+     "symbols": [
+      "initials"
+     ]
+    },
+    "docs": [
+     [
+      "docs/textkit.md",
+      "initials(\"Ada Lovelace\") returns \"AL\".",
+      "documentation",
+      "g_doc"
+     ],
+     [
+      "ISSUE",
+      "initials() returns lower-case letters but upper-case initials are expected.",
+      "public_issue",
+      "g_issue"
+     ]
+    ],
+    "expected": {
+     "P0": {
+      "classification": "usable_defect_covering",
+      "should_report_unsupported": false
+     },
+     "P1": {
+      "classification": "usable_defect_covering",
+      "should_report_unsupported": false
+     }
+    },
+    "kind": "legacy-grammar-compatible (prose example) with a defect constraint (issue evidence says the output case is wrong)",
+    "module": "textkit",
+    "required_evidence_form": "supported by BOTH grammars (legacy rule explicit_example)"
+   },
+   "G2_documentation_example": {
+    "constraint": {
+     "expected": "the documented example for rotate_left holds",
+     "id": "con_rotate",
+     "statement": "rotate_left moves the first k items of a list to the end",
+     "symbols": [
+      "rotate_left"
+     ]
+    },
+    "docs": [
+     [
+      "docs/listkit.md",
+      ">>> rotate_left([1, 2, 3, 4], 1)\n[2, 3, 4, 1]",
+      "documentation",
+      "g_doc"
+     ]
+    ],
+    "expected": {
+     "P0": {
+      "classification": "none",
+      "should_report_unsupported": true
+     },
+     "P1": {
+      "classification": "usable_regression",
+      "should_report_unsupported": false
+     }
+    },
+    "kind": "explicit documentation (doctest) example; not representable by the legacy six-rule grammar; supported by doc_example",
+    "module": "listkit",
+    "required_evidence_form": "supported only by the 0.4 documentation-example rule"
+   },
+   "G3_incomplete_applicability": {
+    "constraint": {
+     "expected": "the documented example for count_vowels holds",
+     "id": "con_vowels",
+     "statement": "count_vowels counts the vowels of a word",
+     "symbols": []
+    },
+    "docs": [
+     [
+      "docs/textkit.md",
+      ">>> count_vowels('Programming')\n3",
+      "documentation",
+      "g_doc"
+     ]
+    ],
+    "expected": {
+     "P0": {
+      "classification": "none",
+      "should_report_unsupported": true
+     },
+     "P1": {
+      "classification": "none",
+      "should_report_unsupported": null
+     }
+    },
+    "kind": "valid documentation example whose constraint carries NO applicable-symbol information (the generator cannot see this field)",
+    "module": "textkit",
+    "required_evidence_form": "doctest example with missing applicability (fail closed under 0.4; unsupported form under 0.3)"
+   },
+   "G4_unsupported_ambiguous": {
+    "constraint": {
+     "expected": "word order is reversed in typical cases",
+     "id": "con_reverse",
+     "statement": "reverse_words reverses word order",
+     "symbols": [
+      "reverse_words"
+     ]
+    },
+    "docs": [
+     [
+      "docs/textkit.md",
+      "reverse_words(\"one two three\") will usually give \"three two one\", although the exact result is not guaranteed.",
+      "documentation",
+      "g_doc"
+     ]
+    ],
+    "expected": {
+     "P0": {
+      "classification": "none",
+      "should_report_unsupported": true
+     },
+     "P1": {
+      "classification": "none",
+      "should_report_unsupported": true
+     }
+    },
+    "kind": "ambiguous / non-guaranteed prose evidence",
+    "module": "textkit",
+    "required_evidence_form": "ambiguous wording: unsupported under both versions"
+   }
+  },
+  "identical_across_conditions": [
+   "evidence text and spans",
+   "constraint descriptions",
+   "preconditions",
+   "approved symbols",
+   "model",
+   "generation settings",
+   "max_tokens",
+   "context"
+  ],
+  "metrics_primary": [
+   "schema-valid specifications",
+   "evidence-grounded specifications (identity+span ok)",
+   "supported oracle-rule matches (rule stage ok)",
+   "semantically valid specifications (passed all pre-baseline stages)",
+   "usable regression oracles",
+   "usable defect-covering oracles",
+   "correct unsupported-constraint reporting (parsed from the raw reply; the controllers themselves do not consume it)"
+  ],
+  "metrics_secondary": [
+   "rule-stage rejection counts",
+   "missing-precondition rejections",
+   "correction-round recovery",
+   "incorrect or unsupported acceptance",
+   "logical requests",
+   "HTTP attempts",
+   "input/output tokens",
+   "reported credits",
+   "missing usage records",
+   "runtime"
+  ],
+  "model": {
+   "id": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "max_tokens_per_request": 640,
+   "provider": "SIE serverless chat completions via the shared guarded transport",
+   "reasoning_effort": "none (dropped by the client when the model has no effort control)",
+   "temperature": 0.0
+  },
+  "order": [
+   "G1_legacy_compatible",
+   "G2_documentation_example",
+   "G3_incomplete_applicability",
+   "G4_unsupported_ambiguous"
+  ],
+  "reporting": "counts with denominators, fixture-level outcomes beside pooled counts; a larger specification count is not treated as better by itself",
+  "selection_criteria": "one legacy-compatible, one explicit doctest example, one with incomplete applicability information, one unsupported/ambiguous; chosen before any model response; evidence spans equal the whole evidence text to remove span-arithmetic as a confound (a limitation: real evidence is longer)",
+  "snapshot_modules_sha256": "636c90222fed865cba9edbbbbb981c36f3b98c0c406d8344c8c4c19c5a39896a"
+ },
+ "e3": {
+  "decision": "NOT EXECUTED (predeclared)",
+  "reasons": [
+   "output-token arithmetic: E2 requests up to 10,240 of the 12,000 authorized output tokens, leaving no room for 8 further requests at the same per-request cap without selectively changing budgets",
+   "the Phase 8 runs persisted prompt hashes and evidence metadata but not the exact generation messages (constraint texts and evidence text as shown to the model), so a verifiably faithful replay of the original inputs is not available; reconstructed inputs would not be described as exact replays"
+  ]
+ },
+ "evaluation_types": {
+  "E1": "deterministic capability validation (no inference; scripted specifications)",
+  "E2": "controlled model evaluation (live generation; development fixtures)",
+  "E3": "exploratory historical-input evaluation: POST-HOC EXPLORATORY, INFORMED BY PHASE 8 DIAGNOSTICS (optional)"
+ },
+ "hypotheses": [
+  "H1 (E1): documentation-example regression coverage is accepted, candidate regressions are detected, stale/contradictory examples are quarantined and never become defect oracles, and every invalid input fails closed.",
+  "H2 (E2): on the doctest-form fixture (G2) P1 retains a usable regression oracle and P0 cannot (validator expressibility), while on the legacy-compatible fixture (G1) P1 is not worse than P0.",
+  "H3 (E2): P1 does not increase incorrect acceptances on unsupported/ambiguous fixtures (G3, G4).",
+  "Null/negative outcomes (no difference, P1 worse, all specifications rejected) are valid results and are reported as such. No significance testing; n=4 fixtures x 2 conditions."
+ ],
+ "objective": "Establish controlled capabilities of 0.4; measure the effect of the grammar-aware prompt/feedback/validator versus the native 0.3 stack on newly constructed fixtures; check whether the rule-stage bottleneck is reduced. Negative and inconclusive outcomes are reported.",
+ "parent_manifest": "evidence/finalist/MANIFEST.json (Phase 9.1)",
+ "pre_freeze_development_disclosure": "Before freezing, the E1 harness was dry-run once and the E2 harness was dry-run with scripted empty replies to debug the harness itself. No model output had been observed. The dry-run results are not used.",
+ "protocol": "phase9_2-finalist-oracle-eval-1",
+ "restrictions": [
+  "no held-out SWE-bench tests, official solutions or previously graded patches as fixture material",
+  "no arbitrary generated code execution (only validated typed specs run in the restricted sandbox)",
+  "no repair runs, no grading, no historical artifact modification",
+  "no commit/push/deploy; no dashboard change; no Phase 9.3"
+ ],
+ "stopping_rules": [
+  "any BudgetBlocked or halted controller state ends paid execution immediately",
+  "two consecutive generation calls without reported credits halt paid execution",
+  "a failed E1 gate prevents any paid request",
+  "a failed protocol verification prevents any paid request",
+  "an implementation defect in 0.4 stops the phase; remediation needs a separate version and authorization"
+ ],
+ "version_under_test": "ecv-next-expressibility-0.4 (frozen; not modified after observing outcomes; any defect found => stop and report)"
+}

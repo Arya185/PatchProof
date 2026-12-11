@@ -1,0 +1,145 @@
+$ python experiments/finalist_oracle_eval_corrected/readiness.py evidence/finalist/phase9_2b/readiness_gate.json   # exit=0 (58/58; run twice more for repeatability, exit=0)
+$ python experiments/finalist_oracle_eval_corrected/protocol_c.py --freeze   # exit=0 (before any paid request)
+$ python experiments/finalist_oracle_eval_corrected/run_c.py --paid evidence/finalist/phase9_2b/model_results_raw.json   # exit=0 (single run)
+A1_shared_defect P0 FROZEN None
+A1_shared_defect P1 FROZEN None
+A2_shared_regression P1 FROZEN None
+A2_shared_regression P0 FROZEN None
+B1_doc_example_string P0 ABSTAIN None
+B1_doc_example_string P1 FROZEN None
+B2_doc_example_list P1 FROZEN None
+B2_doc_example_list P0 ABSTAIN None
+C1_insufficient_applicability P0 ABSTAIN None
+C1_insufficient_applicability P1 ABSTAIN None
+C2_ambiguous_evidence P1 ABSTAIN None
+C2_ambiguous_evidence P0 ABSTAIN None
+exit=0
+
+$ python experiments/finalist_oracle_eval_corrected/run_c.py --analyze evidence/finalist/phase9_2b/model_results_raw.json evidence/finalist/phase9_2b/model_results_analysis.json
+exit=0
+
+$ python experiments/finalist_oracle_eval_corrected/protocol_c.py
+{"ok": true, "digest": "1b4af521c51c08bb49ceca2fe18396f92f58be96f0d32e66140549fc70f695a2"}
+exit=0
+
+$ ruff check experiments/finalist_oracle_eval_corrected tests/unit/test_phase9_2b.py
+All checks passed!
+exit=0
+
+$ python -m pytest tests/unit/test_phase9_2b.py -p no:cacheprovider -q -k not manifest_integrity
+..........                                                               [100%]
+10 passed, 1 deselected in 0.32s
+exit=0
+
+$ python -m pytest tests/unit/test_phase9_2_protocol.py tests/unit/test_phase9_3_metrics.py tests/unit/test_phase9_3_eval.py tests/unit/test_ecv_next4.py tests/unit/test_ecv_next4_doc.py tests/unit/test_ecv_next4_census.py -p no:cacheprovider -q
+FF...................................................................... [ 50%]
+......................................................................   [100%]
+=================================== FAILURES ===================================
+________________ test_frozen_protocol_verifies_and_pins_inputs _________________
+
+    def test_frozen_protocol_verifies_and_pins_inputs():
+        import protocol
+    
+        v = protocol.verify()
+        assert v["ok"]
+        m = json.loads(protocol.MANIFEST.read_text())
+>       assert m["e3"]["decision"].startswith("NOT EXECUTED") and m["budgets"]["logical_generation_requests"] == 24 and m["budgets"]["http_attempts_incl_metadata_and_retries"] == 36
+               ^^^^^^^
+E       KeyError: 'e3'
+
+tests/unit/test_phase9_2_protocol.py:22: KeyError
+_______ test_tampered_protocol_refuses_paid_execution_before_any_request _______
+
+tmp_path = PosixPath('<tmp>')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x1052617f0>
+capsys = <_pytest.capture.CaptureFixture object at 0x10529c0e0>
+
+    def test_tampered_protocol_refuses_paid_execution_before_any_request(tmp_path, monkeypatch, capsys):
+        import e2
+        import protocol
+    
+        copy = tmp_path / "protocol_manifest.json"
+        shutil.copy(protocol.MANIFEST, copy)
+        shutil.copy(protocol.MANIFEST.with_suffix(".sha256"), copy.with_suffix(".sha256"))
+        copy.write_text(copy.read_text().replace('"max_tokens_per_request": 640', '"max_tokens_per_request": 6400'))
+        monkeypatch.setattr(protocol, "MANIFEST", copy)
+>       assert e2.paid(tmp_path / "out.json") == 3
+E       AssertionError: assert 0 == 3
+E        +  where 0 = <function paid at 0x1052a8180>((PosixPath('<tmp>') / 'out.json'))
+E        +    where <function paid at 0x1052a8180> = <module 'e2' from '<repo>/experiments/finalist_oracle_eval/e2.py'>.paid
+
+tests/unit/test_phase9_2_protocol.py:35: AssertionError
+----------------------------- Captured stdout call -----------------------------
+G1_legacy_compatible P0 ABSTAIN 2 None
+G1_legacy_compatible P1 ABSTAIN 2 None
+G2_documentation_example P1 ABSTAIN 2 None
+G2_documentation_example P0 ABSTAIN 2 None
+G3_incomplete_applicability P0 ABSTAIN 2 None
+G3_incomplete_applicability P1 ABSTAIN 2 None
+G4_unsupported_ambiguous P1 ABSTAIN 2 None
+G4_unsupported_ambiguous P0 ABSTAIN 2 None
+=========================== short test summary info ============================
+FAILED tests/unit/test_phase9_2_protocol.py::test_frozen_protocol_verifies_and_pins_inputs
+FAILED tests/unit/test_phase9_2_protocol.py::test_tampered_protocol_refuses_paid_execution_before_any_request
+2 failed, 140 passed in 44.32s
+exit=1
+
+$ python -m pytest tests/unit/test_ecv_next.py tests/unit/test_ecv_next2.py tests/unit/test_ecv_next3.py tests/unit/test_prospective_diagnostics.py -p no:cacheprovider -q
+......................................................................   [100%]
+70 passed in 16.11s
+exit=0
+
+$ python experiments/finalist_oracle_eval/protocol.py
+{"ok": true, "digest": "adb69ed231334ae7bb48c19dc73022045dd7ff6ec4695597832bdb20c40141d4"}
+exit=0
+
+$ python experiments/finalist_oracle_eval/e2r.py --verify
+True
+exit=0
+
+$ python experiments/finalist_retrieval_eval/protocol.py
+{"ok": true, "digest": "e63c9b323843aeb9c85daebb79cb3a1aa3958f447a45b1865a8d9ec2ddf5169d"}
+exit=0
+
+$ python scripts/run_prospective_case_v2.py verify-manifest
+{
+  "protocol": "OK",
+  "registry": "OK",
+  "exec_0_9_1": "OK",
+  "snapshots": {
+    "sympy__sympy-16886": "OK",
+    "sympy__sympy-24562": "OK",
+    "sympy__sympy-15809": "OK"
+  },
+  "exec_0_9_2": "OK",
+  "exec_chain": [
+    "prospective-exec-0.9.3",
+    "prospective-exec-0.9.4"
+  ],
+  "active_manifest": {
+    "version": "prospective-exec-0.9.4",
+    "sha256": "765193a80144d5f3ef8e25b5a7ec59b2ecbdd0cb2ac0fdeae4dc0befb127206e"
+  }
+}
+exit=0
+
+$ protected-artifact + manifest comparison
+entries 33 differing [] missing [] evidence_tree_ok True parent_manifest_changes {'evidence/finalist/MANIFEST.json': [], 'evidence/finalist/phase9_2/MANIFEST.json': ['budget/report/budget_ledger.json'], 'evidence/finalist/phase9_3/MANIFEST.json': []} manifest_digest_mismatch [] orig_evidence_manifest b66c00236231fca0
+exit=1
+[True, True, True]
+exit=0 (protocols 0.2/0.3/0.4)
+# ---- INCIDENT NOTE: the combined pytest run above (exit 1) reached a real Phase 9.2 paid run because two experiment directories each define a module named 'protocol' (see incident/INCIDENT_REPORT.md). Test files were then fixed (load by path + no-network guard); ledger restored byte-exact. Re-run below. ----
+
+$ python -m pytest tests/unit/test_phase9_2_protocol.py tests/unit/test_phase9_3_metrics.py tests/unit/test_phase9_3_eval.py tests/unit/test_ecv_next4.py tests/unit/test_ecv_next4_doc.py tests/unit/test_ecv_next4_census.py tests/unit/test_phase9_2b.py -p no:cacheprovider -q -k not manifest_integrity
+........................................................................ [ 47%]
+........................................................................ [ 94%]
+........                                                                 [100%]
+152 passed, 1 deselected in 15.68s
+exit=0
+
+$ ruff check experiments tests/unit/test_phase9_2_protocol.py tests/unit/test_phase9_3_eval.py tests/unit/test_phase9_2b.py
+All checks passed!
+exit=0
+
+RE-CHECK after restore: parent manifest file changes {'evidence/finalist/MANIFEST.json': [], 'evidence/finalist/phase9_2/MANIFEST.json': [], 'evidence/finalist/phase9_3/MANIFEST.json': []}
+exit=0

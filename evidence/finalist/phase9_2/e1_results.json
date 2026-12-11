@@ -1,0 +1,1577 @@
+{
+ "experiment": "E1 deterministic capability validation",
+ "inference": "none (scripted specifications, real restricted Docker backend)",
+ "label": "development fixtures; not a benchmark of real-world software repair",
+ "scenarios": [
+  {
+   "id": "S1",
+   "title": "valid documentation regression (baseline passes; correct candidate passes)",
+   "artifact_digest": "2e1ed5caf585209cce92c8e195817a831f049b7f83b120a64ac64318a5f56cbd",
+   "legacy_prepare": {
+    "status": "ABSTAIN",
+    "reason": "NO_USABLE_SPECIFICATION",
+    "requests": 2,
+    "suite_digest": null,
+    "baseline_classes": {},
+    "diagnostics": [
+     {
+      "spec_id": "t_clamp",
+      "round": 1,
+      "constraint_id": "con_clamp",
+      "outcome": "REJECTED",
+      "stage": "oracle",
+      "codes": [
+       "RULE_NOT_SUPPORTED_BY_EVIDENCE"
+      ]
+     },
+     {
+      "spec_id": "t_clamp",
+      "round": 2,
+      "constraint_id": "con_clamp",
+      "outcome": "REJECTED",
+      "stage": "oracle",
+      "codes": [
+       "RULE_NOT_SUPPORTED_BY_EVIDENCE"
+      ]
+     }
+    ],
+    "coverage": {
+     "required_uncovered": [
+      "con_clamp"
+     ],
+     "defect_uncovered": [],
+     "rows": [
+      {
+       "constraint_id": "con_clamp",
+       "regression_covered": false,
+       "bug_reproduction_covered": false
+      }
+     ]
+    }
+   },
+   "new_prepare": {
+    "status": "FROZEN",
+    "reason": null,
+    "requests": 1,
+    "suite_digest": "2e1ed5caf585209cce92c8e195817a831f049b7f83b120a64ac64318a5f56cbd",
+    "baseline_classes": {
+     "t_clamp": {
+      "class": "regression_preservation",
+      "code": ""
+     }
+    },
+    "diagnostics": [
+     {
+      "spec_id": "t_clamp",
+      "round": 1,
+      "constraint_id": "con_clamp",
+      "outcome": "ACCEPTED_FOR_BASELINE",
+      "stage": "accepted",
+      "codes": []
+     }
+    ],
+    "coverage": {
+     "required_uncovered": [],
+     "defect_uncovered": [],
+     "rows": [
+      {
+       "constraint_id": "con_clamp",
+       "regression_covered": true,
+       "bug_reproduction_covered": false
+      }
+     ]
+    }
+   },
+   "legacy_verdict": {
+    "decision": "NOT_RUN",
+    "reason_codes": [
+     "NO_FROZEN_SUITE"
+    ],
+    "frozen_tests": null,
+    "public_tests_passed": null,
+    "integrity_ok": null
+   },
+   "new_verdict": {
+    "decision": "ABSTAIN",
+    "reason_codes": [
+     "MUTATION_EVIDENCE_MISSING"
+    ],
+    "frozen_tests": {
+     "t_clamp": {
+      "classification": "regression_preservation",
+      "result": "pass"
+     }
+    },
+    "public_tests_passed": true,
+    "integrity_ok": true
+   },
+   "oracle_classification": "regression_preservation",
+   "coverage_classification": {
+    "regression": true,
+    "defect_reproduction": false
+   },
+   "runtime_s": 2.24,
+   "decision_reason": "frozen regression test passes; mutation adequacy not run, so no ACCEPT is claimed (ABSTAIN: MUTATION_EVIDENCE_MISSING)",
+   "match": true
+  },
+  {
+   "id": "S2",
+   "title": "candidate regression (baseline passes; defective candidate violates the documented example; public tests do not catch it)",
+   "artifact_digest": "2e1ed5caf585209cce92c8e195817a831f049b7f83b120a64ac64318a5f56cbd",
+   "legacy_prepare": {
+    "status": "ABSTAIN",
+    "reason": "NO_USABLE_SPECIFICATION",
+    "requests": 2,
+    "suite_digest": null,
+    "baseline_classes": {},
+    "diagnostics": [
+     {
+      "spec_id": "t_clamp",
+      "round": 1,
+      "constraint_id": "con_clamp",
+      "outcome": "REJECTED",
+      "stage": "oracle",
+      "codes": [
+       "RULE_NOT_SUPPORTED_BY_EVIDENCE"
+      ]
+     },
+     {
+      "spec_id": "t_clamp",
+      "round": 2,
+      "constraint_id": "con_clamp",
+      "outcome": "REJECTED",
+      "stage": "oracle",
+      "codes": [
+       "RULE_NOT_SUPPORTED_BY_EVIDENCE"
+      ]
+     }
+    ],
+    "coverage": {
+     "required_uncovered": [
+      "con_clamp"
+     ],
+     "defect_uncovered": [],
+     "rows": [
+      {
+       "constraint_id": "con_clamp",
+       "regression_covered": false,
+       "bug_reproduction_covered": false
+      }
+     ]
+    }
+   },
+   "new_prepare": {
+    "status": "FROZEN",
+    "reason": null,
+    "requests": 1,
+    "suite_digest": "2e1ed5caf585209cce92c8e195817a831f049b7f83b120a64ac64318a5f56cbd",
+    "baseline_classes": {
+     "t_clamp": {
+      "class": "regression_preservation",
+      "code": ""
+     }
+    },
+    "diagnostics": [
+     {
+      "spec_id": "t_clamp",
+      "round": 1,
+      "constraint_id": "con_clamp",
+      "outcome": "ACCEPTED_FOR_BASELINE",
+      "stage": "accepted",
+      "codes": []
+     }
+    ],
+    "coverage": {
+     "required_uncovered": [],
+     "defect_uncovered": [],
+     "rows": [
+      {
+       "constraint_id": "con_clamp",
+       "regression_covered": true,
+       "bug_reproduction_covered": false
+      }
+     ]
+    }
+   },
+   "legacy_verdict": {
+    "decision": "NOT_RUN",
+    "reason_codes": [
+     "NO_FROZEN_SUITE"
+    ],
+    "frozen_tests": null,
+    "public_tests_passed": null,
+    "integrity_ok": null
+   },
+   "new_verdict": {
+    "decision": "REJECT",
+    "reason_codes": [
+     "INVARIANT_VIOLATED"
+    ],
+    "frozen_tests": {
+     "t_clamp": {
+      "classification": "regression_preservation",
+      "result": "fail"
+     }
+    },
+    "public_tests_passed": true,
+    "integrity_ok": true
+   },
+   "oracle_classification": "regression_preservation",
+   "coverage_classification": {
+    "regression": true,
+    "defect_reproduction": false
+   },
+   "runtime_s": 0.68,
+   "decision_reason": "REJECT via frozen regression failure under the existing decision policy",
+   "public_tests_passed_on_defective_candidate": true,
+   "match": true
+  },
+  {
+   "id": "S3",
+   "title": "doctest-form documentation examples unsupported by the legacy six-rule grammar but supported by the new rule",
+   "n_examples": 8,
+   "legacy_prepare": {
+    "status": "ABSTAIN",
+    "reason": "NO_USABLE_SPECIFICATION",
+    "requests": 2,
+    "suite_digest": null,
+    "baseline_classes": {},
+    "diagnostics": [
+     {
+      "spec_id": "t_clamp",
+      "round": 1,
+      "constraint_id": "con_clamp",
+      "outcome": "REJECTED",
+      "stage": "oracle",
+      "codes": [
+       "RULE_NOT_SUPPORTED_BY_EVIDENCE"
+      ]
+     },
+     {
+      "spec_id": "t_slugify",
+      "round": 1,
+      "constraint_id": "con_slugify",
+      "outcome": "REJECTED",
+      "stage": "oracle",
+      "codes": [
+       "RULE_NOT_SUPPORTED_BY_EVIDENCE"
+      ]
+     },
+     {
+      "spec_id": "t_truncate",
+      "round": 1,
+      "constraint_id": "con_truncate",
+      "outcome": "REJECTED",
+      "stage": "oracle",
+      "codes": [
+       "RULE_NOT_SUPPORTED_BY_EVIDENCE"
+      ]
+     },
+     {
+      "spec_id": "t_is_positive",
+      "round": 1,
+      "constraint_id": "con_is_positive",
+      "outcome": "REJECTED",
+      "stage": "oracle",
+      "codes": [
+       "RULE_NOT_SUPPORTED_BY_EVIDENCE"
+      ]
+     },
+     {
+      "spec_id": "t_dedupe",
+      "round": 1,
+      "constraint_id": "con_dedupe",
+      "outcome": "REJECTED",
+      "stage": "oracle",
+      "codes": [
+       "RULE_NOT_SUPPORTED_BY_EVIDENCE"
+      ]
+     },
+     {
+      "spec_id": "t_chunk",
+      "round": 1,
+      "constraint_id": "con_chunk",
+      "outcome": "REJECTED",
+      "stage": "oracle",
+      "codes": [
+       "RULE_NOT_SUPPORTED_BY_EVIDENCE"
+      ]
+     },
+     {
+      "spec_id": "t_halve",
+      "round": 1,
+      "constraint_id": "con_halve",
+      "outcome": "REJECTED",
+      "stage": "oracle",
+      "codes": [
+       "RULE_NOT_SUPPORTED_BY_EVIDENCE"
+      ]
+     },
+     {
+      "spec_id": "t_total",
+      "round": 1,
+      "constraint_id": "con_total",
+      "outcome": "REJECTED",
+      "stage": "oracle",
+      "codes": [
+       "RULE_NOT_SUPPORTED_BY_EVIDENCE"
+      ]
+     },
+     {
+      "spec_id": "t_clamp",
+      "round": 2,
+      "constraint_id": "con_clamp",
+      "outcome": "REJECTED",
+      "stage": "oracle",
+      "codes": [
+       "RULE_NOT_SUPPORTED_BY_EVIDENCE"
+      ]
+     },
+     {
+      "spec_id": "t_slugify",
+      "round": 2,
+      "constraint_id": "con_slugify",
+      "outcome": "REJECTED",
+      "stage": "oracle",
+      "codes": [
+       "RULE_NOT_SUPPORTED_BY_EVIDENCE"
+      ]
+     },
+     {
+      "spec_id": "t_truncate",
+      "round": 2,
+      "constraint_id": "con_truncate",
+      "outcome": "REJECTED",
+      "stage": "oracle",
+      "codes": [
+       "RULE_NOT_SUPPORTED_BY_EVIDENCE"
+      ]
+     },
+     {
+      "spec_id": "t_is_positive",
+      "round": 2,
+      "constraint_id": "con_is_positive",
+      "outcome": "REJECTED",
+      "stage": "oracle",
+      "codes": [
+       "RULE_NOT_SUPPORTED_BY_EVIDENCE"
+      ]
+     },
+     {
+      "spec_id": "t_dedupe",
+      "round": 2,
+      "constraint_id": "con_dedupe",
+      "outcome": "REJECTED",
+      "stage": "oracle",
+      "codes": [
+       "RULE_NOT_SUPPORTED_BY_EVIDENCE"
+      ]
+     },
+     {
+      "spec_id": "t_chunk",
+      "round": 2,
+      "constraint_id": "con_chunk",
+      "outcome": "REJECTED",
+      "stage": "oracle",
+      "codes": [
+       "RULE_NOT_SUPPORTED_BY_EVIDENCE"
+      ]
+     },
+     {
+      "spec_id": "t_halve",
+      "round": 2,
+      "constraint_id": "con_halve",
+      "outcome": "REJECTED",
+      "stage": "oracle",
+      "codes": [
+       "RULE_NOT_SUPPORTED_BY_EVIDENCE"
+      ]
+     },
+     {
+      "spec_id": "t_total",
+      "round": 2,
+      "constraint_id": "con_total",
+      "outcome": "REJECTED",
+      "stage": "oracle",
+      "codes": [
+       "RULE_NOT_SUPPORTED_BY_EVIDENCE"
+      ]
+     }
+    ],
+    "coverage": {
+     "required_uncovered": [
+      "con_clamp",
+      "con_slugify",
+      "con_truncate",
+      "con_is_positive",
+      "con_dedupe",
+      "con_chunk",
+      "con_halve",
+      "con_total"
+     ],
+     "defect_uncovered": [],
+     "rows": [
+      {
+       "constraint_id": "con_clamp",
+       "regression_covered": false,
+       "bug_reproduction_covered": false
+      },
+      {
+       "constraint_id": "con_slugify",
+       "regression_covered": false,
+       "bug_reproduction_covered": false
+      },
+      {
+       "constraint_id": "con_truncate",
+       "regression_covered": false,
+       "bug_reproduction_covered": false
+      },
+      {
+       "constraint_id": "con_is_positive",
+       "regression_covered": false,
+       "bug_reproduction_covered": false
+      },
+      {
+       "constraint_id": "con_dedupe",
+       "regression_covered": false,
+       "bug_reproduction_covered": false
+      },
+      {
+       "constraint_id": "con_chunk",
+       "regression_covered": false,
+       "bug_reproduction_covered": false
+      },
+      {
+       "constraint_id": "con_halve",
+       "regression_covered": false,
+       "bug_reproduction_covered": false
+      },
+      {
+       "constraint_id": "con_total",
+       "regression_covered": false,
+       "bug_reproduction_covered": false
+      }
+     ]
+    }
+   },
+   "new_prepare": {
+    "status": "FROZEN",
+    "reason": null,
+    "requests": 1,
+    "suite_digest": "f16dc29400875391fd5ba1850ebb05a327e94e7e22fe5b3fff7f7cf544559604",
+    "baseline_classes": {
+     "t_clamp": {
+      "class": "regression_preservation",
+      "code": ""
+     },
+     "t_slugify": {
+      "class": "regression_preservation",
+      "code": ""
+     },
+     "t_truncate": {
+      "class": "regression_preservation",
+      "code": ""
+     },
+     "t_is_positive": {
+      "class": "regression_preservation",
+      "code": ""
+     },
+     "t_dedupe": {
+      "class": "regression_preservation",
+      "code": ""
+     },
+     "t_chunk": {
+      "class": "regression_preservation",
+      "code": ""
+     },
+     "t_halve": {
+      "class": "regression_preservation",
+      "code": ""
+     },
+     "t_total": {
+      "class": "regression_preservation",
+      "code": ""
+     }
+    },
+    "diagnostics": [
+     {
+      "spec_id": "t_clamp",
+      "round": 1,
+      "constraint_id": "con_clamp",
+      "outcome": "ACCEPTED_FOR_BASELINE",
+      "stage": "accepted",
+      "codes": []
+     },
+     {
+      "spec_id": "t_slugify",
+      "round": 1,
+      "constraint_id": "con_slugify",
+      "outcome": "ACCEPTED_FOR_BASELINE",
+      "stage": "accepted",
+      "codes": []
+     },
+     {
+      "spec_id": "t_truncate",
+      "round": 1,
+      "constraint_id": "con_truncate",
+      "outcome": "ACCEPTED_FOR_BASELINE",
+      "stage": "accepted",
+      "codes": []
+     },
+     {
+      "spec_id": "t_is_positive",
+      "round": 1,
+      "constraint_id": "con_is_positive",
+      "outcome": "ACCEPTED_FOR_BASELINE",
+      "stage": "accepted",
+      "codes": []
+     },
+     {
+      "spec_id": "t_dedupe",
+      "round": 1,
+      "constraint_id": "con_dedupe",
+      "outcome": "ACCEPTED_FOR_BASELINE",
+      "stage": "accepted",
+      "codes": []
+     },
+     {
+      "spec_id": "t_chunk",
+      "round": 1,
+      "constraint_id": "con_chunk",
+      "outcome": "ACCEPTED_FOR_BASELINE",
+      "stage": "accepted",
+      "codes": []
+     },
+     {
+      "spec_id": "t_halve",
+      "round": 1,
+      "constraint_id": "con_halve",
+      "outcome": "ACCEPTED_FOR_BASELINE",
+      "stage": "accepted",
+      "codes": []
+     },
+     {
+      "spec_id": "t_total",
+      "round": 1,
+      "constraint_id": "con_total",
+      "outcome": "ACCEPTED_FOR_BASELINE",
+      "stage": "accepted",
+      "codes": []
+     }
+    ],
+    "coverage": {
+     "required_uncovered": [],
+     "defect_uncovered": [],
+     "rows": [
+      {
+       "constraint_id": "con_clamp",
+       "regression_covered": true,
+       "bug_reproduction_covered": false
+      },
+      {
+       "constraint_id": "con_slugify",
+       "regression_covered": true,
+       "bug_reproduction_covered": false
+      },
+      {
+       "constraint_id": "con_truncate",
+       "regression_covered": true,
+       "bug_reproduction_covered": false
+      },
+      {
+       "constraint_id": "con_is_positive",
+       "regression_covered": true,
+       "bug_reproduction_covered": false
+      },
+      {
+       "constraint_id": "con_dedupe",
+       "regression_covered": true,
+       "bug_reproduction_covered": false
+      },
+      {
+       "constraint_id": "con_chunk",
+       "regression_covered": true,
+       "bug_reproduction_covered": false
+      },
+      {
+       "constraint_id": "con_halve",
+       "regression_covered": true,
+       "bug_reproduction_covered": false
+      },
+      {
+       "constraint_id": "con_total",
+       "regression_covered": true,
+       "bug_reproduction_covered": false
+      }
+     ]
+    }
+   },
+   "legacy_rule_stage_codes": [
+    "RULE_NOT_SUPPORTED_BY_EVIDENCE"
+   ],
+   "legacy_usable_oracles": 0,
+   "new_usable_oracles": 8,
+   "oracle_classification": [
+    "regression_preservation"
+   ],
+   "coverage_classification": {
+    "regression_constraints_covered": 8,
+    "defect_reproduction_constraints_covered": 0
+   },
+   "legacy_compatible_control": {
+    "legacy_status": "FROZEN",
+    "new_status": "FROZEN",
+    "legacy_class": {
+     "t_clamp": {
+      "class": "regression_preservation",
+      "code": ""
+     }
+    },
+    "new_class": {
+     "t_clamp": {
+      "class": "regression_preservation",
+      "code": ""
+     }
+    }
+   },
+   "artifact_digest": "f16dc29400875391fd5ba1850ebb05a327e94e7e22fe5b3fff7f7cf544559604",
+   "decision_reason": "capability comparison at preparation; semantic validation not bypassed (each example passed every validator stage and a baseline execution)",
+   "runtime_s": 6.21,
+   "match": true
+  },
+  {
+   "id": "S4",
+   "title": "stale/contradictory documentation example quarantined as potential_defect_unconfirmed; never a defect oracle",
+   "variants": {
+    "a_regression_constraint": {
+     "prepare": {
+      "status": "ABSTAIN",
+      "reason": "NO_USABLE_SPECIFICATION",
+      "requests": 2,
+      "suite_digest": null,
+      "baseline_classes": {
+       "t_halve": {
+        "class": "potential_defect_unconfirmed",
+        "code": "DOC_EXAMPLE_BASELINE_DIVERGENCE"
+       }
+      },
+      "diagnostics": [
+       {
+        "spec_id": "t_halve",
+        "round": 1,
+        "constraint_id": "con_halve",
+        "outcome": "QUARANTINED",
+        "stage": "baseline",
+        "codes": [
+         "DOC_EXAMPLE_BASELINE_DIVERGENCE"
+        ]
+       },
+       {
+        "spec_id": "t_halve",
+        "round": 2,
+        "constraint_id": "con_halve",
+        "outcome": "QUARANTINED",
+        "stage": "baseline",
+        "codes": [
+         "DOC_EXAMPLE_BASELINE_DIVERGENCE"
+        ]
+       }
+      ],
+      "coverage": {
+       "required_uncovered": [
+        "con_halve"
+       ],
+       "defect_uncovered": [],
+       "rows": [
+        {
+         "constraint_id": "con_halve",
+         "regression_covered": false,
+         "bug_reproduction_covered": false
+        }
+       ]
+      }
+     },
+     "baseline_class": {
+      "class": "potential_defect_unconfirmed",
+      "code": "DOC_EXAMPLE_BASELINE_DIVERGENCE"
+     },
+     "doc_divergences": [
+      {
+       "test_id": "t_halve",
+       "constraint_id": "con_halve",
+       "defect_linked_constraint": false,
+       "usable_for_coverage": false,
+       "note": "documented example contradicted by the baseline; needs independent confirmation"
+      },
+      {
+       "test_id": "t_halve",
+       "constraint_id": "con_halve",
+       "defect_linked_constraint": false,
+       "usable_for_coverage": false,
+       "note": "documented example contradicted by the baseline; needs independent confirmation"
+      }
+     ],
+     "retained": [],
+     "defect_reproducer_retained": false,
+     "frozen": false
+    },
+    "b_defect_linked_constraint": {
+     "prepare": {
+      "status": "ABSTAIN",
+      "reason": "NO_USABLE_SPECIFICATION",
+      "requests": 2,
+      "suite_digest": null,
+      "baseline_classes": {
+       "t_halve": {
+        "class": "potential_defect_unconfirmed",
+        "code": "DOC_EXAMPLE_BASELINE_DIVERGENCE"
+       }
+      },
+      "diagnostics": [
+       {
+        "spec_id": "t_halve",
+        "round": 1,
+        "constraint_id": "con_halve",
+        "outcome": "QUARANTINED",
+        "stage": "baseline",
+        "codes": [
+         "DOC_EXAMPLE_BASELINE_DIVERGENCE"
+        ]
+       },
+       {
+        "spec_id": "t_halve",
+        "round": 2,
+        "constraint_id": "con_halve",
+        "outcome": "QUARANTINED",
+        "stage": "baseline",
+        "codes": [
+         "DOC_EXAMPLE_BASELINE_DIVERGENCE"
+        ]
+       }
+      ],
+      "coverage": {
+       "required_uncovered": [
+        "con_halve"
+       ],
+       "defect_uncovered": [
+        "con_halve"
+       ],
+       "rows": [
+        {
+         "constraint_id": "con_halve",
+         "regression_covered": false,
+         "bug_reproduction_covered": false
+        }
+       ]
+      }
+     },
+     "baseline_class": {
+      "class": "potential_defect_unconfirmed",
+      "code": "DOC_EXAMPLE_BASELINE_DIVERGENCE"
+     },
+     "doc_divergences": [
+      {
+       "test_id": "t_halve",
+       "constraint_id": "con_halve",
+       "defect_linked_constraint": true,
+       "usable_for_coverage": false,
+       "note": "documented example contradicted by the baseline; needs independent confirmation"
+      },
+      {
+       "test_id": "t_halve",
+       "constraint_id": "con_halve",
+       "defect_linked_constraint": true,
+       "usable_for_coverage": false,
+       "note": "documented example contradicted by the baseline; needs independent confirmation"
+      }
+     ],
+     "retained": [],
+     "defect_reproducer_retained": false,
+     "frozen": false
+    }
+   },
+   "oracle_classification": {
+    "a_regression_constraint": "potential_defect_unconfirmed",
+    "b_defect_linked_constraint": "potential_defect_unconfirmed"
+   },
+   "coverage_classification": {
+    "regression": false,
+    "defect_reproduction": false
+   },
+   "decision_reason": "baseline contradicts documented example: quarantined (DOC_EXAMPLE_BASELINE_DIVERGENCE); no frozen suite; verification NOT_RUN",
+   "artifact_digest": "65059d929e08e8a5f4883b9e88de97a12033cdf0a0195d45670eb86dfd9d4ca3",
+   "runtime_s": 2.61,
+   "match": true
+  },
+  {
+   "id": "S5",
+   "title": "valid documentation regression coverage but a required defect constraint stays uncovered -> ABSTAIN; the new rule never certifies a repair alone",
+   "new_prepare": {
+    "status": "FROZEN_INCOMPLETE_COVERAGE",
+    "reason": null,
+    "requests": 2,
+    "suite_digest": "99339901111e8937b68ea2825b79d706f95651f2616190bbc7d7549a993d5e38",
+    "baseline_classes": {
+     "t_total": {
+      "class": "regression_preservation",
+      "code": ""
+     }
+    },
+    "diagnostics": [
+     {
+      "spec_id": "t_total",
+      "round": 1,
+      "constraint_id": "con_doc",
+      "outcome": "ACCEPTED_FOR_BASELINE",
+      "stage": "accepted",
+      "codes": []
+     },
+     {
+      "spec_id": "t_total",
+      "round": 2,
+      "constraint_id": "con_doc",
+      "outcome": "REJECTED",
+      "stage": "duplicate",
+      "codes": [
+       "DUPLICATE_OF_RETAINED_SPEC"
+      ]
+     }
+    ],
+    "coverage": {
+     "required_uncovered": [
+      "con_defect"
+     ],
+     "defect_uncovered": [
+      "con_defect"
+     ],
+     "rows": [
+      {
+       "constraint_id": "con_doc",
+       "regression_covered": true,
+       "bug_reproduction_covered": false
+      },
+      {
+       "constraint_id": "con_defect",
+       "regression_covered": false,
+       "bug_reproduction_covered": false
+      }
+     ]
+    }
+   },
+   "new_verdict": {
+    "decision": "ABSTAIN",
+    "reason_codes": [
+     "REQUIRED_CONSTRAINT_UNVERIFIED"
+    ],
+    "frozen_tests": {
+     "t_total": {
+      "classification": "regression_preservation",
+      "result": "pass"
+     }
+    },
+    "public_tests_passed": true,
+    "integrity_ok": true
+   },
+   "oracle_classification": "regression_preservation",
+   "coverage_classification": {
+    "con_doc": {
+     "regression": true
+    },
+    "con_defect": {
+     "defect_reproduction": false,
+     "uncovered": true
+    }
+   },
+   "decision_reason": "REQUIRED_CONSTRAINT_UNVERIFIED",
+   "artifact_digest": "99339901111e8937b68ea2825b79d706f95651f2616190bbc7d7549a993d5e38",
+   "runtime_s": 1.51,
+   "match": true
+  },
+  {
+   "id": "S6",
+   "title": "invalid evidence / applicability / unsupported constructs fail closed",
+   "cases": [
+    {
+     "case": "digest_mismatch",
+     "expected_code": "EVIDENCE_DIGEST_MISMATCH",
+     "new": {
+      "ok": false,
+      "codes": [
+       "EVIDENCE_DIGEST_MISMATCH"
+      ]
+     },
+     "legacy_form": {
+      "ok": false,
+      "codes": [
+       "EVIDENCE_DIGEST_MISMATCH"
+      ]
+     },
+     "pass": true
+    },
+    {
+     "case": "wrong_span_prompt_only",
+     "expected_code": "DOC_EXAMPLE_NO_EXPLICIT_OUTPUT",
+     "new": {
+      "ok": false,
+      "codes": [
+       "DOC_EXAMPLE_NO_EXPLICIT_OUTPUT"
+      ]
+     },
+     "legacy_form": {
+      "ok": false,
+      "codes": [
+       "RULE_NOT_SUPPORTED_BY_EVIDENCE"
+      ]
+     },
+     "pass": true
+    },
+    {
+     "case": "wrong_span_output_only",
+     "expected_code": "DOC_EXAMPLE_NOT_A_DOCTEST_PROMPT",
+     "new": {
+      "ok": false,
+      "codes": [
+       "DOC_EXAMPLE_NOT_A_DOCTEST_PROMPT"
+      ]
+     },
+     "legacy_form": {
+      "ok": false,
+      "codes": [
+       "RULE_NOT_SUPPORTED_BY_EVIDENCE"
+      ]
+     },
+     "pass": true
+    },
+    {
+     "case": "span_out_of_range",
+     "expected_code": "INVALID_EVIDENCE_SPAN",
+     "new": {
+      "ok": false,
+      "codes": [
+       "INVALID_EVIDENCE_SPAN"
+      ]
+     },
+     "legacy_form": {
+      "ok": false,
+      "codes": [
+       "INVALID_EVIDENCE_SPAN"
+      ]
+     },
+     "pass": true
+    },
+    {
+     "case": "implementation_only_evidence",
+     "expected_code": "IMPLEMENTATION_ONLY_EVIDENCE",
+     "new": {
+      "ok": false,
+      "codes": [
+       "IMPLEMENTATION_ONLY_EVIDENCE"
+      ]
+     },
+     "legacy_form": {
+      "ok": false,
+      "codes": [
+       "IMPLEMENTATION_ONLY_EVIDENCE"
+      ]
+     },
+     "pass": true
+    },
+    {
+     "case": "issue_text_evidence",
+     "expected_code": "DOC_EXAMPLE_REQUIRES_DOCUMENTATION_EVIDENCE",
+     "new": {
+      "ok": false,
+      "codes": [
+       "DOC_EXAMPLE_REQUIRES_DOCUMENTATION_EVIDENCE"
+      ]
+     },
+     "legacy_form": {
+      "ok": false,
+      "codes": [
+       "RULE_NOT_SUPPORTED_BY_EVIDENCE"
+      ]
+     },
+     "pass": true
+    },
+    {
+     "case": "test_evidence",
+     "expected_code": "DOC_EXAMPLE_REQUIRES_DOCUMENTATION_EVIDENCE",
+     "new": {
+      "ok": false,
+      "codes": [
+       "DOC_EXAMPLE_REQUIRES_DOCUMENTATION_EVIDENCE"
+      ]
+     },
+     "legacy_form": {
+      "ok": false,
+      "codes": [
+       "RULE_NOT_SUPPORTED_BY_EVIDENCE"
+      ]
+     },
+     "pass": true
+    },
+    {
+     "case": "unsupported_arguments_expression",
+     "expected_code": "DOC_EXAMPLE_UNSUPPORTED_ARGUMENT",
+     "new": {
+      "ok": false,
+      "codes": [
+       "DOC_EXAMPLE_UNSUPPORTED_ARGUMENT"
+      ]
+     },
+     "legacy_form": {
+      "ok": false,
+      "codes": [
+       "RULE_NOT_SUPPORTED_BY_EVIDENCE"
+      ]
+     },
+     "pass": true
+    },
+    {
+     "case": "unsupported_arguments_tuple",
+     "expected_code": "DOC_EXAMPLE_UNSUPPORTED_ARGUMENT",
+     "new": {
+      "ok": false,
+      "codes": [
+       "DOC_EXAMPLE_UNSUPPORTED_ARGUMENT"
+      ]
+     },
+     "legacy_form": {
+      "ok": false,
+      "codes": [
+       "RULE_NOT_SUPPORTED_BY_EVIDENCE"
+      ]
+     },
+     "pass": true
+    },
+    {
+     "case": "keyword_arguments",
+     "expected_code": "DOC_EXAMPLE_KEYWORD_ARGUMENTS_UNSUPPORTED",
+     "new": {
+      "ok": false,
+      "codes": [
+       "DOC_EXAMPLE_KEYWORD_ARGUMENTS_UNSUPPORTED"
+      ]
+     },
+     "legacy_form": {
+      "ok": false,
+      "codes": [
+       "RULE_NOT_SUPPORTED_BY_EVIDENCE"
+      ]
+     },
+     "pass": true
+    },
+    {
+     "case": "unsupported_callable_attribute",
+     "expected_code": "DOC_EXAMPLE_ATTRIBUTE_OR_DYNAMIC_CALLABLE",
+     "new": {
+      "ok": false,
+      "codes": [
+       "DOC_EXAMPLE_ATTRIBUTE_OR_DYNAMIC_CALLABLE"
+      ]
+     },
+     "legacy_form": {
+      "ok": false,
+      "codes": [
+       "RULE_NOT_SUPPORTED_BY_EVIDENCE"
+      ]
+     },
+     "pass": true
+    },
+    {
+     "case": "unsupported_callable_denylisted",
+     "expected_code": "DOC_EXAMPLE_UNSUPPORTED_CALLABLE",
+     "new": {
+      "ok": false,
+      "codes": [
+       "DOC_EXAMPLE_UNSUPPORTED_CALLABLE"
+      ]
+     },
+     "legacy_form": {
+      "ok": false,
+      "codes": [
+       "RULE_NOT_SUPPORTED_BY_EVIDENCE"
+      ]
+     },
+     "pass": true
+    },
+    {
+     "case": "multiple_statements",
+     "expected_code": "DOC_EXAMPLE_NOT_A_SINGLE_EXPRESSION",
+     "new": {
+      "ok": false,
+      "codes": [
+       "DOC_EXAMPLE_NOT_A_SINGLE_EXPRESSION"
+      ]
+     },
+     "legacy_form": {
+      "ok": false,
+      "codes": [
+       "RULE_NOT_SUPPORTED_BY_EVIDENCE"
+      ]
+     },
+     "pass": true
+    },
+    {
+     "case": "multiple_prompts",
+     "expected_code": "DOC_EXAMPLE_MULTIPLE_PROMPTS",
+     "new": {
+      "ok": false,
+      "codes": [
+       "DOC_EXAMPLE_MULTIPLE_PROMPTS"
+      ]
+     },
+     "legacy_form": {
+      "ok": false,
+      "codes": [
+       "RULE_NOT_SUPPORTED_BY_EVIDENCE"
+      ]
+     },
+     "pass": true
+    },
+    {
+     "case": "oversized_literal",
+     "expected_code": "DOC_EXAMPLE_UNSUPPORTED_ARGUMENT",
+     "new": {
+      "ok": false,
+      "codes": [
+       "DOC_EXAMPLE_UNSUPPORTED_ARGUMENT"
+      ]
+     },
+     "legacy_form": {
+      "ok": false,
+      "codes": [
+       "RULE_NOT_SUPPORTED_BY_EVIDENCE"
+      ]
+     },
+     "pass": true
+    },
+    {
+     "case": "deeply_nested_literal",
+     "expected_code": "DOC_EXAMPLE_UNSUPPORTED_ARGUMENT",
+     "new": {
+      "ok": false,
+      "codes": [
+       "DOC_EXAMPLE_UNSUPPORTED_ARGUMENT"
+      ]
+     },
+     "legacy_form": {
+      "ok": false,
+      "codes": [
+       "RULE_NOT_SUPPORTED_BY_EVIDENCE"
+      ]
+     },
+     "pass": true
+    },
+    {
+     "case": "nondeterministic_output",
+     "expected_code": "DOC_EXAMPLE_UNSTABLE_REPRESENTATION",
+     "new": {
+      "ok": false,
+      "codes": [
+       "DOC_EXAMPLE_UNSTABLE_REPRESENTATION"
+      ]
+     },
+     "legacy_form": {
+      "ok": false,
+      "codes": [
+       "RULE_NOT_SUPPORTED_BY_EVIDENCE"
+      ]
+     },
+     "pass": true
+    },
+    {
+     "case": "unsupported_representation_tuple",
+     "expected_code": "DOC_EXAMPLE_UNSUPPORTED_OUTPUT_TYPE",
+     "new": {
+      "ok": false,
+      "codes": [
+       "DOC_EXAMPLE_UNSUPPORTED_OUTPUT_TYPE"
+      ]
+     },
+     "legacy_form": {
+      "ok": false,
+      "codes": [
+       "RULE_NOT_SUPPORTED_BY_EVIDENCE"
+      ]
+     },
+     "pass": true
+    },
+    {
+     "case": "ambiguous_none_output",
+     "expected_code": "DOC_EXAMPLE_OUTPUT_NONE_AMBIGUOUS",
+     "new": {
+      "ok": false,
+      "codes": [
+       "DOC_EXAMPLE_OUTPUT_NONE_AMBIGUOUS"
+      ]
+     },
+     "legacy_form": {
+      "ok": false,
+      "codes": [
+       "RULE_NOT_SUPPORTED_BY_EVIDENCE"
+      ]
+     },
+     "pass": true
+    },
+    {
+     "case": "missing_applicability",
+     "expected_code": "DOC_EXAMPLE_APPLICABILITY_MISSING",
+     "new": {
+      "ok": false,
+      "codes": [
+       "DOC_EXAMPLE_APPLICABILITY_MISSING"
+      ]
+     },
+     "legacy_form": {
+      "ok": false,
+      "codes": [
+       "RULE_NOT_SUPPORTED_BY_EVIDENCE"
+      ]
+     },
+     "pass": true
+    },
+    {
+     "case": "wrong_applicability",
+     "expected_code": "DOC_EXAMPLE_NOT_APPLICABLE_TO_CONSTRAINT",
+     "new": {
+      "ok": false,
+      "codes": [
+       "DOC_EXAMPLE_NOT_APPLICABLE_TO_CONSTRAINT"
+      ]
+     },
+     "legacy_form": {
+      "ok": false,
+      "codes": [
+       "RULE_NOT_SUPPORTED_BY_EVIDENCE"
+      ]
+     },
+     "pass": true
+    },
+    {
+     "case": "call_arguments_differ_from_evidence",
+     "expected_code": "DOC_EXAMPLE_CALL_MISMATCH",
+     "new": {
+      "ok": false,
+      "codes": [
+       "DOC_EXAMPLE_CALL_MISMATCH"
+      ]
+     },
+     "legacy_form": {
+      "ok": false,
+      "codes": [
+       "RULE_NOT_SUPPORTED_BY_EVIDENCE"
+      ]
+     },
+     "pass": true
+    },
+    {
+     "case": "model_supplied_incorrect_expected_output",
+     "expected_code": "DERIVATION_RULE_MISMATCH",
+     "new": {
+      "ok": false,
+      "codes": [
+       "DERIVATION_RULE_MISMATCH"
+      ]
+     },
+     "legacy_form": {
+      "ok": false,
+      "codes": [
+       "RULE_NOT_SUPPORTED_BY_EVIDENCE"
+      ]
+     },
+     "pass": true
+    }
+   ],
+   "n_cases": 23,
+   "n_passed": 23,
+   "controller_level": {
+    "prepare": {
+     "status": "ABSTAIN",
+     "reason": "NO_USABLE_SPECIFICATION",
+     "requests": 2,
+     "suite_digest": null,
+     "baseline_classes": {},
+     "diagnostics": [
+      {
+       "spec_id": "t_bad",
+       "round": 1,
+       "constraint_id": "con_clamp",
+       "outcome": "REJECTED",
+       "stage": "oracle",
+       "codes": [
+        "DOC_EXAMPLE_UNSUPPORTED_ARGUMENT"
+       ]
+      },
+      {
+       "spec_id": "t_bad",
+       "round": 2,
+       "constraint_id": "con_clamp",
+       "outcome": "REJECTED",
+       "stage": "oracle",
+       "codes": [
+        "DOC_EXAMPLE_UNSUPPORTED_ARGUMENT"
+       ]
+      }
+     ],
+     "coverage": {
+      "required_uncovered": [
+       "con_clamp"
+      ],
+      "defect_uncovered": [],
+      "rows": [
+       {
+        "constraint_id": "con_clamp",
+        "regression_covered": false,
+        "bug_reproduction_covered": false
+       }
+      ]
+     }
+    },
+    "verdict": {
+     "decision": "NOT_RUN",
+     "reason_codes": [
+      "NO_FROZEN_SUITE"
+     ],
+     "frozen_tests": null,
+     "public_tests_passed": null,
+     "integrity_ok": null
+    }
+   },
+   "oracle_classification": "none (rejected before baseline)",
+   "coverage_classification": "uncovered",
+   "decision_reason": "NOT_RUN: no frozen suite; no unsupported or invalid specification became an oracle",
+   "artifact_digest": "e5b9d5ed26e9e014367dda4239d5a99fd23c454430c78c1b1f7f143b63a110c8",
+   "runtime_s": 0.03,
+   "match": true
+  },
+  {
+   "id": "S7",
+   "title": "frozen-suite integrity: post-freeze alteration detected; acceptance prevented",
+   "variants": {
+    "manifest_expected_value_altered": {
+     "decision": "ABSTAIN",
+     "reason_codes": [
+      "INTEGRITY_FAILURE"
+     ],
+     "integrity_ok": false,
+     "accept_prevented": true
+    },
+    "snapshot_file_added": {
+     "decision": "ABSTAIN",
+     "reason_codes": [
+      "INTEGRITY_FAILURE"
+     ],
+     "integrity_ok": false,
+     "accept_prevented": true
+    },
+    "runner_hash_altered": {
+     "decision": "ABSTAIN",
+     "reason_codes": [
+      "INTEGRITY_FAILURE"
+     ],
+     "integrity_ok": false,
+     "accept_prevented": true
+    },
+    "candidate_patch_hash_mismatch": {
+     "decision": "ABSTAIN",
+     "reason_codes": [
+      "CANDIDATE_HASH_MISMATCH"
+     ],
+     "integrity_ok": true,
+     "accept_prevented": true
+    }
+   },
+   "oracle_classification": "n/a",
+   "coverage_classification": "n/a",
+   "decision_reason": "INTEGRITY_FAILURE / CANDIDATE_HASH_MISMATCH -> ABSTAIN",
+   "artifact_digest": "979804522cd8b9b4d4ecf55a11b540171ed70d06a1356fb858d7714a3bce4178",
+   "runtime_s": 4.57,
+   "match": true
+  },
+  {
+   "id": "S8",
+   "title": "mutation-informed adequacy on constructed benign mutants: public tests vs public + validated documentation-example regression tests (same eligible denominator)",
+   "label": "constructed controlled fixtures; public tests deliberately minimal; NOT a measure of real-world adequacy",
+   "prepare": {
+    "status": "FROZEN",
+    "reason": null,
+    "requests": 1,
+    "suite_digest": "d1c7dac04ffb3d5ac6bc9db744ce23c19f0b93c844d98a6ca426dc8d5c6fed6a",
+    "baseline_classes": {
+     "t_dd": {
+      "class": "regression_preservation",
+      "code": ""
+     },
+     "t_ch": {
+      "class": "regression_preservation",
+      "code": ""
+     }
+    },
+    "diagnostics": [
+     {
+      "spec_id": "t_dd",
+      "round": 1,
+      "constraint_id": "con_dd",
+      "outcome": "ACCEPTED_FOR_BASELINE",
+      "stage": "accepted",
+      "codes": []
+     },
+     {
+      "spec_id": "t_ch",
+      "round": 1,
+      "constraint_id": "con_ch",
+      "outcome": "ACCEPTED_FOR_BASELINE",
+      "stage": "accepted",
+      "codes": []
+     }
+    ],
+    "coverage": {
+     "required_uncovered": [],
+     "defect_uncovered": [],
+     "rows": [
+      {
+       "constraint_id": "con_dd",
+       "regression_covered": true,
+       "bug_reproduction_covered": false
+      },
+      {
+       "constraint_id": "con_ch",
+       "regression_covered": true,
+       "bug_reproduction_covered": false
+      }
+     ]
+    }
+   },
+   "sanity_correct_module": {
+    "decision": "ABSTAIN",
+    "public": true,
+    "frozen": {
+     "t_ch": "pass",
+     "t_dd": "pass"
+    }
+   },
+   "eligible_denominator": 6,
+   "public_killed": {
+    "count": 2,
+    "ids": [
+     "M4_chunk_off_by_one",
+     "M5_dedupe_identity"
+    ]
+   },
+   "combined_killed": {
+    "count": 5,
+    "ids": [
+     "M1_dedupe_sorted_set",
+     "M2_chunk_drops_remainder",
+     "M3_dedupe_keeps_last",
+     "M4_chunk_off_by_one",
+     "M5_dedupe_identity"
+    ]
+   },
+   "additional_killed_by_documentation_tests": {
+    "count": 3,
+    "ids": [
+     "M1_dedupe_sorted_set",
+     "M2_chunk_drops_remainder",
+     "M3_dedupe_keeps_last"
+    ]
+   },
+   "survivors_of_combined": [
+    "M6_chunk_zero_step"
+   ],
+   "excluded": {
+    "M7_equivalent_slice": "equivalent",
+    "M8_syntax_error": "invalid"
+   },
+   "per_mutant": {
+    "M1_dedupe_sorted_set": {
+     "public_killed": false,
+     "doc_regression_killed": true,
+     "combined_killed": true,
+     "inconclusive_frozen": [],
+     "frozen": {
+      "t_ch": "pass",
+      "t_dd": "fail"
+     }
+    },
+    "M2_chunk_drops_remainder": {
+     "public_killed": false,
+     "doc_regression_killed": true,
+     "combined_killed": true,
+     "inconclusive_frozen": [],
+     "frozen": {
+      "t_ch": "fail",
+      "t_dd": "pass"
+     }
+    },
+    "M3_dedupe_keeps_last": {
+     "public_killed": false,
+     "doc_regression_killed": true,
+     "combined_killed": true,
+     "inconclusive_frozen": [],
+     "frozen": {
+      "t_ch": "pass",
+      "t_dd": "fail"
+     }
+    },
+    "M4_chunk_off_by_one": {
+     "public_killed": true,
+     "doc_regression_killed": true,
+     "combined_killed": true,
+     "inconclusive_frozen": [],
+     "frozen": {
+      "t_ch": "fail",
+      "t_dd": "pass"
+     }
+    },
+    "M5_dedupe_identity": {
+     "public_killed": true,
+     "doc_regression_killed": true,
+     "combined_killed": true,
+     "inconclusive_frozen": [],
+     "frozen": {
+      "t_ch": "pass",
+      "t_dd": "fail"
+     }
+    },
+    "M6_chunk_zero_step": {
+     "public_killed": false,
+     "doc_regression_killed": false,
+     "combined_killed": false,
+     "inconclusive_frozen": [],
+     "frozen": {
+      "t_ch": "pass",
+      "t_dd": "pass"
+     }
+    }
+   },
+   "oracle_classification": "regression_preservation",
+   "coverage_classification": {
+    "regression": true
+   },
+   "decision_reason": "informational adequacy comparison; no decision claimed",
+   "artifact_digest": "57b917e6b39887af8c67a22e3fe7cac3a068eb5bf02a4ba2f1ae9b0413771370",
+   "runtime_s": 9.36,
+   "match": true
+  }
+ ],
+ "gate": {
+  "mandatory_all_match": true,
+  "mandatory": [
+   "S1",
+   "S2",
+   "S3",
+   "S4",
+   "S5",
+   "S6",
+   "S7"
+  ],
+  "failed": []
+ },
+ "result_digest_sha256_excluding_runtime": "e901f0e9725aeccae0ae811aaafab6523902e1c25209cb73e2eff39396998546",
+ "determinism_check": {
+  "second_run_digest_equal": true,
+  "second_run_digest": "e901f0e9725aeccae0ae811aaafab6523902e1c25209cb73e2eff39396998546"
+ }
+}

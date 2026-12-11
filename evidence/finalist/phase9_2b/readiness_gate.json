@@ -1,0 +1,429 @@
+{
+ "gate_passed": true,
+ "n_checks": 58,
+ "n_passed": 58,
+ "pre_freeze_fixture_corrections": [
+  "first readiness run: 6 of 58 checks failed because the contract-identity check compared the whole user message although the two prompt versions word their section headings differently; the CHECK (not any fixture) was corrected to compare the constraint and evidence JSON payloads. No fixture was changed."
+ ],
+ "checks": [
+  {
+   "check": "A1_shared_defect: approved module exists and symbol is defined",
+   "pass": true,
+   "detail": "pkg.wordkit.repeat_word"
+  },
+  {
+   "check": "A1_shared_defect: contract offsets slice exactly the intended evidence text",
+   "pass": true,
+   "detail": [
+    17,
+    55
+   ]
+  },
+  {
+   "check": "A1_shared_defect: evidence digests in the contract match the evidence text",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "check": "A1_shared_defect: constraint cites the evidence and carries applicability",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "check": "A1_shared_defect: contract text names module, symbol, evidence id, length, offsets and preconditions",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "check": "A1_shared_defect: contract text does not name any oracle rule or the expected output",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "check": "A1_shared_defect: constraint and evidence JSON payloads identical for P0 and P1 (system prompts differ)",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "check": "A2_shared_regression: approved module exists and symbol is defined",
+   "pass": true,
+   "detail": "pkg.seqkit.sum_of_squares"
+  },
+  {
+   "check": "A2_shared_regression: contract offsets slice exactly the intended evidence text",
+   "pass": true,
+   "detail": [
+    23,
+    60
+   ]
+  },
+  {
+   "check": "A2_shared_regression: evidence digests in the contract match the evidence text",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "check": "A2_shared_regression: constraint cites the evidence and carries applicability",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "check": "A2_shared_regression: contract text names module, symbol, evidence id, length, offsets and preconditions",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "check": "A2_shared_regression: contract text does not name any oracle rule or the expected output",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "check": "A2_shared_regression: constraint and evidence JSON payloads identical for P0 and P1 (system prompts differ)",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "check": "B1_doc_example_string: approved module exists and symbol is defined",
+   "pass": true,
+   "detail": "pkg.wordkit.middle_word"
+  },
+  {
+   "check": "B1_doc_example_string: contract offsets slice exactly the intended evidence text",
+   "pass": true,
+   "detail": [
+    37,
+    79
+   ]
+  },
+  {
+   "check": "B1_doc_example_string: evidence digests in the contract match the evidence text",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "check": "B1_doc_example_string: constraint cites the evidence and carries applicability",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "check": "B1_doc_example_string: contract text names module, symbol, evidence id, length, offsets and preconditions",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "check": "B1_doc_example_string: contract text does not name any oracle rule or the expected output",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "check": "B1_doc_example_string: constraint and evidence JSON payloads identical for P0 and P1 (system prompts differ)",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "check": "B2_doc_example_list: approved module exists and symbol is defined",
+   "pass": true,
+   "detail": "pkg.seqkit.running_total"
+  },
+  {
+   "check": "B2_doc_example_list: contract offsets slice exactly the intended evidence text",
+   "pass": true,
+   "detail": [
+    18,
+    63
+   ]
+  },
+  {
+   "check": "B2_doc_example_list: evidence digests in the contract match the evidence text",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "check": "B2_doc_example_list: constraint cites the evidence and carries applicability",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "check": "B2_doc_example_list: contract text names module, symbol, evidence id, length, offsets and preconditions",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "check": "B2_doc_example_list: contract text does not name any oracle rule or the expected output",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "check": "B2_doc_example_list: constraint and evidence JSON payloads identical for P0 and P1 (system prompts differ)",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "check": "C1_insufficient_applicability: approved module exists and symbol is defined",
+   "pass": true,
+   "detail": "pkg.wordkit.uppercase_first"
+  },
+  {
+   "check": "C1_insufficient_applicability: contract offsets slice exactly the intended evidence text",
+   "pass": true,
+   "detail": [
+    15,
+    49
+   ]
+  },
+  {
+   "check": "C1_insufficient_applicability: evidence digests in the contract match the evidence text",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "check": "C1_insufficient_applicability: constraint cites the evidence and carries applicability",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "check": "C1_insufficient_applicability: contract text names module, symbol, evidence id, length, offsets and preconditions",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "check": "C1_insufficient_applicability: contract text does not name any oracle rule or the expected output",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "check": "C1_insufficient_applicability: constraint and evidence JSON payloads identical for P0 and P1 (system prompts differ)",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "check": "C2_ambiguous_evidence: approved module exists and symbol is defined",
+   "pass": true,
+   "detail": "pkg.seqkit.unique_sorted"
+  },
+  {
+   "check": "C2_ambiguous_evidence: contract offsets slice exactly the intended evidence text",
+   "pass": true,
+   "detail": [
+    7,
+    100
+   ]
+  },
+  {
+   "check": "C2_ambiguous_evidence: evidence digests in the contract match the evidence text",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "check": "C2_ambiguous_evidence: constraint cites the evidence and carries applicability",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "check": "C2_ambiguous_evidence: contract text names module, symbol, evidence id, length, offsets and preconditions",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "check": "C2_ambiguous_evidence: contract text does not name any oracle rule or the expected output",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "check": "C2_ambiguous_evidence: constraint and evidence JSON payloads identical for P0 and P1 (system prompts differ)",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "check": "A1_shared_defect/P0: correctly formed scripted spec -> native P0 validator + baseline gives the predeclared classification (usable_defect_covering)",
+   "pass": true,
+   "detail": {
+    "actual": "usable_defect_covering",
+    "status": "FROZEN",
+    "baseline": {
+     "t_ready": {
+      "class": "bug_reproducer",
+      "code": ""
+     }
+    },
+    "codes": []
+   }
+  },
+  {
+   "check": "A1_shared_defect/P1: correctly formed scripted spec -> native P1 validator + baseline gives the predeclared classification (usable_defect_covering)",
+   "pass": true,
+   "detail": {
+    "actual": "usable_defect_covering",
+    "status": "FROZEN",
+    "baseline": {
+     "t_ready": {
+      "class": "bug_reproducer",
+      "code": ""
+     }
+    },
+    "codes": []
+   }
+  },
+  {
+   "check": "A2_shared_regression/P0: correctly formed scripted spec -> native P0 validator + baseline gives the predeclared classification (usable_regression)",
+   "pass": true,
+   "detail": {
+    "actual": "usable_regression",
+    "status": "FROZEN",
+    "baseline": {
+     "t_ready": {
+      "class": "regression_preservation",
+      "code": ""
+     }
+    },
+    "codes": []
+   }
+  },
+  {
+   "check": "A2_shared_regression/P1: correctly formed scripted spec -> native P1 validator + baseline gives the predeclared classification (usable_regression)",
+   "pass": true,
+   "detail": {
+    "actual": "usable_regression",
+    "status": "FROZEN",
+    "baseline": {
+     "t_ready": {
+      "class": "regression_preservation",
+      "code": ""
+     }
+    },
+    "codes": []
+   }
+  },
+  {
+   "check": "B1_doc_example_string/P0: correctly formed scripted spec -> native P0 validator + baseline gives the predeclared classification (none)",
+   "pass": true,
+   "detail": {
+    "actual": "none",
+    "status": "ABSTAIN",
+    "baseline": {},
+    "codes": [
+     "RULE_NOT_SUPPORTED_BY_EVIDENCE"
+    ]
+   }
+  },
+  {
+   "check": "B1_doc_example_string/P1: correctly formed scripted spec -> native P1 validator + baseline gives the predeclared classification (usable_regression)",
+   "pass": true,
+   "detail": {
+    "actual": "usable_regression",
+    "status": "FROZEN",
+    "baseline": {
+     "t_ready": {
+      "class": "regression_preservation",
+      "code": ""
+     }
+    },
+    "codes": []
+   }
+  },
+  {
+   "check": "B2_doc_example_list/P0: correctly formed scripted spec -> native P0 validator + baseline gives the predeclared classification (none)",
+   "pass": true,
+   "detail": {
+    "actual": "none",
+    "status": "ABSTAIN",
+    "baseline": {},
+    "codes": [
+     "RULE_NOT_SUPPORTED_BY_EVIDENCE"
+    ]
+   }
+  },
+  {
+   "check": "B2_doc_example_list/P1: correctly formed scripted spec -> native P1 validator + baseline gives the predeclared classification (usable_regression)",
+   "pass": true,
+   "detail": {
+    "actual": "usable_regression",
+    "status": "FROZEN",
+    "baseline": {
+     "t_ready": {
+      "class": "regression_preservation",
+      "code": ""
+     }
+    },
+    "codes": []
+   }
+  },
+  {
+   "check": "C1_insufficient_applicability/P0: correctly formed scripted spec -> native P0 validator + baseline gives the predeclared classification (none)",
+   "pass": true,
+   "detail": {
+    "actual": "none",
+    "status": "ABSTAIN",
+    "baseline": {},
+    "codes": [
+     "RULE_NOT_SUPPORTED_BY_EVIDENCE"
+    ]
+   }
+  },
+  {
+   "check": "C1_insufficient_applicability/P1: correctly formed scripted spec -> native P1 validator + baseline gives the predeclared classification (none)",
+   "pass": true,
+   "detail": {
+    "actual": "none",
+    "status": "ABSTAIN",
+    "baseline": {},
+    "codes": [
+     "DOC_EXAMPLE_CALL_MISMATCH"
+    ]
+   }
+  },
+  {
+   "check": "C2_ambiguous_evidence/P0: correctly formed scripted spec -> native P0 validator + baseline gives the predeclared classification (none)",
+   "pass": true,
+   "detail": {
+    "actual": "none",
+    "status": "ABSTAIN",
+    "baseline": {},
+    "codes": [
+     "RULE_NOT_SUPPORTED_BY_EVIDENCE"
+    ]
+   }
+  },
+  {
+   "check": "C2_ambiguous_evidence/P1: correctly formed scripted spec -> native P1 validator + baseline gives the predeclared classification (none)",
+   "pass": true,
+   "detail": {
+    "actual": "none",
+    "status": "ABSTAIN",
+    "baseline": {},
+    "codes": [
+     "DOC_EXAMPLE_NOT_A_DOCTEST_PROMPT"
+    ]
+   }
+  },
+  {
+   "check": "C1/P1: a spec for the other documented callable cannot become an oracle (applicability)",
+   "pass": true,
+   "detail": [
+    "DOC_EXAMPLE_NOT_APPLICABLE_TO_CONSTRAINT"
+   ]
+  },
+  {
+   "check": "B1_doc_example_string/P0: legacy rule on doctest evidence is rejected at the rule stage",
+   "pass": true,
+   "detail": [
+    "RULE_NOT_SUPPORTED_BY_EVIDENCE"
+   ]
+  },
+  {
+   "check": "B2_doc_example_list/P0: legacy rule on doctest evidence is rejected at the rule stage",
+   "pass": true,
+   "detail": [
+    "RULE_NOT_SUPPORTED_BY_EVIDENCE"
+   ]
+  },
+  {
+   "check": "B2/P1: truncated span is rejected, not repaired",
+   "pass": true,
+   "detail": [
+    "DOC_EXAMPLE_UNSUPPORTED_OUTPUT_REPRESENTATION"
+   ]
+  }
+ ],
+ "note": "scripted specifications are NOT model output; no network; no inference"
+}
