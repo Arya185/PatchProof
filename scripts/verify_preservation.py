@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Credential-free preservation check (Phase 9.5, Workstream B). Reads only; never calls code that constructs Settings (which would read the repository .env).
-Usage: verify_preservation.py [OUT.json]   (run through scripts/validate_isolated.py)"""
+Usage: verify_preservation.py [OUT.json] [--expect-ahead N]   (run through scripts/validate_isolated.py)
+`--expect-ahead N`: number of local commits expected on the current branch beyond `main` (default 0 = before any release commit; 6 for the finalist release)."""
 
 from __future__ import annotations
 
@@ -71,7 +72,8 @@ def digest_protocol(path: str, groups: tuple[str, ...], roots: dict[str, Path]) 
 
 
 def main(out: str | None) -> int:
-    r: dict = {}
+    expect_ahead = int(sys.argv[sys.argv.index("--expect-ahead") + 1]) if "--expect-ahead" in sys.argv else 0
+    r: dict = {"expected_commits_ahead_of_main": expect_ahead}
     git = lambda *a: subprocess.run(["git", *a], cwd=REPO, capture_output=True, text=True).stdout.strip()  # noqa: E731
     r["git"] = {"branch": git("branch", "--show-current"), "head": git("rev-parse", "HEAD"), "tags": {t: git("rev-parse", t + "^{commit}") for t in git("tag", "-l", "inferathon*").split()}, "tracked_changes": git("diff", "--stat", "HEAD"),
                 "staged": git("diff", "--cached", "--name-only"), "commits_on_branch_beyond_main": git("rev-list", "--count", "main..HEAD")}
@@ -102,7 +104,7 @@ def main(out: str | None) -> int:
     ok = (not r["protected_artifacts"]["differing"] and not r["protected_artifacts"]["missing"] and r["protected_artifacts"]["evidence_tree_excluding_finalist_equal"] and all(not v["changed_files"] and v["own_digest_ok"] for v in r["manifests"].values())
           and all(r["frozen_protocol_manifest_digests"].values()) and all(r["frozen_verifier_protocols_verify"].values()) and r["phase9_2_protocol"]["manifest_digest_ok"] and not r["phase9_2_protocol"]["mismatches"] and r["phase9_2_amendment"]["digest_ok"]
           and r["phase9_2b_protocol"]["manifest_digest_ok"] and not r["phase9_2b_protocol"]["mismatches"] and r["phase9_3_protocol"]["manifest_digest_ok"] and not r["phase9_3_protocol"]["mismatches"] and all(r["phase9_3_original_protocol_and_main_plan"].values())
-          and r["incident_ledger"]["restored_9_2_ledger_equals_manifest_digest"] and r["git"]["branch"] == "phase9/finalist" and r["git"]["commits_on_branch_beyond_main"] == "0" and not r["git"]["staged"])
+          and r["incident_ledger"]["restored_9_2_ledger_equals_manifest_digest"] and r["git"]["branch"] == "phase9/finalist" and r["git"]["commits_on_branch_beyond_main"] == str(expect_ahead) and not r["git"]["staged"])
     r["all_ok"] = bool(ok)
     text = json.dumps(r, indent=1, sort_keys=True)
     if out:
@@ -112,4 +114,4 @@ def main(out: str | None) -> int:
 
 
 if __name__ == "__main__":
-    raise SystemExit(main(sys.argv[1] if len(sys.argv) > 1 else None))
+    raise SystemExit(main(sys.argv[1] if len(sys.argv) > 1 and not sys.argv[1].startswith("--") else None))
