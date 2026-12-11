@@ -1,0 +1,88 @@
+{
+ "all_ok": true,
+ "frozen_protocol_manifest_digests": {
+  "src/patchproof/budget_next/protocol_manifest_0_7.json": true,
+  "src/patchproof/compat_next/protocol_manifest_0_8.json": true,
+  "src/patchproof/ecv_next/protocol_manifest_0_1.json": true,
+  "src/patchproof/ecv_next2/protocol_manifest_0_2.json": true,
+  "src/patchproof/ecv_next3/protocol_manifest_0_3.json": true,
+  "src/patchproof/ecv_next4/protocol_manifest_0_4.json": true,
+  "src/patchproof/product_next/protocol_manifest_0_5.json": true,
+  "src/patchproof/product_next/protocol_manifest_0_6.json": true,
+  "src/patchproof/repair_next/protocol_manifest_0_4.json": true
+ },
+ "frozen_verifier_protocols_verify": {
+  "0.2": true,
+  "0.3": true,
+  "0.4": true
+ },
+ "git": {
+  "branch": "phase9/finalist",
+  "commits_on_branch_beyond_main": "0",
+  "head": "215a82ca00a78c99dc8442fdc5146904d234cad5",
+  "staged": "",
+  "tags": {
+   "inferathon-qualifying-release": "215a82ca00a78c99dc8442fdc5146904d234cad5",
+   "inferathon-submission-original": "5b27fbe8bda49b195ca5a74e035d914fb37d2928"
+  },
+  "tracked_changes": "dashboard/src/App.tsx                  |  8 +++++---\n dashboard/src/DemoPages.tsx            |  2 ++\n dashboard/src/research/ResearchLab.tsx | 15 ++++++++++++---\n 3 files changed, 19 insertions(+), 6 deletions(-)"
+ },
+ "incident_ledger": {
+  "accidental_ledger_preserved": true,
+  "restored_9_2_ledger_equals_manifest_digest": true
+ },
+ "manifests": {
+  "evidence/finalist/MANIFEST.json": {
+   "changed_files": [],
+   "own_digest_ok": true
+  },
+  "evidence/finalist/phase9_2/MANIFEST.json": {
+   "changed_files": [],
+   "own_digest_ok": true
+  },
+  "evidence/finalist/phase9_2b/MANIFEST.json": {
+   "changed_files": [],
+   "own_digest_ok": true
+  },
+  "evidence/finalist/phase9_3/MANIFEST.json": {
+   "changed_files": [],
+   "own_digest_ok": true
+  }
+ },
+ "original_evidence_manifest_sha256": "b66c00236231fca0e2ac57567609d0ffa1d426d54914ab413725d3274fe238d5",
+ "phase9_2_amendment": {
+  "digest_ok": true
+ },
+ "phase9_2_protocol": {
+  "manifest_digest_ok": true,
+  "mismatches": []
+ },
+ "phase9_2b_protocol": {
+  "manifest_digest_ok": true,
+  "mismatches": []
+ },
+ "phase9_3_original_protocol_and_main_plan": {
+  "main_plan_ok": true,
+  "original_ok": true
+ },
+ "phase9_3_protocol": {
+  "manifest_digest_ok": true,
+  "mismatches": []
+ },
+ "protected_artifacts": {
+  "compared": 33,
+  "differing": [],
+  "evidence_tree_excluding_finalist_equal": true,
+  "missing": []
+ },
+ "two_edited_test_files": {
+  "tests/unit/test_phase9_2_protocol.py": {
+   "referenced_by_any_manifest": [],
+   "sha256": "c92dd3afc9e1a6f07af5ae5615baac394e5abd63e9b190ba599e5c3cadd424d6"
+  },
+  "tests/unit/test_phase9_3_eval.py": {
+   "referenced_by_any_manifest": [],
+   "sha256": "730a58b9997806a0b0d6573a2dd7615e707ab8654e8c97de915afe40a000727c"
+  }
+ }
+}

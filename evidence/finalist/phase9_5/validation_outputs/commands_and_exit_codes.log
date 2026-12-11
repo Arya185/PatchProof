@@ -1,0 +1,108 @@
+# every command below ran through scripts/validate_isolated.py (credential-free, network denied except loopback, repository write-protected except build/output dirs)
+# NOTE: first attempt kept as first_attempt_log_isolation_blocked_dotenv_read.txt: it failed closed because frozen Phase 9.3 protocol.verify() builds Settings(), which reads the repository .env (denied by the sandbox). Remedy without touching frozen code: the Phase 9.3 test re-hashes recorded digests directly; scripts/verify_preservation.py never constructs Settings. Python tests run with cwd=tests/.
+$ python scripts/validate_isolated.py --self-test evidence/finalist/phase9_5/isolation_verification.json
+ISOLATION VERIFIED
+  read_repo_dotenv: blocked PermissionError
+  connect_public_ip_443_TEST_NET: blocked PermissionError
+  dns_lookup_invalid_host: blocked gaierror
+  simulated_provider_request_sie_client_to_sie_invalid: blocked SIEError
+  write_new_file_in_historical_evidence: blocked PermissionError
+  append_to_original_evidence_manifest: blocked PermissionError
+  write_into_results_tree: blocked PermissionError
+  write_into_frozen_source: blocked PermissionError
+  read_grading_entrypoint: blocked PermissionError
+  read_legacy_paid_runner: blocked PermissionError
+  read_user_claude_dir: blocked PermissionError
+  loopback_http_fetch: allowed
+  write_tmp: allowed
+  write_allowed_validation_output_dir: allowed
+exit=0
+
+$ python scripts/validate_isolated.py --allow-write evidence/finalist/phase9_5/validation_outputs -- python scripts/verify_preservation.py evidence/finalist/phase9_5/validation_outputs/preservation_report.json
+PRESERVATION OK {'differing': [], 'missing': [], 'evidence_tree_excluding_finalist_equal': True} 215a82ca
+exit=0
+
+$ python scripts/validate_isolated.py -- python scripts/build_finalist_evidence.py <tmp>
+finalist.json 19280 f65bd25473a708ab
+exit=0
+
+$ python scripts/validate_isolated.py -- ruff check --no-cache scripts/validate_isolated.py scripts/build_finalist_evidence.py scripts/make_offline_static.py scripts/verify_preservation.py tests/unit/test_finalist_evidence.py tests/unit/test_phase9_3_eval.py tests/unit/test_phase9_2_protocol.py
+All checks passed!
+exit=0
+
+$ python scripts/validate_isolated.py --cwd tests -- python -m pytest unit/test_finalist_evidence.py unit/test_phase9_2_protocol.py unit/test_phase9_3_metrics.py unit/test_phase9_3_eval.py unit/test_phase9_2b.py unit/test_ecv_next4.py unit/test_ecv_next4_census.py unit/test_ecv_next4_doc.py -p no:cacheprovider -q -rs
+........................................................................ [ 44%]
+........................................................................ [ 88%]
+..ssssssss.sssss..                                                       [100%]
+=========================== short test summary info ============================
+SKIPPED [8] unit/test_ecv_next4_doc.py:217: BLOCKED: Docker sandbox unavailable (NOT verified)
+SKIPPED [1] unit/test_ecv_next4_doc.py:263: BLOCKED: Docker sandbox unavailable (NOT verified)
+SKIPPED [1] unit/test_ecv_next4_doc.py:284: BLOCKED: Docker sandbox unavailable (NOT verified)
+SKIPPED [1] unit/test_ecv_next4_doc.py:297: BLOCKED: Docker sandbox unavailable (NOT verified)
+SKIPPED [1] unit/test_ecv_next4_doc.py:305: BLOCKED: Docker sandbox unavailable (NOT verified)
+SKIPPED [1] unit/test_ecv_next4_doc.py:317: BLOCKED: Docker sandbox unavailable (NOT verified)
+149 passed, 13 skipped in 8.50s
+exit=0
+
+$ python scripts/validate_isolated.py --cwd dashboard -- npx tsc --noEmit
+exit=0
+
+$ python scripts/validate_isolated.py --cwd dashboard -- npx vitest run
+
+ RUN  v2.1.9 <repo>/dashboard
+
+ ✓ src/research/finalEvidence.test.ts (6 tests) 5ms
+ ✓ src/research/finalistLogic.test.ts (7 tests) 6ms
+ ✓ src/product/logic.test.ts (8 tests) 53ms
+ ✓ src/demoGuard.test.ts (3 tests) 67ms
+ ✓ src/research/finalistData.test.ts (10 tests) 13ms
+ ✓ src/research/prospective.test.ts (8 tests) 12ms
+
+ Test Files  6 passed (6)
+      Tests  42 passed (42)
+   Start at  18:36:21
+   Duration  1.15s (transform 475ms, setup 0ms, collect 837ms, tests 156ms, environment 2ms, prepare 656ms)
+
+exit=0
+
+$ python scripts/validate_isolated.py --allow-write dashboard/dist-check --cwd dashboard -- npm run build -- --outDir dist-check
+
+> patchproof-dashboard@0.1.0 build
+> tsc --noEmit && vite build --outDir dist-check
+
+vite v5.4.21 building for production...
+transforming...
+✓ 2182 modules transformed.
+rendering chunks...
+computing gzip size...
+dist-check/index.html                   0.37 kB │ gzip:   0.27 kB
+dist-check/assets/index-Ds6FymGW.css   17.37 kB │ gzip:   4.45 kB
+dist-check/assets/index-Bbt1Hf1b.js   699.01 kB │ gzip: 197.26 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 2.87s
+exit=0
+
+$ python scripts/validate_isolated.py --cwd dashboard -- sh -c env VITE_DEMO_MODE=true npx vite build --outDir dist-static --emptyOutDir
+vite v5.4.21 building for production...
+transforming...
+✓ 2182 modules transformed.
+rendering chunks...
+computing gzip size...
+dist-static/index.html                   0.37 kB │ gzip:   0.27 kB
+dist-static/assets/index-Ds6FymGW.css   17.37 kB │ gzip:   4.45 kB
+dist-static/assets/index-Bq3MUMVt.js   654.97 kB │ gzip: 184.67 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 2.94s
+exit=0
+
+$ python scripts/validate_isolated.py --allow-write dashboard/dist-offline -- python scripts/make_offline_static.py dashboard/dist-static dashboard/dist-offline
+offline static build ready: dashboard/dist-offline (no external URL in HTML/CSS)
+exit=0
