@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { FlaskConical, GitPullRequest, History as HistoryIcon, ShieldCheck, Wrench } from "lucide-react";
+import { FlaskConical, GitPullRequest, History as HistoryIcon, Presentation, ShieldCheck, Wrench } from "lucide-react";
+import Present from "./Present";
 import ResearchLab from "./research/ResearchLab";
 import Workspace from "./product/Workspace";
 import History from "./product/History";
@@ -8,14 +9,15 @@ import Safety from "./product/Safety";
 import { DEMO } from "./demo";
 import { DemoBanner, DemoSafety, DemoUnavailable, RecordedHome } from "./DemoPages";
 
-const NAV_ALL = [["#/workspace", "Repair Workspace", Wrench], ["#/jobs", "Job History", HistoryIcon], ["#/safety", "Safety Center", ShieldCheck], ["#/research", "Research Lab", FlaskConical]] as const;
-const NAV = DEMO ? ([["#/recorded", "Recorded Demo", Wrench], ...NAV_ALL.filter((n) => n[0] === "#/safety" || n[0] === "#/research"), ["#/workspace", "Repair Workspace", Wrench], ["#/jobs", "Job History", HistoryIcon]] as unknown as typeof NAV_ALL) : NAV_ALL;
+const NAV_ALL = [["#/workspace", "Repair Workspace", Wrench], ["#/jobs", "Job History", HistoryIcon], ["#/safety", "Safety Center", ShieldCheck], ["#/research", "Research Lab", FlaskConical], ["#/present", "Presentation Mode", Presentation]] as const;
+const NAV = DEMO ? ([["#/recorded", "Recorded Demo", Wrench], ...NAV_ALL.filter((n) => n[0] === "#/safety" || n[0] === "#/research" || n[0] === "#/present"), ["#/workspace", "Repair Workspace", Wrench], ["#/jobs", "Job History", HistoryIcon]] as unknown as typeof NAV_ALL) : NAV_ALL;
 const getHash = () => window.location.hash || (DEMO ? "#/recorded" : "#/workspace");
 
 export default function App() {
   const [hash, setHash] = useState(getHash());
   useEffect(() => { const f = () => setHash(getHash()); window.addEventListener("hashchange", f); return () => window.removeEventListener("hashchange", f); }, []);
   const go = (h: string) => { window.location.hash = h; };
+  if (hash.startsWith("#/present")) return <Present />;
   const m = hash.match(/^#\/jobs\/(job_[0-9a-f]{16})$/);
   const section = hash.startsWith("#/jobs") ? "#/jobs" : hash.startsWith("#/safety") ? "#/safety" : hash.startsWith("#/research") ? "#/research" : hash.startsWith("#/recorded") ? "#/recorded" : "#/workspace";
   return (

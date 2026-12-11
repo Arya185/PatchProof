@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { LayoutDashboard, Briefcase, Search, Microscope, Lock, BarChart3 } from "lucide-react";
+import { LayoutDashboard, Briefcase, Search, Microscope, Lock, BarChart3, Trophy } from "lucide-react";
+import Finalist from "./Finalist";
 import { FinalOverview, LiveExperiments, SecurityBudget, Tag, useLab } from "./FinalEvidence";
 import Prospective from "./Prospective";
 import { CartesianGrid, BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Cell } from "recharts";
@@ -38,13 +39,13 @@ const Section = ({ icon, title, children }: { icon: React.ReactNode; title: stri
   <section className="mt-10"><h2 className="flex items-center gap-2 text-lg font-semibold mb-3">{icon}{title}</h2>{children}</section>;
 
 
-const TABS = [["Final Evidence", LayoutDashboard], ["Prospective Evaluation", FlaskConical], ["Overview", LayoutDashboard], ["Live Successor Experiments", Microscope], ["Security and Budget", Lock], ["Engineering Cases", Briefcase], ["Evidence Explorer", Search], ["Verification Lab", Microscope], ["Safety Center", ShieldCheck], ["Benchmark Analytics", BarChart3]] as const;
+const TABS = [["Finalist Evidence", Trophy], ["Final Evidence", LayoutDashboard], ["Prospective Evaluation", FlaskConical], ["Overview", LayoutDashboard], ["Live Successor Experiments", Microscope], ["Security and Budget", Lock], ["Engineering Cases", Briefcase], ["Evidence Explorer", Search], ["Verification Lab", Microscope], ["Safety Center", ShieldCheck], ["Benchmark Analytics", BarChart3]] as const;
 
 export default function ResearchLab() {
   const [d, setD] = useState<Data | null>(null);
   const [err, setErr] = useState("");
   const { lab, err: labErr } = useLab();
-  const [tab, setTab] = useState<string>(() => { try { return localStorage.getItem("pp_research_tab") || "Final Evidence"; } catch { return "Overview"; } });
+  const [tab, setTab] = useState<string>(() => { if (window.location.hash === "#/research/finalist") return "Finalist Evidence"; try { return localStorage.getItem("pp_research_tab") || "Final Evidence"; } catch { return "Overview"; } });
   const go = (t: string) => { setTab(t); try { localStorage.setItem("pp_research_tab", t); } catch { /* ignore */ } };
   useEffect(() => { fetch("/data/dashboard.json").then(r => r.json()).then(setD).catch(e => setErr(String(e))); }, []);
   if (err) return <div className="p-8 text-rose-300">Failed to load dashboard data: {err}</div>;
@@ -55,6 +56,14 @@ export default function ResearchLab() {
   const funnel = Object.entries(fun.funnel).map(([k, v]) => ({ stage: k.replace(/_/g, " "), n: v as number }));
   const runsByCase = d.repair_runs.reduce<Record<string, Run[]>>((a, r) => ((a[r.case_id] ||= []).push(r), a), {});
   const yieldData = [{ name: "Candidate generated", v: m.generation_coverage_pct as number }, { name: "Resolved (of runs)", v: m.conservative_yield_pct as number }, { name: "Resolved (of graded)", v: m.resolution_pct as number }];
+  if (tab === "Finalist Evidence") return (
+    <div>
+      <nav aria-label="Research pages" className="flex flex-wrap gap-2 mb-5">{TABS.map(([t, Icon]) => (
+        <button key={t} onClick={() => go(t)} aria-current={tab === t ? "page" : undefined} className="neu-button flex items-center gap-2 px-3 py-2 text-sm whitespace-nowrap"><Icon size={15} />{t}</button>))}</nav>
+      <header><h2 className="text-[26px] font-bold leading-tight">Finalist Evidence</h2><p className="text-slate-400 mt-1">Recorded evidence for the mentoring round: problem, verification improvements, controlled experiments, Superlinked contribution, safety and limitations. <a className="text-accent underline" href="#/present">Open presentation mode</a></p></header>
+      <div className="mt-6"><Finalist /></div>
+    </div>
+  );
   return (
     <div>
       <nav aria-label="Research pages" className="flex flex-wrap gap-2 mb-5">{TABS.map(([t, Icon]) => (

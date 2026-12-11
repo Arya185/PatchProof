@@ -1,0 +1,69 @@
+[browse] Starting server...
+## viewport 1440x900
+{"label":"finalist-1440x900","url":"#/research/finalist","title":["Research Lab","Finalist Evidence"],"overflowPx":0,"external":[],"resources":5,"leak":false}
+--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:4173/#/research/finalist) ---
+(no console errors)
+--- END UNTRUSTED EXTERNAL CONTENT ---
+{"label":"present-1-1440x900","url":"#/present/1","title":["The problem: green tests, wrong repair"],"overflowPx":0,"external":[],"resources":6,"leak":false}
+{"label":"present-2-1440x900","url":"#/present/2","title":["The solution: evidence, verification, human approval"],"overflowPx":0,"external":[],"resources":6,"leak":false}
+{"label":"present-3-1440x900","url":"#/present/3","title":["Recorded product workflow"],"overflowPx":0,"external":[],"resources":6,"leak":false}
+{"label":"present-4-1440x900","url":"#/present/4","title":["Innovation: documentation examples and fail-closed verification"],"overflowPx":0,"external":[],"resources":6,"leak":false}
+{"label":"present-5-1440x900","url":"#/present/5","title":["Superlinked: BM25 vs embeddings vs full pipeline"],"overflowPx":0,"external":[],"resources":6,"leak":false}
+{"label":"present-6-1440x900","url":"#/present/6","title":["Real-world evaluation and limits"],"overflowPx":0,"external":[],"resources":6,"leak":false}
+{"label":"present-7-1440x900","url":"#/present/7","title":["Practical value and next steps"],"overflowPx":0,"external":[],"resources":6,"leak":false}
+--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:4173/#/present/7) ---
+(no console errors)
+--- END UNTRUSTED EXTERNAL CONTENT ---
+## viewport 1280x800
+{"label":"finalist-1280x800","url":"#/research/finalist","title":["Research Lab","Finalist Evidence"],"overflowPx":0,"external":[],"resources":9,"leak":false}
+--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:4173/#/research/finalist) ---
+(no console errors)
+--- END UNTRUSTED EXTERNAL CONTENT ---
+{"label":"present-1-1280x800","url":"#/present/1","title":["The problem: green tests, wrong repair"],"overflowPx":0,"external":[],"resources":10,"leak":false}
+{"label":"present-2-1280x800","url":"#/present/2","title":["The solution: evidence, verification, human approval"],"overflowPx":0,"external":[],"resources":10,"leak":false}
+{"label":"present-3-1280x800","url":"#/present/3","title":["Recorded product workflow"],"overflowPx":0,"external":[],"resources":10,"leak":false}
+{"label":"present-4-1280x800","url":"#/present/4","title":["Innovation: documentation examples and fail-closed verification"],"overflowPx":0,"external":[],"resources":10,"leak":false}
+{"label":"present-5-1280x800","url":"#/present/5","title":["Superlinked: BM25 vs embeddings vs full pipeline"],"overflowPx":0,"external":[],"resources":10,"leak":false}
+{"label":"present-6-1280x800","url":"#/present/6","title":["Real-world evaluation and limits"],"overflowPx":0,"external":[],"resources":10,"leak":false}
+{"label":"present-7-1280x800","url":"#/present/7","title":["Practical value and next steps"],"overflowPx":0,"external":[],"resources":10,"leak":false}
+--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:4173/#/present/7) ---
+(no console errors)
+--- END UNTRUSTED EXTERNAL CONTENT ---
+## viewport 390x844
+{"label":"finalist-390x844","url":"#/research/finalist","title":["Research Lab","Finalist Evidence"],"overflowPx":0,"external":[],"resources":13,"leak":false}
+--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:4173/#/research/finalist) ---
+(no console errors)
+--- END UNTRUSTED EXTERNAL CONTENT ---
+{"label":"present-1-390x844","url":"#/present/1","title":["The problem: green tests, wrong repair"],"overflowPx":0,"external":[],"resources":14,"leak":false}
+{"label":"present-2-390x844","url":"#/present/2","title":["The solution: evidence, verification, human approval"],"overflowPx":0,"external":[],"resources":14,"leak":false}
+{"label":"present-3-390x844","url":"#/present/3","title":["Recorded product workflow"],"overflowPx":0,"external":[],"resources":14,"leak":false}
+{"label":"present-4-390x844","url":"#/present/4","title":["Innovation: documentation examples and fail-closed verification"],"overflowPx":0,"external":[],"resources":14,"leak":false}
+{"label":"present-5-390x844","url":"#/present/5","title":["Superlinked: BM25 vs embeddings vs full pipeline"],"overflowPx":0,"external":[],"resources":14,"leak":false}
+{"label":"present-6-390x844","url":"#/present/6","title":["Real-world evaluation and limits"],"overflowPx":0,"external":[],"resources":14,"leak":false}
+{"label":"present-7-390x844","url":"#/present/7","title":["Practical value and next steps"],"overflowPx":0,"external":[],"resources":14,"leak":false}
+--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:4173/#/present/7) ---
+(no console errors)
+--- END UNTRUSTED EXTERNAL CONTENT ---
+## keyboard navigation
+{"after_right":"#/present/2","progress":"Scene 2 of 7"}
+{"after_end":"#/present/7"}
+{"after_right_at_end":"#/present/7"}
+{"after_home":"#/present/1"}
+{"after_left_at_start":"#/present/1"}
+{"after_escape":"#/research/finalist","tab":["Finalist Evidence"]}
+## existing Research Lab tabs + new tab
+{"vp":"1440x900","count":11,"tabs":[{"tab":"Finalist Evidence","h2":"Finalist Evidence","overflow":0,"empty":false,"err":false,"loading":false},{"tab":"Final Evidence","h2":"Final Evidence","overflow":0,"empty":false,"err":false,"loading":false},{"tab":"Prospective Evaluation","h2":"Prospective Evaluation","overflow":0,"empty":false,"err":false,"loading":false},{"tab":"Overview","h2":"Overview","overflow":0,"empty":false,"err":false,"loading":false},{"tab":"Live Successor Experiments","h2":"Live Successor Experiments","overflow":0,"empty":false,"err":false,"loading":false},{"tab":"Security and Budget","h2":"Security and Budget","overflow":0,"empty":false,"err":false,"loading":false},{"tab":"Engineering Cases","h2":"Engineering Cases","overflow":0,"empty":false,"err":false,"loading":false},{"tab":"Evidence Explorer","h2":"Evidence Explorer","overflow":0,"empty":false,"err":false,"loading":false},{"tab":"Verification Lab","h2":"Verification Lab","overflow":0,"empty":false,"err":false,"loading":false},{"tab":"Safety Center","h2":"Safety Center","overflow":0,"empty":false,"err":false,"loading":false},{"tab":"Benchmark Analytics","h2":"Benchmark Analytics","overflow":0,"empty":false,"err":false,"loading":false}]}
+--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:4173/#/research) ---
+(no console errors)
+--- END UNTRUSTED EXTERNAL CONTENT ---
+{"vp":"1280x800","count":11,"tabs":[{"tab":"Finalist Evidence","h2":"Finalist Evidence","overflow":0,"empty":false,"err":false,"loading":false},{"tab":"Final Evidence","h2":"Final Evidence","overflow":0,"empty":false,"err":false,"loading":false},{"tab":"Prospective Evaluation","h2":"Prospective Evaluation","overflow":0,"empty":false,"err":false,"loading":false},{"tab":"Overview","h2":"Overview","overflow":0,"empty":false,"err":false,"loading":false},{"tab":"Live Successor Experiments","h2":"Live Successor Experiments","overflow":0,"empty":false,"err":false,"loading":false},{"tab":"Security and Budget","h2":"Security and Budget","overflow":0,"empty":false,"err":false,"loading":false},{"tab":"Engineering Cases","h2":"Engineering Cases","overflow":0,"empty":false,"err":false,"loading":false},{"tab":"Evidence Explorer","h2":"Evidence Explorer","overflow":0,"empty":false,"err":false,"loading":false},{"tab":"Verification Lab","h2":"Verification Lab","overflow":0,"empty":false,"err":false,"loading":false},{"tab":"Safety Center","h2":"Safety Center","overflow":0,"empty":false,"err":false,"loading":false},{"tab":"Benchmark Analytics","h2":"Benchmark Analytics","overflow":0,"empty":false,"err":false,"loading":false}]}
+--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:4173/#/research) ---
+(no console errors)
+--- END UNTRUSTED EXTERNAL CONTENT ---
+{"vp":"390x844","count":11,"tabs":[{"tab":"Finalist Evidence","h2":"Finalist Evidence","overflow":0,"empty":false,"err":false,"loading":false},{"tab":"Final Evidence","h2":"Final Evidence","overflow":0,"empty":false,"err":false,"loading":false},{"tab":"Prospective Evaluation","h2":"Prospective Evaluation","overflow":0,"empty":false,"err":false,"loading":false},{"tab":"Overview","h2":"Overview","overflow":0,"empty":false,"err":false,"loading":false},{"tab":"Live Successor Experiments","h2":"Live Successor Experiments","overflow":0,"empty":false,"err":false,"loading":false},{"tab":"Security and Budget","h2":"Security and Budget","overflow":0,"empty":false,"err":false,"loading":false},{"tab":"Engineering Cases","h2":"Engineering Cases","overflow":0,"empty":false,"err":false,"loading":false},{"tab":"Evidence Explorer","h2":"Evidence Explorer","overflow":0,"empty":false,"err":false,"loading":false},{"tab":"Verification Lab","h2":"Verification Lab","overflow":0,"empty":false,"err":false,"loading":false},{"tab":"Safety Center","h2":"Safety Center","overflow":0,"empty":false,"err":false,"loading":false},{"tab":"Benchmark Analytics","h2":"Benchmark Analytics","overflow":0,"empty":false,"err":false,"loading":false}]}
+--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:4173/#/research) ---
+(no console errors)
+--- END UNTRUSTED EXTERNAL CONTENT ---
+## recorded demo home and network summary
+{"label":"recorded","url":"#/recorded","title":["Recorded demonstration"],"overflowPx":0,"external":[],"resources":20,"leak":false}
+{"requests":["/assets/index-Bq3MUMVt.js","/assets/index-Ds6FymGW.css","/data/lab.json","/data/dashboard.json","/data/finalist.json","/data/finalist.json","/data/lab.json","/data/dashboard.json","/data/finalist.json","/data/finalist.json","/data/lab.json","/data/dashboard.json","/data/finalist.json","/data/finalist.json","/data/lab.json","/data/dashboard.json","/data/finalist.json","/data/finalist.json","/data/finalist.json","/data/lab.json"]}

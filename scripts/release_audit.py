@@ -32,6 +32,8 @@ LOCAL_ONLY = ("evidence/finalist/phase9_5/validation_outputs/first_attempt_log_i
 
 
 def classify(p: str) -> tuple[int, str]:
+    if re.search(r"/screenshots/finalist-full-", p):
+        return 7, "byte-identical duplicate of the viewport screenshot; retained locally"
     if INTERMEDIATE.search("/" + p):
         return 7, "intermediate scan output; retained locally, not published"
     if p in LOCAL_ONLY:

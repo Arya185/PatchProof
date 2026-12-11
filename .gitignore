@@ -47,3 +47,8 @@ dashboard/qa-screenshots-obsidian/
 dashboard/qa-screenshots-product/
 dashboard/qa-screenshots-approval/
 dashboard/qa-screenshots-final/scripted-not-live/
+
+# finalist release: generated static demo builds (regenerable)
+dashboard/dist-static/
+dashboard/dist-offline/
+dashboard/dist-check/
