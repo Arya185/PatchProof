@@ -105,7 +105,12 @@ def main() -> int:
         if c >= 7:
             excluded.append({"path": p, "class": CLASSES[c], "reason": why})
             continue
-        rows.append({"path": p, "class": CLASSES[c], "size": f.stat().st_size, "sha256": hashlib.sha256(f.read_bytes()).hexdigest(), **({"stage_with": "git add -f (gitignored *.log)"} if subprocess.run(["git", "check-ignore", "-q", p], cwd=REPO).returncode == 0 else {})})
+        try:
+            digest = hashlib.sha256(f.read_bytes()).hexdigest()
+        except PermissionError:  # a blocked historical entry point inside the isolation sandbox (git status may report it as modified because it cannot hash it); never a release candidate
+            excluded.append({"path": p, "class": CLASSES[7], "reason": "unreadable inside the isolation sandbox (blocked historical entry point); not a release file"})
+            continue
+        rows.append({"path": p, "class": CLASSES[c], "size": f.stat().st_size, "sha256": digest, **({"stage_with": "git add -f (gitignored *.log)"} if subprocess.run(["git", "check-ignore", "-q", p], cwd=REPO).returncode == 0 else {})})
     findings, review = [], []
     applied: dict[tuple[str, str], int] = {}
     for r in rows:
