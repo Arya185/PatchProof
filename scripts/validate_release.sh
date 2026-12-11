@@ -51,7 +51,7 @@ safe_rm() { # dir, allowed top-level names (space separated)
 if [ ${#FAILED[@]} -eq 0 ]; then safe_rm "$BC" finalist.json finalist_manifest.json; else echo "retaining $BC because validation failed"; fi
 if [ ${#FAILED[@]} -eq 0 ]; then safe_rm dashboard/dist-check index.html assets data; else echo "retaining dashboard/dist-check because validation failed"; fi
 # the log must not carry host paths: replace the repository root (and the home directory) with placeholders; the replacement is recorded
-sed -i.bak "s#$PWD#<repo>#g; s#$HOME#<home>#g" "$L" && rm -f "$L.bak" && echo "# host paths replaced by <repo>/<home> placeholders after the run" >> "$L"
+sed -i.bak -E "s#$PWD#<repo>#g; s#$HOME#<home>#g; s/[[:space:]]+\$//" "$L" && rm -f "$L.bak" && echo "# host paths replaced by <repo>/<home> placeholders after the run" >> "$L"
 echo "# summary" >> "$L"
 if [ ${#FAILED[@]} -eq 0 ]; then echo "ALL MANDATORY VALIDATION STEPS PASSED" | tee -a "$L"; exit 0; fi
 echo "FAILED STEPS: ${FAILED[*]}" | tee -a "$L"; exit 1

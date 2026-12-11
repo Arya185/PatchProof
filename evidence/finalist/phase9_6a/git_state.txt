@@ -1,0 +1,85 @@
+# git state before Phase 9.6A (read-only)
+HEAD: 215a82ca00a78c99dc8442fdc5146904d234cad5
+branch: phase9/finalist
+--- tags
+inferathon-qualifying-release 338118d88546718dff2f02eb36ca36867ba99494 215a82ca00a78c99dc8442fdc5146904d234cad5 tag
+inferathon-submission-original 5b27fbe8bda49b195ca5a74e035d914fb37d2928  commit
+phase3-ecv-checkpoint ce80cd14712f13d2905e0aa535076acc9b3b0d44  commit
+phase3.1-protocol-frozen 00df82443b919e81bc6f17e7acde8c7be3d49b29  commit
+--- branches (local + remote-tracking)
+refs/heads/backup-before-attribution-removal 5b27fbe8bda49b195ca5a74e035d914fb37d2928
+refs/heads/backup-before-author-fix 717f11b38bcd0e5d85d02e13eab1d3a46d216353
+refs/heads/feat/phase3-ecv ce80cd14712f13d2905e0aa535076acc9b3b0d44
+refs/heads/feat/phase3.1-verification-refinement 00df82443b919e81bc6f17e7acde8c7be3d49b29
+refs/heads/feat/prospective-evaluation 5b27fbe8bda49b195ca5a74e035d914fb37d2928
+refs/heads/main 215a82ca00a78c99dc8442fdc5146904d234cad5
+refs/heads/phase9/finalist 215a82ca00a78c99dc8442fdc5146904d234cad5
+refs/remotes/origin/HEAD 215a82ca00a78c99dc8442fdc5146904d234cad5
+refs/remotes/origin/feat/prospective-evaluation 5b27fbe8bda49b195ca5a74e035d914fb37d2928
+refs/remotes/origin/main 215a82ca00a78c99dc8442fdc5146904d234cad5
+--- remotes
+origin	https://github.com/Arya185/PatchProof.git (fetch)
+origin	https://github.com/Arya185/PatchProof.git (push)
+--- log (ancestry)
+*   717f11b Finalize PatchProof prospective evaluation and release
+|\
+| | *   215a82c Finalize PatchProof prospective evaluation and release
+| | |\
+| | | * 54a583f Enhance SUBMISSION.md with project details and demo links
+| | | * 00d4452 Enhance README with demo and deployment details
+| | | * b1a82a4 Revise PatchProof project overview and details
+| | * | ac523b0 Finalize prospective evaluation, reproducibility evidence and recorded research dashboard
+| | |/
+| | | * 5b27fbe Merge origin/main into feat/prospective-evaluation
+--- status counts
+tracked-modified: 3
+untracked entries: 40
+--- tracked modified
+ M dashboard/src/App.tsx
+ M dashboard/src/DemoPages.tsx
+ M dashboard/src/research/ResearchLab.tsx
+--- untracked top-level
+?? dashboard/dist-offline/
+?? dashboard/dist-static/
+?? dashboard/public/data/finalist.json
+?? dashboard/public/data/finalist_manifest.json
+?? dashboard/src/Present.tsx
+?? dashboard/src/research/Finalist.tsx
+?? dashboard/src/research/FinalistParts.tsx
+?? dashboard/src/research/Replay.tsx
+?? dashboard/src/research/finalistData.test.ts
+?? dashboard/src/research/finalistLogic.test.ts
+?? dashboard/src/research/finalistLogic.ts
+?? dashboard/src/research/useFinalist.ts
+?? docs/FINALIST_DEMO_RUNBOOK.md
+?? docs/FINALIST_MENTOR_QA.md
+?? docs/FINALIST_PITCH_7MIN.md
+?? docs/FINALIST_RELEASE_PLAN.md
+?? docs/PHASE9_0_FINALIST_AUDIT.md
+?? docs/PHASE9_1_STATUS.md
+?? docs/PHASE9_2B_STATUS.md
+?? docs/PHASE9_2_STATUS.md
+?? docs/PHASE9_3_STATUS.md
+?? docs/PHASE9_5_STATUS.md
+?? docs/PHASE9_INCIDENT_REPORT.md
+?? evidence/finalist/
+?? experiments/
+?? scripts/browser_validate_static.sh
+?? scripts/build_finalist_evidence.py
+?? scripts/census_oracle_expressibility.py
+?? scripts/make_offline_static.py
+?? scripts/validate_isolated.py
+?? scripts/verify_preservation.py
+?? src/patchproof/ecv_next4/
+?? tests/unit/test_ecv_next4.py
+?? tests/unit/test_ecv_next4_census.py
+?? tests/unit/test_ecv_next4_doc.py
+?? tests/unit/test_finalist_evidence.py
+?? tests/unit/test_phase9_2_protocol.py
+?? tests/unit/test_phase9_2b.py
+?? tests/unit/test_phase9_3_eval.py
+?? tests/unit/test_phase9_3_metrics.py
+--- hooks
+--- identity (unchanged)
+Arya Patel
+arya.patel927@<redacted>

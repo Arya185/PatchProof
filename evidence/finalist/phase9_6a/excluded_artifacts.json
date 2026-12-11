@@ -1,0 +1,67 @@
+[
+ {
+  "class": "local-only artifact",
+  "path": "evidence/finalist/phase9_5/screenshots/finalist-full-1280x800.png",
+  "reason": "byte-identical duplicate of the viewport screenshot; retained locally"
+ },
+ {
+  "class": "local-only artifact",
+  "path": "evidence/finalist/phase9_5/screenshots/finalist-full-1440x900.png",
+  "reason": "byte-identical duplicate of the viewport screenshot; retained locally"
+ },
+ {
+  "class": "local-only artifact",
+  "path": "evidence/finalist/phase9_5/screenshots/finalist-full-390x844.png",
+  "reason": "byte-identical duplicate of the viewport screenshot; retained locally"
+ },
+ {
+  "class": "local-only artifact",
+  "path": "evidence/finalist/phase9_5/validation_outputs/first_attempt_log_isolation_blocked_dotenv_read.txt",
+  "reason": "diagnostic log of a fail-closed validation attempt; kept locally"
+ },
+ {
+  "class": "local-only artifact",
+  "path": "evidence/finalist/phase9_6a/scan_preview/excluded_artifacts.json",
+  "reason": "intermediate scan output; retained locally, not published"
+ },
+ {
+  "class": "local-only artifact",
+  "path": "evidence/finalist/phase9_6a/scan_preview/release_allowlist.json",
+  "reason": "intermediate scan output; retained locally, not published"
+ },
+ {
+  "class": "local-only artifact",
+  "path": "evidence/finalist/phase9_6a/scan_preview/sensitive_scan.json",
+  "reason": "intermediate scan output; retained locally, not published"
+ },
+ {
+  "class": "local-only artifact",
+  "path": "evidence/finalist/phase9_6a/screenshots/finalist-full-1280x800.png",
+  "reason": "byte-identical duplicate of the viewport screenshot; retained locally"
+ },
+ {
+  "class": "local-only artifact",
+  "path": "evidence/finalist/phase9_6a/screenshots/finalist-full-1440x900.png",
+  "reason": "byte-identical duplicate of the viewport screenshot; retained locally"
+ },
+ {
+  "class": "local-only artifact",
+  "path": "evidence/finalist/phase9_6a/screenshots/finalist-full-390x844.png",
+  "reason": "byte-identical duplicate of the viewport screenshot; retained locally"
+ },
+ {
+  "class": "local-only artifact",
+  "path": "evidence/finalist/phase9_6a/validation_outputs/pattern_scan/excluded_artifacts.json",
+  "reason": "intermediate scan output; retained locally, not published"
+ },
+ {
+  "class": "local-only artifact",
+  "path": "evidence/finalist/phase9_6a/validation_outputs/pattern_scan/release_allowlist.json",
+  "reason": "intermediate scan output; retained locally, not published"
+ },
+ {
+  "class": "local-only artifact",
+  "path": "evidence/finalist/phase9_6a/validation_outputs/pattern_scan/sensitive_scan.json",
+  "reason": "intermediate scan output; retained locally, not published"
+ }
+]

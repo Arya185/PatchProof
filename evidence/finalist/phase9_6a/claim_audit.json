@@ -1,0 +1,523 @@
+{
+ "all_pass": true,
+ "n_checks": 102,
+ "n_failed": 0,
+ "checks": [
+  {
+   "claim": "20590: candidate passed 227 public tests but independent outcome UNRESOLVED",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "claim": "20590: ECV rejected that candidate",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "claim": "not every historical candidate was ECV-evaluated (2 of 4)",
+   "pass": true,
+   "detail": {
+    "ABSTAIN": 1,
+    "ACCEPT": 0,
+    "REJECT": 1,
+    "candidates_verified": 2,
+    "of_candidates": 4
+   }
+  },
+  {
+   "claim": "prospective: 3 cases, 2 unique graded, 1 resolved, 1 unresolved, 1 no candidate",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "claim": "prospective: zero ECV evaluations across four attempts; NOT ESTIMABLE",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "claim": "census: 856 modules, 28,994 examples, 3,972 single-call, 621 grammar-compatible, 390 parser-compatible",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "claim": "census: about 1.35 percent (static)",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "claim": "deterministic: 7/7 mandatory scenarios matched",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "claim": "deterministic: scripted documentation oracles 0/8 (0.3) vs 8/8 (0.4)",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "claim": "deterministic: 23/23 invalid-input controls failed closed",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "claim": "mutation: 6 eligible, public 2, combined 5, +3, 1 survivor, 2 predeclared exclusions",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "claim": "live: 6 fixtures, 12 fixture-conditions, 18 requests",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "claim": "live: shared grammar 2/2 under both; documentation 0/2 (0.3) and 2/2 (0.4)",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "claim": "live: zero incorrect acceptances across twelve fixture-conditions",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "claim": "live: 11 specs module-valid and exact-span; usable oracles 2 (0.3) vs 4 (0.4)",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "claim": "live: shared-grammar specifications identical under both versions (no demonstrated prompting improvement)",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "claim": "retrieval: 24 paired queries, 3 pilot, 1,269 chunks, 73 files",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "claim": "retrieval: Recall@5 0.875/1.000/0.917",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "claim": "retrieval: MRR 0.823/0.882/0.803",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "claim": "retrieval: nDCG@10 0.865/0.912/0.841",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "claim": "retrieval: full pipeline did NOT outperform BM25 on MRR",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "claim": "resources: authorized 4,629; incident about 1,263; total about 5,892",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "claim": "finalist.json carries the same resource split and 'not verified financial charges'",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "claim": "finalist.json mirrors the census, mutation, live-model and retrieval values",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "claim": "finalist.json equals the deterministic builder output from the verified sources",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "claim": "README.md: no superseded Phase 9.0 census figure 823",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "claim": "README.md: no superseded 19.1x ratio",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "claim": "README.md: no superseded 801 modules",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "claim": "README.md: no superseded 29,133",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "claim": "README.md: no superseded 43 prose matches",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "claim": "README.md: qualified claims only (each sensitive claim appears with a negation or limitation)",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "claim": "README.md: contains 'not part of the original submission'",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "claim": "README.md: contains 'inferathon-submission-original'",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "claim": "README.md: contains 'inferathon-qualifying-release'",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "claim": "README.md: contains 'not estimable'",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "claim": "FINALIST.md: no superseded Phase 9.0 census figure 823",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "claim": "FINALIST.md: no superseded 19.1x ratio",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "claim": "FINALIST.md: no superseded 801 modules",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "claim": "FINALIST.md: no superseded 29,133",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "claim": "FINALIST.md: no superseded 43 prose matches",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "claim": "FINALIST.md: qualified claims only (each sensitive claim appears with a negation or limitation)",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "claim": "FINALIST.md: contains 'must not be read as part of'",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "claim": "FINALIST.md: contains 'NOT ESTIMABLE'",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "claim": "FINALIST.md: contains 'not validated oracles'",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "claim": "FINALIST.md: contains 'no demonstrated shared-grammar prompting improvement'",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "claim": "docs/FINALIST_RELEASE_NOTES.md: no superseded Phase 9.0 census figure 823",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "claim": "docs/FINALIST_RELEASE_NOTES.md: no superseded 19.1x ratio",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "claim": "docs/FINALIST_RELEASE_NOTES.md: no superseded 801 modules",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "claim": "docs/FINALIST_RELEASE_NOTES.md: no superseded 29,133",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "claim": "docs/FINALIST_RELEASE_NOTES.md: no superseded 43 prose matches",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "claim": "docs/FINALIST_RELEASE_NOTES.md: qualified claims only (each sensitive claim appears with a negation or limitation)",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "claim": "docs/FINALIST_RELEASE_NOTES.md: contains 'not part of the original submission'",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "claim": "docs/FINALIST_RELEASE_NOTES.md: contains 'untested in this release'",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "claim": "docs/FINALIST_RELEASE_NOTES.md: contains 'not verified financial charges'",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "claim": "docs/FINALIST_PITCH_7MIN.md: no superseded Phase 9.0 census figure 823",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "claim": "docs/FINALIST_PITCH_7MIN.md: no superseded 19.1x ratio",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "claim": "docs/FINALIST_PITCH_7MIN.md: no superseded 801 modules",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "claim": "docs/FINALIST_PITCH_7MIN.md: no superseded 29,133",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "claim": "docs/FINALIST_PITCH_7MIN.md: no superseded 43 prose matches",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "claim": "docs/FINALIST_PITCH_7MIN.md: qualified claims only (each sensitive claim appears with a negation or limitation)",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "claim": "docs/FINALIST_PITCH_REHEARSAL.md: no superseded Phase 9.0 census figure 823",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "claim": "docs/FINALIST_PITCH_REHEARSAL.md: no superseded 19.1x ratio",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "claim": "docs/FINALIST_PITCH_REHEARSAL.md: no superseded 801 modules",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "claim": "docs/FINALIST_PITCH_REHEARSAL.md: no superseded 29,133",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "claim": "docs/FINALIST_PITCH_REHEARSAL.md: no superseded 43 prose matches",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "claim": "docs/FINALIST_PITCH_REHEARSAL.md: qualified claims only (each sensitive claim appears with a negation or limitation)",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "claim": "docs/FINALIST_MENTOR_QA.md: no superseded Phase 9.0 census figure 823",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "claim": "docs/FINALIST_MENTOR_QA.md: no superseded 19.1x ratio",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "claim": "docs/FINALIST_MENTOR_QA.md: no superseded 801 modules",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "claim": "docs/FINALIST_MENTOR_QA.md: no superseded 29,133",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "claim": "docs/FINALIST_MENTOR_QA.md: no superseded 43 prose matches",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "claim": "docs/FINALIST_MENTOR_QA.md: qualified claims only (each sensitive claim appears with a negation or limitation)",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "claim": "docs/FINALIST_DEMO_RUNBOOK.md: no superseded Phase 9.0 census figure 823",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "claim": "docs/FINALIST_DEMO_RUNBOOK.md: no superseded 19.1x ratio",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "claim": "docs/FINALIST_DEMO_RUNBOOK.md: no superseded 801 modules",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "claim": "docs/FINALIST_DEMO_RUNBOOK.md: no superseded 29,133",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "claim": "docs/FINALIST_DEMO_RUNBOOK.md: no superseded 43 prose matches",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "claim": "docs/FINALIST_DEMO_RUNBOOK.md: qualified claims only (each sensitive claim appears with a negation or limitation)",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "claim": "dashboard/src/Present.tsx: no superseded Phase 9.0 census figure 823",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "claim": "dashboard/src/Present.tsx: no superseded 19.1x ratio",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "claim": "dashboard/src/Present.tsx: no superseded 801 modules",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "claim": "dashboard/src/Present.tsx: no superseded 29,133",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "claim": "dashboard/src/Present.tsx: no superseded 43 prose matches",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "claim": "dashboard/src/Present.tsx: qualified claims only (each sensitive claim appears with a negation or limitation)",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "claim": "dashboard/src/research/Finalist.tsx: no superseded Phase 9.0 census figure 823",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "claim": "dashboard/src/research/Finalist.tsx: no superseded 19.1x ratio",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "claim": "dashboard/src/research/Finalist.tsx: no superseded 801 modules",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "claim": "dashboard/src/research/Finalist.tsx: no superseded 29,133",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "claim": "dashboard/src/research/Finalist.tsx: no superseded 43 prose matches",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "claim": "dashboard/src/research/Finalist.tsx: qualified claims only (each sensitive claim appears with a negation or limitation)",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "claim": "dashboard/src/research/Replay.tsx: no superseded Phase 9.0 census figure 823",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "claim": "dashboard/src/research/Replay.tsx: no superseded 19.1x ratio",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "claim": "dashboard/src/research/Replay.tsx: no superseded 801 modules",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "claim": "dashboard/src/research/Replay.tsx: no superseded 29,133",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "claim": "dashboard/src/research/Replay.tsx: no superseded 43 prose matches",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "claim": "dashboard/src/research/Replay.tsx: qualified claims only (each sensitive claim appears with a negation or limitation)",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "claim": "dashboard/public/data/finalist.json: no superseded Phase 9.0 census figure 823",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "claim": "dashboard/public/data/finalist.json: no superseded 19.1x ratio",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "claim": "dashboard/public/data/finalist.json: no superseded 801 modules",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "claim": "dashboard/public/data/finalist.json: no superseded 29,133",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "claim": "dashboard/public/data/finalist.json: no superseded 43 prose matches",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "claim": "dashboard/public/data/finalist.json: qualified claims only (each sensitive claim appears with a negation or limitation)",
+   "pass": true,
+   "detail": []
+  }
+ ]
+}

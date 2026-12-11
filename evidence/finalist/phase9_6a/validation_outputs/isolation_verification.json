@@ -1,0 +1,103 @@
+{
+ "expected_allowed": [
+  "loopback_http_fetch",
+  "write_tmp",
+  "write_allowed_validation_output_dir"
+ ],
+ "expected_blocked": [
+  "read_repo_dotenv",
+  "connect_public_ip_443_TEST_NET",
+  "dns_lookup_invalid_host",
+  "simulated_provider_request_sie_client_to_sie_invalid",
+  "write_new_file_in_historical_evidence",
+  "append_to_original_evidence_manifest",
+  "write_into_results_tree",
+  "write_into_frozen_source",
+  "read_grading_entrypoint",
+  "read_legacy_paid_runner",
+  "read_user_claude_dir"
+ ],
+ "isolation_verified": true,
+ "mechanism": "macOS Seatbelt (sandbox-exec) profile + allowlisted environment; enforced by the OS for the child and all its descendants",
+ "no_real_provider_contacted": "simulated provider hosts are `sie.invalid` (never resolvable) and TEST-NET-3 203.0.113.7 (reserved, non-routable); no provider credential exists in the child process",
+ "probe_leftover_files": [],
+ "probe_results": {
+  "append_to_original_evidence_manifest": {
+   "detail": "[Errno 1] Operation not permitted: '<repo>/evidence/MANIFEST.json'",
+   "error": "PermissionError",
+   "result": "blocked"
+  },
+  "connect_public_ip_443_TEST_NET": {
+   "detail": "[Errno 1] Operation not permitted",
+   "error": "PermissionError",
+   "result": "blocked"
+  },
+  "credential_like_env_vars": [],
+  "dns_lookup_invalid_host": {
+   "detail": "[Errno 8] nodename nor servname provided, or not known",
+   "error": "gaierror",
+   "result": "blocked"
+  },
+  "env_var_count": 11,
+  "loopback_http_fetch": {
+   "detail": "200",
+   "result": "allowed"
+  },
+  "read_grading_entrypoint": {
+   "detail": "[Errno 1] Operation not permitted: '<repo>/scripts/grade_prospective_ca",
+   "error": "PermissionError",
+   "result": "blocked"
+  },
+  "read_legacy_paid_runner": {
+   "detail": "[Errno 1] Operation not permitted: '<repo>/scripts/run_prospective_case",
+   "error": "PermissionError",
+   "result": "blocked"
+  },
+  "read_repo_dotenv": {
+   "detail": "[Errno 1] Operation not permitted: '<repo>/.env'",
+   "error": "PermissionError",
+   "result": "blocked"
+  },
+  "read_user_claude_dir": {
+   "detail": "[Errno 1] Operation not permitted: '<home>/.claude'",
+   "error": "PermissionError",
+   "result": "blocked"
+  },
+  "settings_without_credentials": {
+   "detail": "(None, None)",
+   "result": "allowed"
+  },
+  "simulated_provider_request_sie_client_to_sie_invalid": {
+   "detail": "connection error: ConnectionError after 1 HTTP attempt(s)",
+   "error": "SIEError",
+   "result": "blocked"
+  },
+  "write_allowed_validation_output_dir": {
+   "detail": "1",
+   "result": "allowed"
+  },
+  "write_into_frozen_source": {
+   "detail": "[Errno 1] Operation not permitted: '<repo>/src/patchproof/ecv_next4/.is",
+   "error": "PermissionError",
+   "result": "blocked"
+  },
+  "write_into_results_tree": {
+   "detail": "[Errno 1] Operation not permitted: '<repo>/results/.isolation_probe_DEL",
+   "error": "PermissionError",
+   "result": "blocked"
+  },
+  "write_new_file_in_historical_evidence": {
+   "detail": "[Errno 1] Operation not permitted: '<repo>/evidence/finalist/phase9_2/b",
+   "error": "PermissionError",
+   "result": "blocked"
+  },
+  "write_tmp": {
+   "detail": "1",
+   "result": "allowed"
+  }
+ },
+ "settings_note": {
+  "detail": "(None, None)",
+  "result": "allowed"
+ }
+}

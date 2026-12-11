@@ -1,0 +1,83 @@
+{
+ "allowlist_count": 200,
+ "by_class": {
+  "public dashboard asset": 11,
+  "public documentation": 17,
+  "public experiment harness": 28,
+  "public implementation": 25,
+  "public sanitized evidence": 108,
+  "public test": 11
+ },
+ "candidates": 213,
+ "env_needles_checked": 0,
+ "env_value_needle_scan": false,
+ "excluded_count": 13,
+ "ok": true,
+ "review_notes": [
+  {
+   "note": "contains a unified diff (check it is a public toy-fixture patch, not an official solution)",
+   "path": "dashboard/public/data/finalist.json"
+  },
+  {
+   "note": "contains a unified diff (check it is a public toy-fixture patch, not an official solution)",
+   "path": "scripts/release_audit.py"
+  }
+ ],
+ "scanner_exceptions_applied": [
+  {
+   "matches": 2,
+   "path": "scripts/release_audit.py",
+   "pattern": "authorization_header",
+   "reason": "the exception table itself must spell out the synthetic strings it allows; none is a real credential, path or address"
+  },
+  {
+   "matches": 2,
+   "path": "scripts/release_audit.py",
+   "pattern": "email_address",
+   "reason": "the exception table itself must spell out the synthetic strings it allows; none is a real credential, path or address"
+  },
+  {
+   "matches": 5,
+   "path": "scripts/release_audit.py",
+   "pattern": "host_path",
+   "reason": "the exception table itself must spell out the synthetic strings it allows; none is a real credential, path or address"
+  },
+  {
+   "matches": 2,
+   "path": "scripts/release_audit.py",
+   "pattern": "private_key",
+   "reason": "the exception table itself must spell out the synthetic strings it allows; none is a real credential, path or address"
+  },
+  {
+   "matches": 1,
+   "path": "scripts/validate_isolated.py",
+   "pattern": "host_path",
+   "reason": "regular expression that sanitizes temporary-directory paths out of the isolation report; not a host path"
+  },
+  {
+   "matches": 1,
+   "path": "tests/unit/test_release_audit.py",
+   "pattern": "authorization_header",
+   "reason": "synthetic strings that exercise the scanner's own patterns; none is a real credential, path or address"
+  },
+  {
+   "matches": 1,
+   "path": "tests/unit/test_release_audit.py",
+   "pattern": "email_address",
+   "reason": "synthetic strings that exercise the scanner's own patterns; none is a real credential, path or address"
+  },
+  {
+   "matches": 2,
+   "path": "tests/unit/test_release_audit.py",
+   "pattern": "host_path",
+   "reason": "synthetic strings that exercise the scanner's own patterns; none is a real credential, path or address"
+  },
+  {
+   "matches": 1,
+   "path": "tests/unit/test_release_audit.py",
+   "pattern": "private_key",
+   "reason": "synthetic strings that exercise the scanner's own patterns; none is a real credential, path or address"
+  }
+ ],
+ "sensitive_findings": []
+}

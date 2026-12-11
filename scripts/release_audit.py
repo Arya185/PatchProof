@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Release audit (Phase 9.6A): classifies every candidate file, builds the explicit publication allowlist and scans it for sensitive content.
-Never stages anything. Usage: release_audit.py OUT_DIR [--with-env-needles]
+Never stages anything. Usage: release_audit.py OUT_DIR [--base REF] [--with-env-needles]
 `--with-env-needles` additionally loads the repository .env values IN MEMORY ONLY (never printed or stored) to search for exact credential values; it must be run
 outside the validation sandbox (which denies .env reads) and makes no network request. Without it the scan is pattern-based and sandbox-safe."""
 
@@ -72,6 +72,9 @@ def excepted(path: str, pattern: str, excerpt: str) -> dict | None:
 def git_candidates() -> list[str]:
     out = subprocess.run(["git", "status", "--porcelain", "--untracked-files=all"], cwd=REPO, capture_output=True, text=True, check=True).stdout.splitlines()
     paths = {ln[3:].strip().strip(chr(34)) for ln in out if not ln.startswith("D ") and not ln.startswith(" D")}
+    if "--base" in sys.argv:  # also include everything already committed since the base ref (the whole release, not just the uncommitted remainder)
+        base = sys.argv[sys.argv.index("--base") + 1]
+        paths |= set(subprocess.run(["git", "diff", "--name-only", "--diff-filter=AM", base, "HEAD"], cwd=REPO, capture_output=True, text=True, check=True).stdout.split())
     # evidence logs are gitignored by the repository's `*.log` rule but are listed in digest manifests or are Phase 9 evidence: they are candidates and must be force-added by explicit path
     ign = subprocess.run(["git", "ls-files", "--others", "--ignored", "--exclude-standard", "--", "evidence/finalist"], cwd=REPO, capture_output=True, text=True, check=True).stdout.splitlines()
     return sorted(paths | {x for x in ign if x.endswith(".log")})

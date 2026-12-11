@@ -5,6 +5,23 @@
 **Action:** The agent retrieves evidence with Superlinked SIE, reproduces the defect, and produces a candidate patch in an isolated sandbox workspace through typed tool actions; it never touches the original repository, commits or pushes. A human approves the export of the exact patch bytes.
 **Proof:** Frozen counterexamples, public tests and mutation analysis give a deterministic ACCEPT, REJECT or ABSTAIN; hash-chained audit records; SWE-bench grading outside the loop on three real SymPy cases (1 of 4 graded candidates resolved); and one live toy-fixture run with a hash-verified, human-approved export.
 
+## Finalist release (post-selection improvements)
+
+PatchProof has three release identities. The **original submission** (tag `inferathon-submission-original`, 5b27fbe) and the **qualifying release** (tag `inferathon-qualifying-release`, 215a82c, equal to `main`) are unchanged. The **finalist release** (branch `phase9/finalist`, tag `v0.9.0-finalist`) adds improvements made *after* selection as a finalist; **the Phase 9 experiments described here were not part of the original submission.**
+
+**Problem and value.** Green tests don't always mean correct code: in historical SymPy case 20590 a candidate passed 227 of 227 public tests yet was independently unresolved, and PatchProof's verifier rejected it (one case, not a rate). PatchProof retrieves evidence with Superlinked SIE, builds independent frozen checks from that evidence, abstains when it cannot verify, and requires explicit human approval before any export.
+
+**Added in the finalist release**
+- Verifier `ecv-next-expressibility-0.4`: strict static documentation-example oracles (regression coverage only), grammar-aware prompt and feedback, fail-closed validation. Frozen predecessors are unchanged.
+- A **Finalist Evidence** tab in the Research Lab (11 tabs now) and a read-only, recorded **presentation mode** (`#/present`), including a recorded replay of an existing local job (its approval is shown as expired; nothing is renewed or exported).
+- Credential-free, network-denied validation tooling, added after a disclosed experiment-isolation incident (`docs/PHASE9_INCIDENT_REPORT.md`).
+
+**Measured results (controlled constructed fixtures or proxies; denominators and limits in [`FINALIST.md`](FINALIST.md))**: 7/7 mandatory deterministic scenarios matched; scripted documentation oracles 0/8 under 0.3 vs 8/8 under 0.4; 23/23 invalid inputs failed closed; on constructed mutants public tests detected 2 of 6 and public plus documentation tests 5 of 6; in a corrected live-model test 0/12 incorrect acceptances. A retrieval proxy (24 queries) gave Recall@5 0.875 (BM25), 1.000 (SIE embeddings), 0.917 (full SIE pipeline) and MRR 0.823, 0.882, 0.803: the full pipeline did **not** beat BM25 on MRR. A static census found 390 of 28,994 documentation examples (about 1.35%) parser-compatible; this is not verified oracle coverage.
+
+**Limitations.** Prospective verifier effectiveness is **not estimable** (0 ECV evaluations across 4 attempts; 3 real cases, 2 candidates graded, 1 resolved). The live-model tests used constructed fixtures with module identity and evidence offsets supplied and showed no shared-grammar prompting improvement. No significance tests; no repair-success claim. Reported credits (authorized Phase 9: 4,629; unauthorized incident: about 1,263) are provider-reported, not verified charges.
+
+**Try it.** Local: `cd dashboard && npm run dev`, open `#/research/finalist` or `#/present/1`. Static/offline: see [`FINALIST.md`](FINALIST.md) and `docs/FINALIST_DEMO_RUNBOOK.md`. Details: [`docs/FINALIST_RELEASE_NOTES.md`](docs/FINALIST_RELEASE_NOTES.md), `evidence/finalist/`.
+
 ## Live Demo & Deployment
 
 [![Live Demo](https://img.shields.io/badge/Live_Demo-PatchProof-2DD4BF?style=for-the-badge&logo=vercel&logoColor=white)](https://patch-proof-red.vercel.app/)

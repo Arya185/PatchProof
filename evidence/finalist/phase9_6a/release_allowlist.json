@@ -1,0 +1,1288 @@
+{
+ "allowlist": [
+  {
+   "class": "public implementation",
+   "path": ".gitignore",
+   "sha256": "0bb1782d1753cb6bad3a620862010ecaf3b683f887e60ae5f0f03ac2f28103d7",
+   "size": 1003
+  },
+  {
+   "class": "public documentation",
+   "path": "FINALIST.md",
+   "sha256": "77507fbd5150498f8dcd1a3086612c23492f53f8f20418e6f5ee14f483223d7b",
+   "size": 7637
+  },
+  {
+   "class": "public documentation",
+   "path": "README.md",
+   "sha256": "319a2e261eed4f3dd4f6e82d742674b143ed5bbe8fbeae8237955b1cccececa9",
+   "size": 30751
+  },
+  {
+   "class": "public dashboard asset",
+   "path": "dashboard/public/data/finalist.json",
+   "sha256": "f65bd25473a708ab9191f7de9da6f5240c7056c5a9a383fca30bc41db2234883",
+   "size": 19280
+  },
+  {
+   "class": "public dashboard asset",
+   "path": "dashboard/public/data/finalist_manifest.json",
+   "sha256": "c4ef672ce2a051d57856c1b4ecb14b8cac97bb191998f137cdc2c79ce988d649",
+   "size": 6331
+  },
+  {
+   "class": "public dashboard asset",
+   "path": "dashboard/src/App.tsx",
+   "sha256": "0835c63753bbda4901d983f2ea34c30308dc332396c37dee22684acb6b1b2deb",
+   "size": 3622
+  },
+  {
+   "class": "public dashboard asset",
+   "path": "dashboard/src/DemoPages.tsx",
+   "sha256": "c77dbbff42ac8ee6d2ac01f902d8955cf263d5987a379b67d5fea6ef7ba2a981",
+   "size": 6667
+  },
+  {
+   "class": "public dashboard asset",
+   "path": "dashboard/src/Present.tsx",
+   "sha256": "aa8b3a25ef2c52a7b27d53300faf5a0647f8648648b0f8c472db83df4ec380fd",
+   "size": 11677
+  },
+  {
+   "class": "public dashboard asset",
+   "path": "dashboard/src/research/Finalist.tsx",
+   "sha256": "e30bae7fd77c947425918e5f0183865dd4805eb9adc325932e715741b98de38a",
+   "size": 19472
+  },
+  {
+   "class": "public dashboard asset",
+   "path": "dashboard/src/research/FinalistParts.tsx",
+   "sha256": "9b7e04812339f6dbdcc7aab4ece0c8be5506ed21d0d8d9eb27f25210a552293a",
+   "size": 3062
+  },
+  {
+   "class": "public dashboard asset",
+   "path": "dashboard/src/research/Replay.tsx",
+   "sha256": "974ef40e491e32c2a17e6c83a066d593a5354527347d50dfce94464da54c32c4",
+   "size": 4950
+  },
+  {
+   "class": "public dashboard asset",
+   "path": "dashboard/src/research/ResearchLab.tsx",
+   "sha256": "42f5aaa7ee0a5b1ca4d239b5a9a958f217c7457a4de198888f53a51215746826",
+   "size": 33340
+  },
+  {
+   "class": "public test",
+   "path": "dashboard/src/research/finalistData.test.ts",
+   "sha256": "5780b26913ee7ce1198b81897c9ef3f5d05f89211cab8adda25bb5deaa1704a4",
+   "size": 6628
+  },
+  {
+   "class": "public test",
+   "path": "dashboard/src/research/finalistLogic.test.ts",
+   "sha256": "b2e971c104af18af8536e9432fc5a8a168f053c1ae747e1b048b943be269df21",
+   "size": 2663
+  },
+  {
+   "class": "public dashboard asset",
+   "path": "dashboard/src/research/finalistLogic.ts",
+   "sha256": "e755df1d07debe9016f991f2235254fc884ccff1d8de5c7dcebb7daddf19b2b4",
+   "size": 3822
+  },
+  {
+   "class": "public dashboard asset",
+   "path": "dashboard/src/research/useFinalist.ts",
+   "sha256": "328315ed5be2ecf3037c4305ce67bd5a42a52efacd00bae60d3c9cce3d873785",
+   "size": 436
+  },
+  {
+   "class": "public documentation",
+   "path": "docs/FINALIST_DEMO_RUNBOOK.md",
+   "sha256": "796d60d487f33f4c0808e0483604cc9ad71471693abd35cf2fd922d99d1c6eb3",
+   "size": 4387
+  },
+  {
+   "class": "public documentation",
+   "path": "docs/FINALIST_MENTOR_QA.md",
+   "sha256": "2c1d393502918db39e05fc793ce17dd05d3dfb81538d60603f64d54531cf6639",
+   "size": 11801
+  },
+  {
+   "class": "public documentation",
+   "path": "docs/FINALIST_PITCH_7MIN.md",
+   "sha256": "59b71f6f79fa623cbc49258c2a01d28fa86320c8145f75d368fff584587d8fbf",
+   "size": 15595
+  },
+  {
+   "class": "public documentation",
+   "path": "docs/FINALIST_PITCH_REHEARSAL.md",
+   "sha256": "67eb0fc5fc99c3e91f897f16e9afc6a5536ca5a94fee925d6cc4c61c71a2b7f3",
+   "size": 8193
+  },
+  {
+   "class": "public documentation",
+   "path": "docs/FINALIST_PUBLICATION_PLAN.md",
+   "sha256": "1d58efb379a6bc1cd06c76d5b8f945cfe27538f03a3e297bfdc41d4ae9bb453c",
+   "size": 5572
+  },
+  {
+   "class": "public documentation",
+   "path": "docs/FINALIST_RELEASE_NOTES.md",
+   "sha256": "1e48d4ca53d7d688c25147d2a93bd8c712bc1a09288c162d3f77843b5b4d5b44",
+   "size": 5894
+  },
+  {
+   "class": "public documentation",
+   "path": "docs/FINALIST_RELEASE_PLAN.md",
+   "sha256": "89e8a09b89738cc55113507405737235dc90b3d913c1cc5adf23f375e504b87c",
+   "size": 10179
+  },
+  {
+   "class": "public documentation",
+   "path": "docs/PHASE9_0_FINALIST_AUDIT.md",
+   "sha256": "7aacfbe642028ecdc646e7574cd7ae7af80c21162dc888dc985b53dc25f48641",
+   "size": 35058
+  },
+  {
+   "class": "public documentation",
+   "path": "docs/PHASE9_1_STATUS.md",
+   "sha256": "22e655cb4cc360ca8d0982c94862bc904bfc9204a7222080713d8938c3e8eaca",
+   "size": 4424
+  },
+  {
+   "class": "public documentation",
+   "path": "docs/PHASE9_2B_STATUS.md",
+   "sha256": "3fed0d2cc0f71789deb916dd9a3d600f3fbad5057af0207446d7c3dc42967e16",
+   "size": 3934
+  },
+  {
+   "class": "public documentation",
+   "path": "docs/PHASE9_2_STATUS.md",
+   "sha256": "96ae4067fe44ca323c06e8e4f2731367ab3ec6969a1922ee6b54e375a1b68fb7",
+   "size": 3995
+  },
+  {
+   "class": "public documentation",
+   "path": "docs/PHASE9_3_STATUS.md",
+   "sha256": "8c03d96c8d52a6e14fe315cb08693cf939e86d3ae9fa62fe3b3d6a0aac4eb5d2",
+   "size": 3202
+  },
+  {
+   "class": "public documentation",
+   "path": "docs/PHASE9_5_STATUS.md",
+   "sha256": "a25560e38ec13087f539106bed0d9f2c9de8aae720d20063351875e3353fb3b9",
+   "size": 6539
+  },
+  {
+   "class": "public documentation",
+   "path": "docs/PHASE9_6A_STATUS.md",
+   "sha256": "f7630255f47d4db08c24738fbe83c1ea7103185e1aa9b36895cfade1ca4b6d40",
+   "size": 7937
+  },
+  {
+   "class": "public documentation",
+   "path": "docs/PHASE9_INCIDENT_REPORT.md",
+   "sha256": "ae8712bd700d8b87cb86f13259666f167dcc8802b52072f60317189b4b740bc9",
+   "size": 6797
+  },
+  {
+   "class": "public sanitized evidence",
+   "path": "evidence/finalist/IMPLEMENTATION_SUMMARY.md",
+   "sha256": "ec61baf776e534860a652036872158b6c6df8b71cc09d1d80d403e0e649a2797",
+   "size": 2536
+  },
+  {
+   "class": "public sanitized evidence",
+   "path": "evidence/finalist/LIMITATIONS.md",
+   "sha256": "3fbebcb2ee777e63a844f9b6dcf509a5079a7fe01fd5aad70fe71811c7ee0bab",
+   "size": 1591
+  },
+  {
+   "class": "public sanitized evidence",
+   "path": "evidence/finalist/MANIFEST.json",
+   "sha256": "1ba69f377c0c59477575c75bcd1f3fdaf26a9e4f711eaa4232687e8924f698ae",
+   "size": 1194
+  },
+  {
+   "class": "public sanitized evidence",
+   "path": "evidence/finalist/MANIFEST.sha256",
+   "sha256": "6cec52c87e4826d605e21351744d36f03bda0f8a06351fb39664a7e2ac19613d",
+   "size": 65
+  },
+  {
+   "class": "public sanitized evidence",
+   "path": "evidence/finalist/ORACLE_GRAMMAR_AND_CAPABILITIES.md",
+   "sha256": "526d5aed63769ea00354fe1c7e893456475422741cd6f173bb366c17da81c91a",
+   "size": 3323
+  },
+  {
+   "class": "public sanitized evidence",
+   "path": "evidence/finalist/census_results.json",
+   "sha256": "4d68988de98661c2d0ce17e9752f60d22dc4418ba44447631b6b64e070e36bcc",
+   "size": 6606
+  },
+  {
+   "class": "public sanitized evidence",
+   "path": "evidence/finalist/census_summary.md",
+   "sha256": "4d2c27e8db771e6dca38085b3cd9c83be66ca5950f421964ae3eca4a9edbadbc",
+   "size": 6780
+  },
+  {
+   "class": "public sanitized evidence",
+   "path": "evidence/finalist/phase9_2/ANALYSIS_SUMMARY.md",
+   "sha256": "f587686c775dbb3775b96dc5ee5e06b1afb442e7f44bb7f7cea06a046f23d74d",
+   "size": 2321
+  },
+  {
+   "class": "public sanitized evidence",
+   "path": "evidence/finalist/phase9_2/LIMITATIONS.md",
+   "sha256": "c99927fe679925a66354e24bc24c532f797a918e515008c07d24f965bdd977b5",
+   "size": 2243
+  },
+  {
+   "class": "public sanitized evidence",
+   "path": "evidence/finalist/phase9_2/MANIFEST.json",
+   "sha256": "1a0c589a04a9c7388ca0af69d6c8439aa2779b9262c55d2d66988fc60e826002",
+   "size": 1978
+  },
+  {
+   "class": "public sanitized evidence",
+   "path": "evidence/finalist/phase9_2/MANIFEST.sha256",
+   "sha256": "5ae28e8d525e3bf104f1805d08b7a78adcb05859216afc540fa0c2f0fda54b3d",
+   "size": 65
+  },
+  {
+   "class": "public sanitized evidence",
+   "path": "evidence/finalist/phase9_2/budget/report/budget_ledger.json",
+   "sha256": "855280a94b8805c17164270764d06339b8f259ec04d92d153c081ef107a30b87",
+   "size": 13479
+  },
+  {
+   "class": "public sanitized evidence",
+   "path": "evidence/finalist/phase9_2/budget_amendment_1/report/budget_ledger.json",
+   "sha256": "170fc2ac22f2fb291d8c7f2445c3a751aeb843364f4127e11b963b186599aad3",
+   "size": 3458
+  },
+  {
+   "class": "public sanitized evidence",
+   "path": "evidence/finalist/phase9_2/commands_and_exit_codes.log",
+   "sha256": "0a674bce7b9cafacf6fa4e722763edd4fe471088b1816d31ea9944cd9379a155",
+   "size": 3347
+  },
+  {
+   "class": "public sanitized evidence",
+   "path": "evidence/finalist/phase9_2/e1_results.json",
+   "sha256": "b4cc4eb9237e9bfd260c08b99f3db4ee665dd2b09ba5b0ae73c672f1ac422797",
+   "size": 37268
+  },
+  {
+   "class": "public sanitized evidence",
+   "path": "evidence/finalist/phase9_2/e1_summary.md",
+   "sha256": "6d52c750914970358c2bfc8b37ffcf19cd66e859647c78d7b9d325a8c4143005",
+   "size": 2924
+  },
+  {
+   "class": "public sanitized evidence",
+   "path": "evidence/finalist/phase9_2/e2_analysis.json",
+   "sha256": "0733b0b3a1cd499c8a76771fe2e02bede6878071107d27c97da4f8d58ccb2b69",
+   "size": 16806
+  },
+  {
+   "class": "public sanitized evidence",
+   "path": "evidence/finalist/phase9_2/e2_raw.json",
+   "sha256": "a6b686d555a82449851196a4fed9f5db4ca862af29cf18238764f170eb8699a4",
+   "size": 55215
+  },
+  {
+   "class": "public sanitized evidence",
+   "path": "evidence/finalist/phase9_2/e2_summary.md",
+   "sha256": "2535ce925dbbb10307459a84f82e34e413d3269d58e89dca0f8645b4e70ff220",
+   "size": 7083
+  },
+  {
+   "class": "public sanitized evidence",
+   "path": "evidence/finalist/phase9_2/e2r_analysis.json",
+   "sha256": "eff96cd45ccadd958353b2466f300197c0f1b0ce8305852758fc8cf63a8a3c2e",
+   "size": 6280
+  },
+  {
+   "class": "public sanitized evidence",
+   "path": "evidence/finalist/phase9_2/e2r_raw.json",
+   "sha256": "1eb6a77e2242225bad4fadb52bb0217265bd9f1c144eff5683c9309019865d26",
+   "size": 11522
+  },
+  {
+   "class": "public sanitized evidence",
+   "path": "evidence/finalist/phase9_2/protocol_amendment_1.json",
+   "sha256": "8d9827830630528c114ea9dc6c1fb23b11341417caa2f6ea73d450b792ae2c6c",
+   "size": 2296
+  },
+  {
+   "class": "public sanitized evidence",
+   "path": "evidence/finalist/phase9_2/protocol_amendment_1.sha256",
+   "sha256": "0181afa872d33be51c8ba3366eb12ad809c9af427ff7dcd74a088a4195fa1118",
+   "size": 65
+  },
+  {
+   "class": "public sanitized evidence",
+   "path": "evidence/finalist/phase9_2/protocol_manifest.json",
+   "sha256": "adb69ed231334ae7bb48c19dc73022045dd7ff6ec4695597832bdb20c40141d4",
+   "size": 15938
+  },
+  {
+   "class": "public sanitized evidence",
+   "path": "evidence/finalist/phase9_2/protocol_manifest.sha256",
+   "sha256": "c4e9c65ebf63fb4e6f1133a9fe20efc27f844bce11c79b9b2ba2dc945a3853c6",
+   "size": 65
+  },
+  {
+   "class": "public sanitized evidence",
+   "path": "evidence/finalist/phase9_2/resource_accounting.json",
+   "sha256": "aabb510f971cef789c68e842f686723da8b2c7c9903b414bb840faef536e437b",
+   "size": 546
+  },
+  {
+   "class": "public sanitized evidence",
+   "path": "evidence/finalist/phase9_2b/LIMITATIONS.md",
+   "sha256": "8e926b8d3a59a007626332ad41b20fde7e32415b20b83c0019addb6c7920be89",
+   "size": 2618
+  },
+  {
+   "class": "public sanitized evidence",
+   "path": "evidence/finalist/phase9_2b/MANIFEST.json",
+   "sha256": "32484fa6efa1d8e7eb1cbf418faffae8fc251606d97a1a1bbc5fd3bc44368928",
+   "size": 1956
+  },
+  {
+   "class": "public sanitized evidence",
+   "path": "evidence/finalist/phase9_2b/MANIFEST.sha256",
+   "sha256": "827b2472925017502280219cdfa305c350cfbcb9015226ac2a1eff0db58d454f",
+   "size": 65
+  },
+  {
+   "class": "public sanitized evidence",
+   "path": "evidence/finalist/phase9_2b/analysis_summary.md",
+   "sha256": "f211a89706229223ddc836f3a72d2fc61755105031b755a208fc1ebf594b5eaa",
+   "size": 7836
+  },
+  {
+   "class": "public sanitized evidence",
+   "path": "evidence/finalist/phase9_2b/budget/report/budget_ledger.json",
+   "sha256": "cc40a93ae9277538435253e4c309cbdd1e0d2f487cbfaad20446a16a967993a5",
+   "size": 14927
+  },
+  {
+   "class": "public sanitized evidence",
+   "path": "evidence/finalist/phase9_2b/commands_and_exit_codes.log",
+   "sha256": "da9e524a1fafaf00c54184e26a56e11c4bf5718f6bd17ef9d04134ec5187d1ee",
+   "size": 7297
+  },
+  {
+   "class": "public sanitized evidence",
+   "path": "evidence/finalist/phase9_2b/fixture_manifest.json",
+   "sha256": "20e8dec07bce0f6b3a402c15da8be4d2c5971f12e308e5ce95d43f4e9f19740f",
+   "size": 10412
+  },
+  {
+   "class": "public sanitized evidence",
+   "path": "evidence/finalist/phase9_2b/incident/INCIDENT_REPORT.md",
+   "sha256": "42f7457d8d93978ac33d5194fb5464d7e42d8c7732aac9dd568901e6b537d1c3",
+   "size": 3021
+  },
+  {
+   "class": "public sanitized evidence",
+   "path": "evidence/finalist/phase9_2b/incident/accidental_phase9_2_rerun_budget_ledger.json",
+   "sha256": "b08c56e48c7951c7c7626f3f4887a16afa71457c29d605ab29a6bb80d3efef29",
+   "size": 13483
+  },
+  {
+   "class": "public sanitized evidence",
+   "path": "evidence/finalist/phase9_2b/input_contract_specification.md",
+   "sha256": "c7052a83bd91f269b5b0d2a685bef2e877acb53afa2e6ac2ce8c2074c5d3e064",
+   "size": 2207
+  },
+  {
+   "class": "public sanitized evidence",
+   "path": "evidence/finalist/phase9_2b/model_results_analysis.json",
+   "sha256": "4af78c2f49dc72b7a37936988522726826fb2faaf955af45cb4d019af979ff0f",
+   "size": 23528
+  },
+  {
+   "class": "public sanitized evidence",
+   "path": "evidence/finalist/phase9_2b/model_results_raw.json",
+   "sha256": "256fc51dfdde66b904f7628110fb94b88ce43f5aa2333ac1d63be4e95c49805a",
+   "size": 63864
+  },
+  {
+   "class": "public sanitized evidence",
+   "path": "evidence/finalist/phase9_2b/protocol_manifest.json",
+   "sha256": "1b4af521c51c08bb49ceca2fe18396f92f58be96f0d32e66140549fc70f695a2",
+   "size": 14908
+  },
+  {
+   "class": "public sanitized evidence",
+   "path": "evidence/finalist/phase9_2b/protocol_manifest.sha256",
+   "sha256": "a1839b564ac2a32a0b5a8830cb61b046bcf59052878385a9f4b86834a6590209",
+   "size": 65
+  },
+  {
+   "class": "public sanitized evidence",
+   "path": "evidence/finalist/phase9_2b/readiness_gate.json",
+   "sha256": "c5a0541b717f2cd35d5a66e972793d72042f0fd1c2334fc87f33baaa1a608301",
+   "size": 11915
+  },
+  {
+   "class": "public sanitized evidence",
+   "path": "evidence/finalist/phase9_3/LIMITATIONS.md",
+   "sha256": "a04e80d1408d14a97c7659a003991010084372bd6ea4af38231789904e5439fa",
+   "size": 3029
+  },
+  {
+   "class": "public sanitized evidence",
+   "path": "evidence/finalist/phase9_3/MANIFEST.json",
+   "sha256": "c7612ea5edda5d474d789d95f73953aae3d4ad84c6e38d53d360e6e107cb367c",
+   "size": 2413
+  },
+  {
+   "class": "public sanitized evidence",
+   "path": "evidence/finalist/phase9_3/MANIFEST.sha256",
+   "sha256": "b5f21263fd5d6756837b494df66794af96b78626663a3fe85cf4bf4147a195b4",
+   "size": 65
+  },
+  {
+   "class": "public sanitized evidence",
+   "path": "evidence/finalist/phase9_3/REPRODUCIBILITY.md",
+   "sha256": "a32f794f7f25bbd40db7e7e5c94cec2d7b6f12ae260b80ee16fd34be00af4734",
+   "size": 1174
+  },
+  {
+   "class": "public sanitized evidence",
+   "path": "evidence/finalist/phase9_3/analysis.json",
+   "sha256": "3aaf781e259181d8a2eb1d4c27fad75a72e4e475dc1c5420810347c52130c8e3",
+   "size": 46054
+  },
+  {
+   "class": "public sanitized evidence",
+   "path": "evidence/finalist/phase9_3/analysis_summary.md",
+   "sha256": "ca504e2066e77d1793212310f56f40682f4aa639cacfbbfd80da9124d9a7c407",
+   "size": 7241
+  },
+  {
+   "class": "public sanitized evidence",
+   "path": "evidence/finalist/phase9_3/budget_main/report/budget_ledger.json",
+   "sha256": "b2559d3a79b734c5278ea3d42136b4aafdcf617e35e2c42487460743b6569684",
+   "size": 45604
+  },
+  {
+   "class": "public sanitized evidence",
+   "path": "evidence/finalist/phase9_3/budget_pilot/report/budget_ledger.json",
+   "sha256": "249929c1d3fa3d9643f5d5a1c7dea563ab0a4136165724a8ed8a16a8f66476cc",
+   "size": 13079
+  },
+  {
+   "class": "public sanitized evidence",
+   "path": "evidence/finalist/phase9_3/commands_and_exit_codes.log",
+   "sha256": "9948d59cc63670ef44fb9b319bebc8f824c4b64c715928bbcb11524c1cc997ee",
+   "size": 6051
+  },
+  {
+   "class": "public sanitized evidence",
+   "path": "evidence/finalist/phase9_3/corpus_chunks.json",
+   "sha256": "44570af4a530ea51bc0c1faa47b9590bed9ffe4a9c73ec5080a081d642fffc21",
+   "size": 366849
+  },
+  {
+   "class": "public sanitized evidence",
+   "path": "evidence/finalist/phase9_3/corpus_manifest.json",
+   "sha256": "0e43aa915539c96bd02a2a73cccbf3e767c98dee25bb335acb470900c3c47de6",
+   "size": 967
+  },
+  {
+   "class": "public sanitized evidence",
+   "path": "evidence/finalist/phase9_3/main_plan.json",
+   "sha256": "9354db17fd171505d928d28604ab148506da7ffa855f71f8c6d840dcafd90486",
+   "size": 2460
+  },
+  {
+   "class": "public sanitized evidence",
+   "path": "evidence/finalist/phase9_3/main_plan.sha256",
+   "sha256": "36be22323a6fbc698a25930b0cb7b08394e5e1725969fdbcd734c2f82dbd2fc3",
+   "size": 65
+  },
+  {
+   "class": "public sanitized evidence",
+   "path": "evidence/finalist/phase9_3/main_results.json",
+   "sha256": "4d60319b996085be8c16f8094c3d3f08e1f0fa6bee06b65067ca432a57da224a",
+   "size": 75133
+  },
+  {
+   "class": "public sanitized evidence",
+   "path": "evidence/finalist/phase9_3/pilot_go_decision.json",
+   "sha256": "bf935b4d436c89d7bcca1199d470b439f9a769416d71f1e9113f305b1a12c25b",
+   "size": 1153
+  },
+  {
+   "class": "public sanitized evidence",
+   "path": "evidence/finalist/phase9_3/pilot_results.json",
+   "sha256": "ba48f6e021671ca71466e71bacf3051482dc15ef114a9da24c3765feca915c01",
+   "size": 11399
+  },
+  {
+   "class": "public sanitized evidence",
+   "path": "evidence/finalist/phase9_3/protocol_manifest.json",
+   "sha256": "e63c9b323843aeb9c85daebb79cb3a1aa3958f447a45b1865a8d9ec2ddf5169d",
+   "size": 11323
+  },
+  {
+   "class": "public sanitized evidence",
+   "path": "evidence/finalist/phase9_3/protocol_manifest.sha256",
+   "sha256": "b9ad3624080ef96238724db4187c94d8f3a343417088025eaf5f521b5cfdf8fe",
+   "size": 65
+  },
+  {
+   "class": "public sanitized evidence",
+   "path": "evidence/finalist/phase9_3/protocol_manifest_original.json",
+   "sha256": "d2301d1552b8c032af6e7399d05d9f61b2d69eb2a0dd82859ea35d64962f3556",
+   "size": 10926
+  },
+  {
+   "class": "public sanitized evidence",
+   "path": "evidence/finalist/phase9_3/protocol_manifest_original.sha256",
+   "sha256": "25a4bfdd6b03cd0118ed311f278487d47b4795622ec626768daef013f171c790",
+   "size": 65
+  },
+  {
+   "class": "public sanitized evidence",
+   "path": "evidence/finalist/phase9_3/queries.json",
+   "sha256": "5f097e92df06ef3511f85e7516a9a21c5c26f057fcfd70aaaad398b29bc46c3a",
+   "size": 29969
+  },
+  {
+   "class": "public sanitized evidence",
+   "path": "evidence/finalist/phase9_3/relevance_labels.json",
+   "sha256": "e5c8255d7d4a1d44b7d9108551117cb4a6e74f173cbd9a996d4ddae1a66d37b8",
+   "size": 17710
+  },
+  {
+   "class": "public sanitized evidence",
+   "path": "evidence/finalist/phase9_5/isolation_verification.json",
+   "sha256": "3f3bc92746f9e92dfc144cf85d49804cdd1d2733de0677ae0e8cd82ce71bea13",
+   "size": 3260
+  },
+  {
+   "class": "public sanitized evidence",
+   "path": "evidence/finalist/phase9_5/preservation_baseline_before_phase9.json",
+   "sha256": "038c5c15eece41a047271d7308ccf4b5b9be57dda2456e7af04ab49b4c79d883",
+   "size": 3628
+  },
+  {
+   "class": "public sanitized evidence",
+   "path": "evidence/finalist/phase9_5/screenshots/finalist-1280x800.png",
+   "sha256": "1facbe4333667c36258d9a402175c877a3fdb74c0913e68787dfac903747aec1",
+   "size": 461901
+  },
+  {
+   "class": "public sanitized evidence",
+   "path": "evidence/finalist/phase9_5/screenshots/finalist-1440x900.png",
+   "sha256": "a2c677761aac45cbffaae2fde4d74164e641e56380b72110f150a95e2742f71c",
+   "size": 493861
+  },
+  {
+   "class": "public sanitized evidence",
+   "path": "evidence/finalist/phase9_5/screenshots/finalist-390x844.png",
+   "sha256": "a07d161b1955839d7002506d1fdd8c1657195d930f11e789c92fbd69ca375bb0",
+   "size": 144085
+  },
+  {
+   "class": "public sanitized evidence",
+   "path": "evidence/finalist/phase9_5/screenshots/present-1-1280x800.png",
+   "sha256": "6f98b9bc0649c97f3ab21b0781967c86046524ff1de022dc582677ee20ed33bb",
+   "size": 86606
+  },
+  {
+   "class": "public sanitized evidence",
+   "path": "evidence/finalist/phase9_5/screenshots/present-1-1440x900.png",
+   "sha256": "a4f46aeb0c2574a05452b4cc0bdfb27ef9a549817d289104be53e9e18106c364",
+   "size": 89924
+  },
+  {
+   "class": "public sanitized evidence",
+   "path": "evidence/finalist/phase9_5/screenshots/present-1-390x844.png",
+   "sha256": "7be5d6481d9d4c65b6e6c2a2b6f4027d3a6b55b78726fc98fba920097a54870d",
+   "size": 82286
+  },
+  {
+   "class": "public sanitized evidence",
+   "path": "evidence/finalist/phase9_5/screenshots/present-3-1280x800.png",
+   "sha256": "d92c866f11c342c74b0baec1036867c6a442827da9c1bfd284fabec87b4463b9",
+   "size": 276588
+  },
+  {
+   "class": "public sanitized evidence",
+   "path": "evidence/finalist/phase9_5/screenshots/present-3-1440x900.png",
+   "sha256": "9e455cf98df9b6c7fd3f01073d92ad3910a22b156d564ad3d30fc2bcf70df57c",
+   "size": 282534
+  },
+  {
+   "class": "public sanitized evidence",
+   "path": "evidence/finalist/phase9_5/screenshots/present-3-390x844.png",
+   "sha256": "4b6865c2aed414a7377f05d03fcc9505a6466f7c471d0e49e1673ae93f0f04c1",
+   "size": 313636
+  },
+  {
+   "class": "public sanitized evidence",
+   "path": "evidence/finalist/phase9_5/screenshots/present-5-1280x800.png",
+   "sha256": "99d6c7fec6650e592e12e16f58a43232cf635f05b8d86f69ab7aa95c3251056b",
+   "size": 80803
+  },
+  {
+   "class": "public sanitized evidence",
+   "path": "evidence/finalist/phase9_5/screenshots/present-5-1440x900.png",
+   "sha256": "dee637b1b0737dc90f2d2be556c77065b5f88595f05e0d0dfcd0d4cb81693c47",
+   "size": 84435
+  },
+  {
+   "class": "public sanitized evidence",
+   "path": "evidence/finalist/phase9_5/screenshots/present-5-390x844.png",
+   "sha256": "47ce290d33e0386c399576bf77317b94ee14aafccdf357be388459d0da1dea76",
+   "size": 67555
+  },
+  {
+   "class": "public sanitized evidence",
+   "path": "evidence/finalist/phase9_5/screenshots/recorded-home.png",
+   "sha256": "733e605beba39000fc4b0d3cba2097319b4f78514da71ddd8e2f74724e009557",
+   "size": 166013
+  },
+  {
+   "class": "public sanitized evidence",
+   "path": "evidence/finalist/phase9_5/validation_outputs/browser_validation.log",
+   "sha256": "69751b3abbe418d7122bb42ba75acd292ceec9060d217e3e6b08e6878b219e3b",
+   "size": 9897
+  },
+  {
+   "class": "public sanitized evidence",
+   "path": "evidence/finalist/phase9_5/validation_outputs/commands_and_exit_codes.log",
+   "sha256": "d33b6982824d6725b736271719be9bbe0026c7a00645865dc26a4d57e92136de",
+   "size": 6105
+  },
+  {
+   "class": "public sanitized evidence",
+   "path": "evidence/finalist/phase9_5/validation_outputs/preservation_report.json",
+   "sha256": "3c0ed97fddaeffe26916f00d8781a06d1d3cc3d3a6058f293723f78e81f93099",
+   "size": 2810
+  },
+  {
+   "class": "public sanitized evidence",
+   "path": "evidence/finalist/phase9_6a/claim_audit.json",
+   "sha256": "a4df3eb682a1a9de6aae04f065c99534c58800777516997dc90e69da1a4e67c1",
+   "size": 12729
+  },
+  {
+   "class": "public sanitized evidence",
+   "path": "evidence/finalist/phase9_6a/excluded_artifacts.json",
+   "sha256": "a6e617a2d46c55aaf094a92c5f0886f4929d4d22ee405eff6cee3ffac311289b",
+   "size": 2651
+  },
+  {
+   "class": "public sanitized evidence",
+   "path": "evidence/finalist/phase9_6a/git_state.txt",
+   "sha256": "383da3da592e17f5e67e4e8e4bc05a815f72b2c107ad0159043e69b442f5825d",
+   "size": 3576
+  },
+  {
+   "class": "public sanitized evidence",
+   "path": "evidence/finalist/phase9_6a/isolation_verification.json",
+   "sha256": "3f3bc92746f9e92dfc144cf85d49804cdd1d2733de0677ae0e8cd82ce71bea13",
+   "size": 3260
+  },
+  {
+   "class": "public sanitized evidence",
+   "path": "evidence/finalist/phase9_6a/release_allowlist.json",
+   "sha256": "5c48bbd436674f0544ab25bd3a801be466f1a88bf78afac217e818a31dad65a2",
+   "size": 44191
+  },
+  {
+   "class": "public sanitized evidence",
+   "path": "evidence/finalist/phase9_6a/screenshots/finalist-1280x800.png",
+   "sha256": "1facbe4333667c36258d9a402175c877a3fdb74c0913e68787dfac903747aec1",
+   "size": 461901
+  },
+  {
+   "class": "public sanitized evidence",
+   "path": "evidence/finalist/phase9_6a/screenshots/finalist-1440x900.png",
+   "sha256": "a2c677761aac45cbffaae2fde4d74164e641e56380b72110f150a95e2742f71c",
+   "size": 493861
+  },
+  {
+   "class": "public sanitized evidence",
+   "path": "evidence/finalist/phase9_6a/screenshots/finalist-390x844.png",
+   "sha256": "a07d161b1955839d7002506d1fdd8c1657195d930f11e789c92fbd69ca375bb0",
+   "size": 144085
+  },
+  {
+   "class": "public sanitized evidence",
+   "path": "evidence/finalist/phase9_6a/screenshots/present-1-1280x800.png",
+   "sha256": "6f98b9bc0649c97f3ab21b0781967c86046524ff1de022dc582677ee20ed33bb",
+   "size": 86606
+  },
+  {
+   "class": "public sanitized evidence",
+   "path": "evidence/finalist/phase9_6a/screenshots/present-1-1440x900.png",
+   "sha256": "a4f46aeb0c2574a05452b4cc0bdfb27ef9a549817d289104be53e9e18106c364",
+   "size": 89924
+  },
+  {
+   "class": "public sanitized evidence",
+   "path": "evidence/finalist/phase9_6a/screenshots/present-1-390x844.png",
+   "sha256": "7be5d6481d9d4c65b6e6c2a2b6f4027d3a6b55b78726fc98fba920097a54870d",
+   "size": 82286
+  },
+  {
+   "class": "public sanitized evidence",
+   "path": "evidence/finalist/phase9_6a/screenshots/present-3-1280x800.png",
+   "sha256": "7f36488a616c0f70fe1d9d8d877f3491ca0058454d2d8bb89a455cddc7caeeed",
+   "size": 311637
+  },
+  {
+   "class": "public sanitized evidence",
+   "path": "evidence/finalist/phase9_6a/screenshots/present-3-1440x900.png",
+   "sha256": "e0ea4d0f2e22ae29a970ca5aad0a04372e44319b79ae0cf7a31d2d11e9e597c9",
+   "size": 318584
+  },
+  {
+   "class": "public sanitized evidence",
+   "path": "evidence/finalist/phase9_6a/screenshots/present-3-390x844.png",
+   "sha256": "10ec5e7b8cfc2977d25f89b65a5e6493d5082fcf83d6e8b5758f771c79bcf165",
+   "size": 294557
+  },
+  {
+   "class": "public sanitized evidence",
+   "path": "evidence/finalist/phase9_6a/screenshots/present-5-1280x800.png",
+   "sha256": "99d6c7fec6650e592e12e16f58a43232cf635f05b8d86f69ab7aa95c3251056b",
+   "size": 80803
+  },
+  {
+   "class": "public sanitized evidence",
+   "path": "evidence/finalist/phase9_6a/screenshots/present-5-1440x900.png",
+   "sha256": "dee637b1b0737dc90f2d2be556c77065b5f88595f05e0d0dfcd0d4cb81693c47",
+   "size": 84435
+  },
+  {
+   "class": "public sanitized evidence",
+   "path": "evidence/finalist/phase9_6a/screenshots/present-5-390x844.png",
+   "sha256": "47ce290d33e0386c399576bf77317b94ee14aafccdf357be388459d0da1dea76",
+   "size": 67555
+  },
+  {
+   "class": "public sanitized evidence",
+   "path": "evidence/finalist/phase9_6a/screenshots/recorded-home.png",
+   "sha256": "733e605beba39000fc4b0d3cba2097319b4f78514da71ddd8e2f74724e009557",
+   "size": 166013
+  },
+  {
+   "class": "public sanitized evidence",
+   "path": "evidence/finalist/phase9_6a/sensitive_scan.json",
+   "sha256": "8d9b1f687f530d0627fcf3f976837113e9118e2fc06e7e5baeebf459bcc776c2",
+   "size": 2768
+  },
+  {
+   "class": "public sanitized evidence",
+   "path": "evidence/finalist/phase9_6a/validation_outputs/browser_validation.log",
+   "sha256": "91764dfd7a53c40011ba71f9032faee8adc0af5a0cd527141cc5d0a20a7be9cf",
+   "size": 10461,
+   "stage_with": "git add -f (gitignored *.log)"
+  },
+  {
+   "class": "public sanitized evidence",
+   "path": "evidence/finalist/phase9_6a/validation_outputs/claim_audit.json",
+   "sha256": "a4df3eb682a1a9de6aae04f065c99534c58800777516997dc90e69da1a4e67c1",
+   "size": 12729
+  },
+  {
+   "class": "public sanitized evidence",
+   "path": "evidence/finalist/phase9_6a/validation_outputs/commands_and_exit_codes.log",
+   "sha256": "7c76772deac74d3d7bc63cc304f12bb1ecefbff76198a32e616f4bf82ea9661a",
+   "size": 7546,
+   "stage_with": "git add -f (gitignored *.log)"
+  },
+  {
+   "class": "public sanitized evidence",
+   "path": "evidence/finalist/phase9_6a/validation_outputs/isolation_verification.json",
+   "sha256": "3f3bc92746f9e92dfc144cf85d49804cdd1d2733de0677ae0e8cd82ce71bea13",
+   "size": 3260
+  },
+  {
+   "class": "public sanitized evidence",
+   "path": "evidence/finalist/phase9_6a/validation_outputs/preservation_report.json",
+   "sha256": "4fd28553d6c5ce8e034b75f9e8383e49ea7b5575a5150c4be5c44babd8147d93",
+   "size": 2926
+  },
+  {
+   "class": "public sanitized evidence",
+   "path": "evidence/finalist/targeted_validation.log",
+   "sha256": "2aa983532a730a21fe12d85d2f46defa2a9c65ecafeeabd502eaced7bca57d18",
+   "size": 1784
+  },
+  {
+   "class": "public sanitized evidence",
+   "path": "evidence/finalist/version_manifest_0_4.json",
+   "sha256": "45cbb17b2f9b973a56091c9e8dd1d39b25ea971fd553699699a71a2f0f81cadf",
+   "size": 5636
+  },
+  {
+   "class": "public sanitized evidence",
+   "path": "evidence/finalist/version_manifest_0_4.sha256",
+   "sha256": "5551da3d107e8ed2aa1ce2b11a76afe7c687a210188d3644eb5edb8ee816e7ce",
+   "size": 65
+  },
+  {
+   "class": "public experiment harness",
+   "path": "experiments/finalist_oracle_eval/common.py",
+   "sha256": "39a7cf631db837702e5da2c85820874a95d56e6c1e1894e68cbdf2b3264d71b4",
+   "size": 5772
+  },
+  {
+   "class": "public experiment harness",
+   "path": "experiments/finalist_oracle_eval/e1.py",
+   "sha256": "05156d8c98b32ad87413902e1b471a18768a5154940db5fb7771361721a9673a",
+   "size": 26666
+  },
+  {
+   "class": "public experiment harness",
+   "path": "experiments/finalist_oracle_eval/e1_fixtures.py",
+   "sha256": "bcbdaf0c108852d6bcfb1e95d631c852aa41c0a7c16cdd975a9ad79807f4762c",
+   "size": 5626
+  },
+  {
+   "class": "public experiment harness",
+   "path": "experiments/finalist_oracle_eval/e2.py",
+   "sha256": "0ab465ede24affd8aeaddb0fe4701f6be8a288d3c07bedbbc14bcc80d9885b57",
+   "size": 16747
+  },
+  {
+   "class": "public experiment harness",
+   "path": "experiments/finalist_oracle_eval/e2_fixtures.py",
+   "sha256": "69466d4fb04ad9fa326031b2f4b562613abb6eaf305370f152f4d2f7e783f4df",
+   "size": 4728
+  },
+  {
+   "class": "public experiment harness",
+   "path": "experiments/finalist_oracle_eval/e2r.py",
+   "sha256": "eda554d60bb86be008f1bd075d3a6e1a53042854fceecbaaaf64b44e1f4f2802",
+   "size": 6131
+  },
+  {
+   "class": "public experiment harness",
+   "path": "experiments/finalist_oracle_eval/e2r_fixtures.py",
+   "sha256": "0663e546ae9e4aafa6799777bed9530686ee6fa12854334f76b1b2610798924e",
+   "size": 1527
+  },
+  {
+   "class": "public experiment harness",
+   "path": "experiments/finalist_oracle_eval/protocol.py",
+   "sha256": "2d927cc490c24ba47da3db9ea09382c2ee2a7f001f434efc3b83839e92158d87",
+   "size": 10098
+  },
+  {
+   "class": "public experiment harness",
+   "path": "experiments/finalist_oracle_eval/protocol_amendment_1.json",
+   "sha256": "8d9827830630528c114ea9dc6c1fb23b11341417caa2f6ea73d450b792ae2c6c",
+   "size": 2296
+  },
+  {
+   "class": "public experiment harness",
+   "path": "experiments/finalist_oracle_eval/protocol_amendment_1.sha256",
+   "sha256": "0181afa872d33be51c8ba3366eb12ad809c9af427ff7dcd74a088a4195fa1118",
+   "size": 65
+  },
+  {
+   "class": "public experiment harness",
+   "path": "experiments/finalist_oracle_eval/protocol_manifest.json",
+   "sha256": "adb69ed231334ae7bb48c19dc73022045dd7ff6ec4695597832bdb20c40141d4",
+   "size": 15938
+  },
+  {
+   "class": "public experiment harness",
+   "path": "experiments/finalist_oracle_eval/protocol_manifest.sha256",
+   "sha256": "c4e9c65ebf63fb4e6f1133a9fe20efc27f844bce11c79b9b2ba2dc945a3853c6",
+   "size": 65
+  },
+  {
+   "class": "public experiment harness",
+   "path": "experiments/finalist_oracle_eval_corrected/ctl_common.py",
+   "sha256": "5ec1aa7614ea8e909b9de104e9dc0f9613d77b3ed12435e6521aea3f3bdb7752",
+   "size": 3593
+  },
+  {
+   "class": "public experiment harness",
+   "path": "experiments/finalist_oracle_eval_corrected/fixtures_c.py",
+   "sha256": "bf3dbad1facd35aa1f393e3dfc189ba25abf08cbe28bde63da029947c6abe4f1",
+   "size": 7559
+  },
+  {
+   "class": "public experiment harness",
+   "path": "experiments/finalist_oracle_eval_corrected/protocol_c.py",
+   "sha256": "ef67bf661357312cdd7c506f220d0798cdcde71eb6cc5c804b0f0a267c02bf4a",
+   "size": 9764
+  },
+  {
+   "class": "public experiment harness",
+   "path": "experiments/finalist_oracle_eval_corrected/protocol_manifest.json",
+   "sha256": "1b4af521c51c08bb49ceca2fe18396f92f58be96f0d32e66140549fc70f695a2",
+   "size": 14908
+  },
+  {
+   "class": "public experiment harness",
+   "path": "experiments/finalist_oracle_eval_corrected/protocol_manifest.sha256",
+   "sha256": "a1839b564ac2a32a0b5a8830cb61b046bcf59052878385a9f4b86834a6590209",
+   "size": 65
+  },
+  {
+   "class": "public experiment harness",
+   "path": "experiments/finalist_oracle_eval_corrected/readiness.py",
+   "sha256": "38e7813993c6cdd1bb269e600167fb01559b24b9e5fbb5fcf7d81b8065ab1705",
+   "size": 8008
+  },
+  {
+   "class": "public experiment harness",
+   "path": "experiments/finalist_oracle_eval_corrected/run_c.py",
+   "sha256": "48667c687a709cbbb2150d6e8e090773a9d422771da48208957186d321d5d422",
+   "size": 15139
+  },
+  {
+   "class": "public experiment harness",
+   "path": "experiments/finalist_retrieval_eval/analyze.py",
+   "sha256": "19e21d35493b8cfb8d2bef860565104a38d7b19bc970b8586139218f9cc7a9cc",
+   "size": 7244
+  },
+  {
+   "class": "public experiment harness",
+   "path": "experiments/finalist_retrieval_eval/build_artifacts.py",
+   "sha256": "93bb0cc74c773746f378d0fd39a54e443408e04012157957c0b34ac43876adf1",
+   "size": 2547
+  },
+  {
+   "class": "public experiment harness",
+   "path": "experiments/finalist_retrieval_eval/corpus.py",
+   "sha256": "8bc62b6f96389334bd959f5283d021e719b7a4f60b26bf3b6f58af2823a630b4",
+   "size": 2942
+  },
+  {
+   "class": "public experiment harness",
+   "path": "experiments/finalist_retrieval_eval/harness.py",
+   "sha256": "cba71d1bf7a47fd7e933340d04ec67db26c0999f6d43543e9d43d17d94d6bbae",
+   "size": 13120
+  },
+  {
+   "class": "public experiment harness",
+   "path": "experiments/finalist_retrieval_eval/metrics.py",
+   "sha256": "918d91063268277ade22de06cb4c755f72a954b644cbcddee78311a9a2d1672a",
+   "size": 1942
+  },
+  {
+   "class": "public experiment harness",
+   "path": "experiments/finalist_retrieval_eval/protocol.py",
+   "sha256": "0404ac2e42f84b7685df626b664890d8d661209c0f281d0748bef96128eae912",
+   "size": 10436
+  },
+  {
+   "class": "public experiment harness",
+   "path": "experiments/finalist_retrieval_eval/protocol_manifest.json",
+   "sha256": "e63c9b323843aeb9c85daebb79cb3a1aa3958f447a45b1865a8d9ec2ddf5169d",
+   "size": 11323
+  },
+  {
+   "class": "public experiment harness",
+   "path": "experiments/finalist_retrieval_eval/protocol_manifest.sha256",
+   "sha256": "b9ad3624080ef96238724db4187c94d8f3a343417088025eaf5f521b5cfdf8fe",
+   "size": 65
+  },
+  {
+   "class": "public experiment harness",
+   "path": "experiments/finalist_retrieval_eval/queries.py",
+   "sha256": "bbe31badd26d00732979ee12ddefa7e653d45cb062563eb3d7bc719d5771d1fd",
+   "size": 7100
+  },
+  {
+   "class": "public implementation",
+   "path": "scripts/browser_validate_static.sh",
+   "sha256": "bc9f9363ede23ab50cdcafa65009bb88d69fae8bd941fcc0d13da720db2f3720",
+   "size": 5532
+  },
+  {
+   "class": "public implementation",
+   "path": "scripts/build_finalist_evidence.py",
+   "sha256": "2dd27781aab206aee4fd77ad6c0def1a7fb272de0b2f24dd3a1af7efa74b1c1f",
+   "size": 24684
+  },
+  {
+   "class": "public implementation",
+   "path": "scripts/census_oracle_expressibility.py",
+   "sha256": "77bb646b1ddbe837cf9cfc37f4163acb1631b0cb26d9554bbc4acd0574ebcaa5",
+   "size": 647
+  },
+  {
+   "class": "public implementation",
+   "path": "scripts/claim_audit.py",
+   "sha256": "a192746a3bf26df69070a922227e27ed9ce5512b998c3837476d0a0a9ac5efe0",
+   "size": 10907
+  },
+  {
+   "class": "public implementation",
+   "path": "scripts/make_offline_static.py",
+   "sha256": "d97bc8f8bfcd6ee3bbdb1b19a2416b453534e5bb18e06163d030df2740894ed5",
+   "size": 1354
+  },
+  {
+   "class": "public implementation",
+   "path": "scripts/release_audit.py",
+   "sha256": "316fe253f2ce2d252ed9fcae316428f1283f3719ed400ef9da223057150c08e2",
+   "size": 9559
+  },
+  {
+   "class": "public implementation",
+   "path": "scripts/summarize_browser_validation.py",
+   "sha256": "4b68f7c856fb78db2dc7a3859079af502d059893600de6643dc5a607c478b42d",
+   "size": 2011
+  },
+  {
+   "class": "public implementation",
+   "path": "scripts/validate_isolated.py",
+   "sha256": "dbf9040da07654d3ae54c03ed0a2d778ce0b5764d175cb99bf5292807f8e05d5",
+   "size": 10043
+  },
+  {
+   "class": "public implementation",
+   "path": "scripts/validate_release.sh",
+   "sha256": "bb42bf714e456ca5e5f7e34f122f9cf020534edb534efa9757dc8856f14d937d",
+   "size": 5659
+  },
+  {
+   "class": "public implementation",
+   "path": "scripts/verify_preservation.py",
+   "sha256": "feb4eacf5962b7cba030cbee5de9ec378dbcc554bb1d71acfe923a1cb50771ee",
+   "size": 8337
+  },
+  {
+   "class": "public implementation",
+   "path": "src/patchproof/ecv_next4/__init__.py",
+   "sha256": "ee534b03028e1af205519a264aad51298a57b9b58246bdc52c67f2fe676bc883",
+   "size": 1289
+  },
+  {
+   "class": "public implementation",
+   "path": "src/patchproof/ecv_next4/analyze4.py",
+   "sha256": "71636ad1beabe017241fd9effa4dbbf5597185065e3210b53e0106e50287f232",
+   "size": 4894
+  },
+  {
+   "class": "public implementation",
+   "path": "src/patchproof/ecv_next4/census.py",
+   "sha256": "9df8573597f5d45a54b3a6b344856740af0c368755dd9d6fa14aee66e56f3678",
+   "size": 12774
+  },
+  {
+   "class": "public implementation",
+   "path": "src/patchproof/ecv_next4/controller4.py",
+   "sha256": "44abb0ddb3a5fd6bc70651811ab625db4c8ebadec68887f65881df8e678c04e1",
+   "size": 11022
+  },
+  {
+   "class": "public implementation",
+   "path": "src/patchproof/ecv_next4/docexample.py",
+   "sha256": "f1d9072514d73339f91d5e91f2e676173b8fb0a3e9b1d640f29e743bb49a544a",
+   "size": 7596
+  },
+  {
+   "class": "public implementation",
+   "path": "src/patchproof/ecv_next4/execute4.py",
+   "sha256": "27f46dea8cd486717317a144a7bd52b1def5c61904a680911e2fa0cd4a54b6dc",
+   "size": 2438
+  },
+  {
+   "class": "public implementation",
+   "path": "src/patchproof/ecv_next4/feedback4.py",
+   "sha256": "b77f0434a6fc12fb6456c55665bef3cb01c961c640b22d1fb91a194ea814bed7",
+   "size": 5707
+  },
+  {
+   "class": "public implementation",
+   "path": "src/patchproof/ecv_next4/grounding4.py",
+   "sha256": "1c68690a701fc95e531fe93eda40ab1788fac67813ff42adba96b0b0d2f29a3f",
+   "size": 6927
+  },
+  {
+   "class": "public implementation",
+   "path": "src/patchproof/ecv_next4/prompt4.py",
+   "sha256": "adb7b2ecf00318acef32d66a24c7250244662b88e9263fc75415187da21d5eef",
+   "size": 5811
+  },
+  {
+   "class": "public implementation",
+   "path": "src/patchproof/ecv_next4/protocol4.py",
+   "sha256": "73411f00226bffa4c000684dc066def074082705e050b4cca59cf8660a14e2ea",
+   "size": 4983
+  },
+  {
+   "class": "public implementation",
+   "path": "src/patchproof/ecv_next4/protocol_manifest_0_4.json",
+   "sha256": "45cbb17b2f9b973a56091c9e8dd1d39b25ea971fd553699699a71a2f0f81cadf",
+   "size": 5636
+  },
+  {
+   "class": "public implementation",
+   "path": "src/patchproof/ecv_next4/protocol_manifest_0_4.sha256",
+   "sha256": "5551da3d107e8ed2aa1ce2b11a76afe7c687a210188d3644eb5edb8ee816e7ce",
+   "size": 65
+  },
+  {
+   "class": "public implementation",
+   "path": "src/patchproof/ecv_next4/registry4.py",
+   "sha256": "c683ed1c6c39fb827c4ac034649a13ea1bcdb62f61e657f52b25a8d4e1e29868",
+   "size": 8287
+  },
+  {
+   "class": "public implementation",
+   "path": "src/patchproof/ecv_next4/typed_runner4.py",
+   "sha256": "46d01911e36abcac3118080f07dc31bd1677f49fe4397287db32c7c52f65c8b2",
+   "size": 2530
+  },
+  {
+   "class": "public test",
+   "path": "tests/unit/test_ecv_next4.py",
+   "sha256": "2d6429c63e6e5becee4161facb9d6d462a9c8e5c368c9d3a50063577eee4ab38",
+   "size": 7905
+  },
+  {
+   "class": "public test",
+   "path": "tests/unit/test_ecv_next4_census.py",
+   "sha256": "3f7aa243e7e48b2d814c65c87b1bc39b25853d5ee187262c46808558c7d4f8b8",
+   "size": 2915
+  },
+  {
+   "class": "public test",
+   "path": "tests/unit/test_ecv_next4_doc.py",
+   "sha256": "073201c36369326d336b11bebd696894c0d702cf44c7ea1c8aa1ed28a7831dc0",
+   "size": 23561
+  },
+  {
+   "class": "public test",
+   "path": "tests/unit/test_finalist_evidence.py",
+   "sha256": "34a70e21b857dd247d4f707754a4ede38f61a8d9c89989f2b3f2079e28922f82",
+   "size": 7347
+  },
+  {
+   "class": "public test",
+   "path": "tests/unit/test_phase9_2_protocol.py",
+   "sha256": "c92dd3afc9e1a6f07af5ae5615baac394e5abd63e9b190ba599e5c3cadd424d6",
+   "size": 3714
+  },
+  {
+   "class": "public test",
+   "path": "tests/unit/test_phase9_2b.py",
+   "sha256": "6424feefdf8c10746bf4135b58b5a098b3b42497360b17d26d1f1c97d6ae663f",
+   "size": 8536
+  },
+  {
+   "class": "public test",
+   "path": "tests/unit/test_phase9_3_eval.py",
+   "sha256": "56d367f2dfa702323d636077be744003752e4a7847766c00bb34cf5c7e30d0dd",
+   "size": 8911
+  },
+  {
+   "class": "public test",
+   "path": "tests/unit/test_phase9_3_metrics.py",
+   "sha256": "1ee9c9078f3d208f832604bf7ea56ff1e59a7f1de783dc207dfa6be690a40025",
+   "size": 2071
+  },
+  {
+   "class": "public test",
+   "path": "tests/unit/test_release_audit.py",
+   "sha256": "9a800cc644bc4ff66797faa4c7461b7c0b1fb138e8273edf3e14d1777b358e36",
+   "size": 3487
+  }
+ ],
+ "summary": {
+  "allowlist_count": 200,
+  "by_class": {
+   "public dashboard asset": 11,
+   "public documentation": 17,
+   "public experiment harness": 28,
+   "public implementation": 25,
+   "public sanitized evidence": 108,
+   "public test": 11
+  },
+  "candidates": 213,
+  "env_needles_checked": 0,
+  "env_value_needle_scan": false,
+  "excluded_count": 13,
+  "ok": true,
+  "review_notes": [
+   {
+    "note": "contains a unified diff (check it is a public toy-fixture patch, not an official solution)",
+    "path": "dashboard/public/data/finalist.json"
+   },
+   {
+    "note": "contains a unified diff (check it is a public toy-fixture patch, not an official solution)",
+    "path": "scripts/release_audit.py"
+   }
+  ],
+  "scanner_exceptions_applied": [
+   {
+    "matches": 2,
+    "path": "scripts/release_audit.py",
+    "pattern": "authorization_header",
+    "reason": "the exception table itself must spell out the synthetic strings it allows; none is a real credential, path or address"
+   },
+   {
+    "matches": 2,
+    "path": "scripts/release_audit.py",
+    "pattern": "email_address",
+    "reason": "the exception table itself must spell out the synthetic strings it allows; none is a real credential, path or address"
+   },
+   {
+    "matches": 5,
+    "path": "scripts/release_audit.py",
+    "pattern": "host_path",
+    "reason": "the exception table itself must spell out the synthetic strings it allows; none is a real credential, path or address"
+   },
+   {
+    "matches": 2,
+    "path": "scripts/release_audit.py",
+    "pattern": "private_key",
+    "reason": "the exception table itself must spell out the synthetic strings it allows; none is a real credential, path or address"
+   },
+   {
+    "matches": 1,
+    "path": "scripts/validate_isolated.py",
+    "pattern": "host_path",
+    "reason": "regular expression that sanitizes temporary-directory paths out of the isolation report; not a host path"
+   },
+   {
+    "matches": 1,
+    "path": "tests/unit/test_release_audit.py",
+    "pattern": "authorization_header",
+    "reason": "synthetic strings that exercise the scanner's own patterns; none is a real credential, path or address"
+   },
+   {
+    "matches": 1,
+    "path": "tests/unit/test_release_audit.py",
+    "pattern": "email_address",
+    "reason": "synthetic strings that exercise the scanner's own patterns; none is a real credential, path or address"
+   },
+   {
+    "matches": 2,
+    "path": "tests/unit/test_release_audit.py",
+    "pattern": "host_path",
+    "reason": "synthetic strings that exercise the scanner's own patterns; none is a real credential, path or address"
+   },
+   {
+    "matches": 1,
+    "path": "tests/unit/test_release_audit.py",
+    "pattern": "private_key",
+    "reason": "synthetic strings that exercise the scanner's own patterns; none is a real credential, path or address"
+   }
+  ]
+ }
+}
